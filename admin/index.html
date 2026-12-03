@@ -71,6 +71,10 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
   function st(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {
     if (v !== undefined) { try { clearReads(); localStorage.setItem(k, v); } catch (e2) { try { localStorage.removeItem(k); } catch (e3) {} } }
     return null; } }
+  // 寫入的函式名稱開頭（desk、media、ledger…）＝同一類；只清那一類的讀取暫存，加上今天總覽
+  function clearRelated(name) { var pre = (String(name).match(/^[a-z]+/) || [''])[0]; try { Object.keys(localStorage).forEach(function (k) {
+    if (k.indexOf('rc:') !== 0) return; var fn = k.slice(3).split(':')[0];
+    if (fn === 'todaySummary' || (pre && fn.indexOf(pre) === 0) || (pre === 'admin' && /^(adminList|calRange)$/.test(fn)) || (pre === 'cal' && fn === 'adminList')) localStorage.removeItem(k); }); } catch (e) {} }
   function clearReads() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('rc:') === 0) localStorage.removeItem(k); }); } catch (e) {} }
   function make(ok, bad) {
     return new Proxy({}, {get: function (_, name) {
@@ -87,7 +91,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           if (j.error) throw new Error(j.error);
           var fresh = JSON.stringify(j.result);
           if (READS[name]) { if (fresh === old) return; st(ck, fresh); }
-          else clearReads();  // 送出、修改之後，記住的舊畫面全部作廢，不會再跳回「送出前」
+          else clearRelated(name);  // 送出、修改之後，只把同一類的舊畫面作廢（不再整個清空，其他頁還是秒開）
           if (ok) ok(j.result);
         }).catch(function (e) { if (bad && !old) bad(e); });
       };
@@ -114,20 +118,17 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
   }).catch(function () {});
   // 秒開：這一頁打開 3 秒後，背景一頁一頁把其他分頁和常用資料先載好，之後點哪一格都直接出現
   setTimeout(function () {
-    var q = ALL.filter(function (p) { return p !== PAGE && Date.now() - (+st('shellAt:' + p) || 0) > 3600 * 1000; });
+    // 省電版（12/3）：其他分頁的畫面一天只背景更新一次；資料不預先抓，點進那一頁才抓（不再一打開就同時跑 6 支重的讀取，手機不會越用越燙、越慢）
+    if (Date.now() - (+st('preAt') || 0) < 20 * 3600 * 1000) return; st('preAt', String(Date.now()));
+    var q = ALL.filter(function (p) { return p !== PAGE && Date.now() - (+st('shellAt:' + p) || 0) > 20 * 3600 * 1000; });
     (function next() {
       var p = q.shift();
-      if (!p) {
-        ['todaySummary', 'adminList', 'deskList', 'deskBookings', 'mediaList', 'bar1fPending'].forEach(function (fn, i) {
-          setTimeout(function () { try { window.google.script.run.withSuccessHandler(function () {})[fn](KEY); } catch (e) {} }, i * 1500);
-        });
-        return;
-      }
+      if (!p) return;
       fetch(EXEC + '?api=shell&page=' + p + '&key=' + encodeURIComponent(KEY)).then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.html) { st('shell:' + p, j.html); st('shellAt:' + p, String(Date.now())); }
       }).catch(function () {}).then(function () { setTimeout(next, 400); });
     })();
-  }, 3000);
+  }, 8000);
   // 右下角小按鈕 💡：點進靈感箱（Claude 上的獨立頁面，用島主自己的 Google 權限存檔；原始檔在 tools/inbox/inbox.html）
   document.addEventListener('DOMContentLoaded', function () {
     var a = document.createElement('a');
