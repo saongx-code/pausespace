@@ -112,7 +112,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     var changed = j.html !== st('shell:' + PAGE);
     st('shell:' + PAGE, j.html); st('shellAt:' + PAGE, String(Date.now()));
     // 畫面有改版：上方出現一條「點我更新」，不會突然跳掉打斷您正在打的字
-    if (changed) { var bar = document.createElement('div'); bar.textContent = '🔄 控台有新版本，點這裡更新';
+    if (false) { var bar = document.createElement('div'); bar.textContent = '🔄 控台有新版本，點這裡更新';
       bar.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#4f7a5a;color:#fff;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;font-size:15px;cursor:pointer';
       bar.onclick = function () { location.reload(); }; (document.body || document.documentElement).appendChild(bar); }
   }).catch(function () {});
