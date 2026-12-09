@@ -629,13 +629,14 @@ function vChange(code) {
 function chDraw() {
   var h = '<a class="back" href="#/services">← 島上服務</a><h1>改預約時間</h1>', i = CH.info;
   if (!i) {
-    h += '<p class="lead">療程開始 24 小時前，都可以申請改時間；島主同意後才會正式改過去。</p><div class="panel"><label for="cCode">預約編號</label><input id="cCode" autocapitalize="characters" value="' + esc(CH.code) + '" placeholder="例如 PS261025-1400-AB3">' +
+    h += '<p class="lead">療程開始 24 小時前，都可以自己改時間；選好有空的時段，送出就直接改好。</p><div class="panel"><label for="cCode">預約編號</label><input id="cCode" autocapitalize="characters" value="' + esc(CH.code) + '" placeholder="例如 PS261025-1400-AB3">' +
       '<label for="cPhone">預約時留的手機</label><input id="cPhone" inputmode="tel" value="' + esc(CH.phone) + '">' +
       '<p class="err" id="cErr" hidden></p><button class="btn coral" id="cFind" type="button" style="margin-top:12px">找我的預約</button>' +
       '<p class="note" style="margin-top:10px">預約編號在「預約申請收到了」那則 LINE 訊息裡。找不到的話，直接 <a href="https://line.me/R/ti/p/' + LINE_ID + '" style="color:#b5532f">LINE 島主</a>。</p></div>';
   } else {
-    h += '<div class="panel"><div class="note">' + (CH.done ? '目前的預約（保留中）' : '目前的預約') + '</div><b>' + esc(i.service) + '</b><div>' + esc(i.date) + '　' + esc(i.start) + '–' + esc(i.end) + '</div></div>';
-    if (CH.done) h += '<div class="panel"><h3>改期申請送出了 🌿</h3><div>想改到：<b>' + esc(CH.done.date) + '　' + esc(CH.done.start) + '–' + esc(CH.done.end) + '</b></div><p class="note">' + (CH.done.line ? '申請紀錄已經傳到您的 LINE。' : '') + '島主同意後會用 LINE 通知您；在那之前，原本的時間都幫您保留著。</p></div>';
+    h += '<div class="panel"><div class="note">' + (CH.done ? (CH.done.pending ? '目前的預約（保留中）' : '原本的預約') : '目前的預約') + '</div><b>' + esc(i.service) + '</b><div>' + esc(i.date) + '　' + esc(i.start) + '–' + esc(i.end) + '</div></div>';
+    if (CH.done && !CH.done.pending) h += '<div class="panel"><h3>幫您改好了 🌿</h3><div>新時間：<b>' + esc(CH.done.date) + '　' + esc(CH.done.start) + '–' + esc(CH.done.end) + '</b></div><p class="note">' + (CH.done.line ? '新時間也傳到您的 LINE 了。' : '') + '訂金和套票都跟著新時間走，您不用再做任何事。</p></div>';
+    else if (CH.done) h += '<div class="panel"><h3>改期申請送出了 🌿</h3><div>想改到：<b>' + esc(CH.done.date) + '　' + esc(CH.done.start) + '–' + esc(CH.done.end) + '</b></div><p class="note">' + (CH.done.line ? '申請紀錄已經傳到您的 LINE。' : '') + '島主同意後會用 LINE 通知您；在那之前，原本的時間都幫您保留著。</p></div>';
     else if (!i.canChange) h += '<div class="panel"><p>' + esc(i.reason) + '</p><a class="btn coral" href="https://line.me/R/ti/p/' + LINE_ID + '">LINE 島主</a></div>';
     else h += '<h2>選新的日期</h2><div class="dates" id="dates"></div><h2>選新的開始時間</h2><div id="times"></div><div id="chBox"></div>';
   }
@@ -643,7 +644,7 @@ function chDraw() {
   if (i && i.canChange && !CH.done) { ST = {svc: svc(i.svcKey) || {key: i.svcKey, min: i.min}, date: B.dates[0].date, start: null, change: true}; drawDates(); loadTimes(); }
 }
 function chPick() {
-  $('chBox').innerHTML = '<div class="panel" style="margin-top:14px"><div>改到 <b>' + esc(ST.date) + '　' + esc(ST.start) + '</b> 開始</div><p class="err" id="cErr" hidden></p><button class="btn coral" id="cMove" type="button" style="margin-top:10px">送出改期申請</button><p class="note" style="margin-top:8px">島主同意後才會正式改過去。</p></div>';
+  $('chBox').innerHTML = '<div class="panel" style="margin-top:14px"><div>改到 <b>' + esc(ST.date) + '　' + esc(ST.start) + '</b> 開始</div><p class="err" id="cErr" hidden></p><button class="btn coral" id="cMove" type="button" style="margin-top:10px">確定改到這個時間</button><p class="note" style="margin-top:8px">送出就直接改好，不用等島主確認。</p></div>';
   $('chBox').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 function chFind(b) {
@@ -658,9 +659,9 @@ function chFind(b) {
 function chMove(b) {
   var e = $('cErr'); e.hidden = true; b.disabled = true; b.textContent = '送出中…';
   api('bookingMove', [{code: CH.code, phone: CH.phone, date: ST.date, start: ST.start}]).then(function (r) {
-    if (!r.ok) { b.disabled = false; b.textContent = '送出改期申請'; e.hidden = false; e.textContent = r.error; return; }
+    if (!r.ok) { b.disabled = false; b.textContent = '確定改到這個時間'; e.hidden = false; e.textContent = r.error; return; }
     CH.done = r; ST = {}; chDraw(); window.scrollTo(0, 0);
-  }).catch(function () { b.disabled = false; b.textContent = '送出改期申請'; e.hidden = false; e.textContent = '送出失敗，請再試一次；一直失敗請直接 LINE 島主。'; });
+  }).catch(function () { b.disabled = false; b.textContent = '確定改到這個時間'; e.hidden = false; e.textContent = '送出失敗，請再試一次；一直失敗請直接 LINE 島主。'; });
 }
 
 /* ---------- Moon Bar ---------- */
