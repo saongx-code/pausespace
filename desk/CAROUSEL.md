@@ -23,5 +23,10 @@
 - [ ] 有沒有用到停用的舊版型或「舊風格_」的長相？
 - [ ] 內容是知識型或痛點型？最後一頁有問句或 CTA？
 
-## 四、產圖工具失敗時
-Canva 產圖回「quota_exceeded／點數用完」：**當天不要再重試**，在成品說明或 錯誤.txt 寫一次原因，隔天第一輪再試一次。不要每小時重試浪費額度，也不要改用假人交差。
+## 四、對標範本（島主 12/10 看過）
+- 知識型／痛點型：Flóra Borsi《Animeyed》（https://mymodernmet.com/flora-borsi-animeyed-ii/）——每張都是本人、整套只用「一招」超現實貫穿。我們學：一套 6 頁只用一招，每頁換姿勢。
+- 一處紅：Ole Marius Joergensen《Finding the Red》（https://artdoc.photo/articles/finding-the-red）——低彩度電影感，紅色只放在故事要說的那個東西上。
+- 日落占卜：黃海的電影海報（《黃金時代》《影》）——黑白、大留白、字少有詩意。
+
+## 五、產圖工具與點數
+一律照 ROUTINE.md 最上面「🎨 Canva 點數保護」：排版加字用免費工具；一套最多 6 次產圖、不重抽；失敗一次就停到隔天；每次都記在「Canva用量」分頁。
