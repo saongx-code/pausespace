@@ -272,6 +272,10 @@ B. 發出（時間到了的列）
 C. 回留言（每一輪都做，一輪最多 10 則）
 1. Windsor get_data（connector threads，fields reply_id、reply_root_post_id、reply_to_id、reply_username、reply_text、reply_timestamp，date_preset last_3dT）。
 2. 找出別人（reply_username 不是 saongx）的留言，而且底下還沒有 saongx 回過（沒有任何 saongx 的 reply_to_id 等於這則的 reply_id）。
+   **Windsor 的留言資料會晚好幾個小時（快取），看不到自己剛回的。所以一定要用「已回紀錄」判斷，不能只靠 get_data**（12/11 同一則留言被回了 4 次）：
+   - 紀錄檔：雲端「島主每日靈感」資料夾（15AU5P-K3CQresOqh7XSdwSkPKn2QkreM）裡的「Threads已回留言.json」（陣列，每筆 {"reply_id","at","text"}）。沒有就用 create_file 建一個（textContent "[]"，application/json，disableConversionToGoogleType true）。
+   - 回之前先讀它：reply_id 已經在裡面的，絕對不要再回。回完立刻把這筆加進去（用 update_file 覆寫整個陣列）。
+   - 同一個人在同一篇底下，一天最多回 2 則；對方只是一直接龍、沒有新問題的，就不要再回。
 3. 用 execute_action（connector threads，action create_reply，reply_to_id＝那則的 reply_id）回一句，150 字內。口吻照島主自己的回法：短、調皮、像朋友（例：「要一起泡嗎？」「帶上我」）；先接住對方的話，可以順勢反問一句讓對話繼續。
 4. 問價格、時間、怎麼預約 → 回「私訊我，或加官方 LINE 直接幫你排」。問身體、情緒狀況 → 只陪伴、不診斷、不保證，邀他私訊。
 5. 罵人、廣告、抱怨、負評、政治、性暗示太露骨的：不要回，寫進最後回報讓島主看。
