@@ -151,8 +151,11 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         if (!box) return;
         box.innerHTML = l.length ? l.map(function (x) {
           return '<div style="border-top:1px solid #eee5d6;padding:10px 0"><div style="font-size:12px;color:#7a7468">' + E(x.at) + (x.done ? '｜✓ 好了 ' + E(x.doneAt) : '｜⏳ 處理中（AI 每小時 :07 會處理）') + '</div><div style="margin:4px 0;color:#7a7468">「' + E(x.text) + '」</div>' +
-            (x.done ? '<div style="white-space:pre-wrap;background:#f7f3ec;border-radius:10px;padding:10px;font-size:15px">' + E(x.result) + '</div>' + (x.links || []).map(function (u) { return '<a href="' + E(u.url || u) + '" target="_blank" style="display:block;margin-top:4px;font-size:14px">' + E(u.name || u.url || u) + '</a>'; }).join('') + (x.seen ? '' : '<button type="button" data-tseen="' + E(x.id) + '" style="margin-top:6px;border:1px solid #d9d0bf;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px">看過了</button>') : '') + '</div>';
+            (x.done ? '<div style="white-space:pre-wrap;background:#f7f3ec;border-radius:10px;padding:10px;font-size:15px">' + E(x.result) + '</div>' + (x.links || []).map(function (u) { return '<a href="' + E(u.url || u) + '" target="_blank" style="display:block;margin-top:4px;font-size:14px">' + E(u.name || u.url || u) + '</a>'; }).join('') : '') + '</div>';
         }).join('') : '<p style="color:#7a7468">還沒有交辦過事情</p>';
+        // 打開交辦面板＝看過了：做好的交辦自動標成看過，不用再一筆一筆按（島主 12/7 交辦）
+        var nw = l.filter(function (x) { return x.done && !x.seen; });
+        if (nw.length) Promise.all(nw.map(function (x) { return run('taskSeen', x.id).catch(function () {}); })).then(function () { dot.style.display = 'none'; });
       }).catch(function () { if (box) box.innerHTML = '<p style="color:#a0453a">讀取失敗，等一下再試</p>'; });
     };
     setTimeout(function () { list(null); }, 5000);
@@ -174,8 +177,6 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         if (s) { var v = document.getElementById('tText').value.trim(); if (!v) return; s.disabled = true; s.textContent = '送出中…';
           run('taskAdd', v).then(function (r) { s.disabled = false; s.textContent = '送出交辦'; if (r && r.ok) { document.getElementById('tText').value = ''; document.getElementById('tMsg').textContent = '✓ 收到了，AI 下次整點 :07 會處理'; list(document.getElementById('tList')); } else document.getElementById('tMsg').textContent = (r && r.error) || '沒有成功'; }).catch(function (e) { s.disabled = false; s.textContent = '送出交辦'; document.getElementById('tMsg').textContent = '沒有成功：' + e.message; });
           return; }
-        var k = ev.target.closest('[data-tseen]');
-        if (k) { k.disabled = true; run('taskSeen', k.getAttribute('data-tseen')).then(function () { list(document.getElementById('tList')); }); }
       });
     };
   });
