@@ -525,7 +525,7 @@ function vDone(r) {
     '<div class="eyebrow">Received</div><h1>申請收到了</h1><div class="panel"><div class="note">預約編號</div><div class="code">' + esc(r.code) + '</div>' +
     '<div>' + esc(r.service) + '｜' + esc(r.date) + ' ' + esc(r.start) + '–' + esc(r.end) + '</div><div class="note">狀態：' + (r.needDeposit ? '等待訂金與島主確認' : '等待島主確認') + '</div></div>' +
     (r.needDeposit ? '<div class="panel"><h3>最後一步：' + (r.full ? '全額預付 ' + money(r.deposit) : '匯 ' + money(r.deposit) + ' 訂金') + '</h3><div class="bank" id="bank">' + esc(r.bankInfo) + '</div>' +
-      '<button class="btn ghost" type="button" id="copyBank">複製匯款資料</button>' +
+      '<button class="btn ghost" type="button" id="copyBank">複製帳號</button>' +
       '<label for="dLast5">匯款後，填寫您的帳號末五碼</label><input id="dLast5" inputmode="numeric" maxlength="5"><p class="err" id="dErr" hidden></p>' +
       '<button class="btn coral" type="button" id="dSend" style="margin-top:10px">我已匯款，送出</button><p class="note" id="dOk" hidden>收到了！島主核對後，會在官方 LINE 通知您預約正式成立。</p></div>' : '') +
     lineBind(ST.last && ST.last.phone, '把預約確認傳到我的 LINE', '按下去會打開官方 LINE，訊息已經幫您填好，按「傳送」就完成。之後島主確認、課後小卡都會直接送到您的 LINE。') +
@@ -613,10 +613,15 @@ function vReport() {
     '<label for="rPhone">預約時留的手機</label><input id="rPhone" inputmode="tel"><label for="rLast5">匯款帳號末五碼</label><input id="rLast5" inputmode="numeric" maxlength="5">' +
     '<p class="err" id="rErr" hidden></p><p class="note" id="rOk" hidden>收到了！島主核對後，會在官方 LINE 通知您預約正式成立。</p><button class="btn coral" id="rSend" type="button" style="margin-top:12px">我已匯款，送出</button></div>');
 }
+// 只複製帳號數字；LINE 內建瀏覽器不支援新寫法時，用舊方法備援
+function copyText(txt, done) {
+  function legacy() { var a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(a); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, legacy); else legacy();
+}
 function report(code, phone, last5, err, btn, ok) {
   err.hidden = true; btn.disabled = true;
   api('reportDeposit', [{code: code, phone: phone, last5: last5}]).then(function (r) {
-    btn.disabled = false; if (!r.ok) { err.hidden = false; err.textContent = r.error; return; } ok();
+    btn.disabled = false; if (!r.ok) { err.hidden = false; err.textContent = r.error; return; } if (r.lost) { err.hidden = false; err.textContent = r.message; btn.hidden = true; return; } ok();
   }).catch(function () { btn.disabled = false; err.hidden = false; err.textContent = '送出失敗，請再試一次。'; });
 }
 
@@ -1187,7 +1192,7 @@ document.addEventListener('click', function (ev) {
   }
   if (t.dataset.pick) { ST.svc = svc(t.dataset.pick); drawForm(); return; }
   if (t.id === 'fSend') return sendBooking();
-  if (t.id === 'copyBank') { var txt = $('bank').textContent; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { t.textContent = '已複製'; }); return; }
+  if (t.id === 'copyBank') { var raw = $('bank').textContent, m = raw.match(/帳號[：:]\s*([\d-]{6,})/), txt = (m ? m[1] : raw).replace(/\D/g, '') || raw; copyText(txt, function () { t.textContent = '已複製帳號 ' + txt; }); return; }
   if (t.id === 'dSend') return report(ST.last.code, ST.last.phone, $('dLast5').value.trim(), $('dErr'), t, function () { $('dOk').hidden = false; t.hidden = true; });
   if (t.id === 'cFind') return chFind(t);
   if (t.id === 'cMove') return chMove(t);
