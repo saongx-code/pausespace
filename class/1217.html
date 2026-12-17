@@ -325,7 +325,7 @@ function updReel(){
   const n = donePairs().length, mv = !!photos.moveA;
   $('reelCount').textContent = '完成 ' + n + ' / 6 組對照' + (mv ? '　·　運鏡影片已放進來' : '');
   $('makeBtn').disabled = n === 0 && !mv; $('picBtn').disabled = n === 0;
-  if (!busy) { prepImgs().then(()=>drawFrame(n ? 2.4 : 0.5)); }
+  if (!busy) { prepImgs().then(()=>drawFrame(1.6)); }
 }
 function cover(im, x, y, w, h){
   if (!im) return; const iw = mw(im), ih = mh(im), s = Math.max(w/iw, h/ih), sw = w/s, sh = h/s;
@@ -339,66 +339,81 @@ const SERIF = '"Noto Serif TC", serif', BOD = '"Bodoni Moda", Georgia, serif', S
 function timeline(){
   const pairs = donePairs(), seg = [];
   seg.push({k:'cover', d:2.2});
-  pairs.forEach(p => { const hasV = photos[p.id+'A'].vid || photos[p.id+'B'].vid; seg.push({k:'pair', p, d: hasV ? 4.5 : 2.4, vids: hasV ? [p.id+'A', p.id+'B'] : []}); });
+  pairs.forEach(p => { const hasV = photos[p.id+'A'].vid || photos[p.id+'B'].vid; seg.push({k:'pair', p, d: hasV ? 4.5 : 2.6, vids: hasV ? [p.id+'A', p.id+'B'] : []}); });
   if (photos.moveA) { const m = imgs.moveA, dur = m && isFinite(m.duration) && m.duration > 0 ? m.duration : 5; seg.push({k:'move', d: Math.max(2, Math.min(6, dur)), vids:['moveA']}); }
   if (pairs.length) seg.push({k:'grid', d:2.6});
   seg.push({k:'end', d:2.2});
   let t = 0; seg.forEach(s => { s.t0 = t; t += s.d; });
   return {seg, total:t};
 }
+let GRAIN = null;
+function grain(){ if (GRAIN) return GRAIN; const g = document.createElement('canvas'); g.width = g.height = 256; const c = g.getContext('2d'), d = c.createImageData(256,256); for (let i=0;i<d.data.length;i+=4){ const v = Math.random()*255|0; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; } c.putImageData(d,0,0); return GRAIN = g; }
+function coverZ(im, x, y, w, h, z, dx){ cx.save(); cx.beginPath(); cx.rect(x,y,w,h); cx.clip(); const zw = w*z, zh = h*z; cover(im, x-(zw-w)/2+(dx||0), y-(zh-h)/2, zw, zh); cx.restore(); }
+function shade(y0, y1, a){ const g = cx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,'rgba(20,16,14,0)'); g.addColorStop(1,'rgba(20,16,14,'+a+')'); cx.fillStyle = g; cx.fillRect(0,y0,W,y1-y0); }
+const pop = t => { t = Math.max(0, Math.min(1, t)); const c = 1.7; return 1 + (c+1)*Math.pow(t-1,3) + c*Math.pow(t-1,2); };
 function drawFrame(t){
   const {seg} = timeline(); const s = seg.find(x => t >= x.t0 && t < x.t0 + x.d) || seg[seg.length-1];
-  const lt = t - s.t0;
-  cx.fillStyle = C.bg; cx.fillRect(0,0,W,H);
+  const lt = t - s.t0, afters = donePairs().map(p => imgs[p.id+'B']).filter(Boolean);
+  cx.globalAlpha = 1; cx.fillStyle = C.ink; cx.fillRect(0,0,W,H);
   if (s.k === 'cover') {
-    const a = ease(lt/0.8);
-    cx.globalAlpha = a;
-    text('PAUSE SPACE 空白空拍', W/2, 170, '500 26px '+SANS, C.mut);
-    ['NO','UGLY','PEOPLE'].forEach((w,i) => text(w, 70, 430 + i*150 + (1-ease((lt-i*.15)/.7))*40, '500 150px '+BOD, C.ink, 'left'));
-    cx.fillStyle = C.ink; cx.fillRect(70, 820, W-140, 2);
-    text('島主項項｜我的手機裡，', 70, 900, '700 40px '+SERIF, C.ink, 'left');
-    text('沒有醜的人', 70, 960, '700 40px '+SERIF, C.ink, 'left');
-    text('我今晚的手機攝影 BEFORE ／ AFTER', 70, 1060, '500 28px '+SANS, C.or, 'left');
+    if (afters.length) { const i = Math.floor(lt/0.55) % afters.length; coverZ(afters[i], 0, 0, W, H, 1.08 + 0.04*Math.sin(lt*2)); }
+    cx.fillStyle = 'rgba(20,16,14,.62)'; cx.fillRect(0,0,W,H);
+    text('PAUSE SPACE 空白空拍', 60, 140, '500 24px '+SANS, '#F7DCCD', 'left');
+    ['NO','UGLY','PEOPLE'].forEach((w,i) => { const k = pop((lt - 0.15 - i*0.22)/0.45); if (k <= 0) return; cx.save(); cx.translate(60, 470 + i*165); cx.scale(1 + (1-k)*0.6, 1 + (1-k)*0.6); cx.globalAlpha = Math.min(1, k*1.4); text(w, 0, 0, '500 170px '+BOD, '#F3E9DA', 'left'); cx.restore(); });
+    const u = ease((lt-0.9)/0.5); cx.fillStyle = C.or; cx.fillRect(60, 860, (W-120)*u, 8);
+    cx.globalAlpha = ease((lt-1.1)/0.5);
+    text('島主項項｜我的手機裡，', 60, 950, '700 42px '+SERIF, '#fff', 'left');
+    text('沒有醜的人', 60, 1012, '700 42px '+SERIF, '#fff', 'left');
+    text('BEFORE ／ AFTER', 60, 1100, '700 30px '+BOD, C.or, 'left');
     cx.globalAlpha = 1;
   } else if (s.k === 'pair') {
-    const p = s.p, A = imgs[p.id+'A'], B = imgs[p.id+'B'];
-    const bx = 60, bw = W-120, bh = 520;
-    text(p.name, W/2, 110, '700 52px '+SERIF, C.ink);
-    // before
-    const ia = ease(lt/0.5);
-    cx.globalAlpha = ia; rr(bx, 150, bw, bh, 22); cx.save(); cx.clip(); cover(A, bx, 150, bw, bh); cx.restore();
-    label('BEFORE', bx+20, 190, C.ink);
-    // after slides up
-    const ib = ease((lt-0.8)/0.6), y2 = 700 + (1-ib)*120;
-    cx.globalAlpha = ib; rr(bx, y2, bw, bh, 22); cx.save(); cx.clip(); cover(B, bx, y2, bw, bh); cx.restore();
-    label('AFTER', bx+20, y2+40, C.or);
-    cx.globalAlpha = 1;
-    if (lt > 1.1) { const v = ease((lt-1.1)/0.3); cx.save(); cx.translate(W/2, 685); cx.scale(v, v); cx.beginPath(); cx.arc(0,0,48,0,7); cx.fillStyle = C.or; cx.fill(); cx.lineWidth = 8; cx.strokeStyle = C.bg; cx.stroke(); text('VS', 0, 14, '700 36px '+BOD, '#fff'); cx.restore(); }
+    const p = s.p, A = imgs[p.id+'A'], B = imgs[p.id+'B'], d = s.d;
+    const ws = Math.min(1.0, d*0.38), we = ws + 0.55, z = 1.02 + 0.08*(lt/d);
+    coverZ(A, 0, 0, W, H, z, -20*(lt/d));
+    const wx = W*ease((lt-ws)/(we-ws));
+    if (wx > 0) { cx.save(); cx.beginPath(); cx.rect(0,0,wx,H); cx.clip(); coverZ(B, 0, 0, W, H, z, 20*(lt/d)); cx.restore(); }
+    shade(H*0.55, H, .85); shade(0, 0, 0);
+    if (wx > 2 && wx < W-2) { cx.fillStyle = '#fff'; cx.shadowColor = 'rgba(0,0,0,.35)'; cx.shadowBlur = 18; cx.fillRect(wx-3, 0, 6, H); cx.shadowBlur = 0;
+      cx.beginPath(); cx.arc(wx, H/2, 46, 0, 7); cx.fillStyle = C.or; cx.fill(); text('VS', wx, H/2+13, '700 34px '+BOD, '#fff'); }
+    if (lt < we) stamp('BEFORE', 40, 80, C.ink, ease(lt/0.25));
+    if (lt > ws + 0.3) stamp('AFTER', W-40, 80, C.or, ease((lt-ws-0.3)/0.25), true);
+    const tk = ease((lt-0.15)/0.5);
+    cx.globalAlpha = tk; text(p.name, 60, H-150 + (1-tk)*30, '700 88px '+SERIF, '#fff', 'left');
+    text(lt > we ? '換一個方法，就換一個樣子' : '先隨便拍一張', 60, H-90, '500 28px '+SANS, '#F7DCCD', 'left'); cx.globalAlpha = 1;
   } else if (s.k === 'move') {
-    cx.fillStyle = C.ink; cx.fillRect(0,0,W,H);
-    cover(imgs.moveA, 0, 0, W, H);
-    label('我的運鏡', 40, 90, C.or);
+    coverZ(imgs.moveA, 0, 0, W, H, 1.0);
+    shade(H*0.6, H, .8);
+    stamp('MOVE', 40, 80, C.or, ease(lt/0.25));
+    cx.globalAlpha = ease((lt-0.2)/0.5); text('我的運鏡', 60, H-110, '700 80px '+SERIF, '#fff', 'left'); cx.globalAlpha = 1;
   } else if (s.k === 'grid') {
     const ps = donePairs(), n = ps.length, cols = n > 2 ? 2 : 1, rows = Math.ceil(n/cols);
-    text('今晚的 AFTER', W/2, 120, '700 48px '+SERIF, C.ink);
-    const gx = 50, gy = 170, gw = W-100, gh = H-330, g = 14, cw = (gw-g*(cols-1))/cols, ch = (gh-g*(rows-1))/rows;
+    cx.fillStyle = '#EFEAE2'; cx.fillRect(0,0,W,H);
+    text('今晚的 AFTER', W/2, 120, '700 50px '+SERIF, C.ink);
+    const gx = 70, gy = 170, gw = W-140, gh = H-330, g = 26, cw = (gw-g*(cols-1))/cols, ch = (gh-g*(rows-1))/rows;
     ps.forEach((p,i) => {
-      const a = ease((lt - i*0.18)/0.5); cx.globalAlpha = a;
-      const x = gx + (i%cols)*(cw+g), y = gy + Math.floor(i/cols)*(ch+g) + (1-a)*30;
-      rr(x, y, cw, ch, 16); cx.save(); cx.clip(); cover(imgs[p.id+'B'], x, y, cw, ch); cx.restore();
+      const k = pop((lt - 0.1 - i*0.16)/0.45); if (k <= 0) return;
+      const x = gx + (i%cols)*(cw+g) + cw/2, y = gy + Math.floor(i/cols)*(ch+g) + ch/2, rot = ((i*37)%7 - 3) * Math.PI/180;
+      cx.save(); cx.translate(x, y); cx.rotate(rot); cx.scale(k, k);
+      cx.shadowColor = 'rgba(0,0,0,.25)'; cx.shadowBlur = 24; cx.shadowOffsetY = 10; cx.fillStyle = '#fff'; cx.fillRect(-cw/2-10, -ch/2-10, cw+20, ch+20); cx.shadowColor = 'transparent';
+      cover(imgs[p.id+'B'], -cw/2, -ch/2, cw, ch); cx.restore();
     });
-    cx.globalAlpha = 1;
-    text(n + ' 組練習，' + n + ' 個新的自己', W/2, H-90, '500 30px '+SANS, C.mut);
+    cx.globalAlpha = ease((lt-0.8)/0.5); text(n + ' 組練習，' + n + ' 個新的自己', W/2, H-90, '500 32px '+SANS, C.mut); cx.globalAlpha = 1;
   } else {
-    const a = ease(lt/0.8); cx.globalAlpha = a;
-    cx.fillStyle = C.ink; cx.fillRect(0,0,W,H);
-    ['NO','UGLY','PEOPLE'].forEach((w,i) => text(w, W/2, 440 + i*130, '500 130px '+BOD, '#EFEAE2'));
-    text('沒有不上相的人，', W/2, 860, '700 40px '+SERIF, '#EFEAE2');
-    text('只有還沒被好好看見的人。', W/2, 920, '700 40px '+SERIF, '#EFEAE2');
-    text('島主項項　@saongx', W/2, 1060, '500 30px '+SANS, '#F7DCCD');
+    if (afters.length) { coverZ(afters[afters.length-1], 0, 0, W, H, 1.1 + 0.03*lt); }
+    cx.fillStyle = 'rgba(20,16,14,.78)'; cx.fillRect(0,0,W,H);
+    const a = ease(lt/0.6); cx.globalAlpha = a;
+    ['NO','UGLY','PEOPLE'].forEach((w,i) => text(w, W/2, 420 + i*135, '500 135px '+BOD, '#F3E9DA'));
+    cx.fillStyle = C.or; cx.fillRect(W/2-60, 760, 120*ease((lt-0.3)/0.4), 6);
+    text('沒有不上相的人，', W/2, 860, '700 42px '+SERIF, '#fff');
+    text('只有還沒被好好看見的人。', W/2, 922, '700 42px '+SERIF, '#fff');
+    text('島主項項　@saongx', W/2, 1070, '500 30px '+SANS, '#F7DCCD');
     cx.globalAlpha = 1;
   }
+  if (lt < 0.14 && s !== seg[0]) { cx.fillStyle = 'rgba(255,255,255,'+(0.55*(1-lt/0.14))+')'; cx.fillRect(0,0,W,H); }
+  cx.save(); cx.globalAlpha = 0.07; cx.globalCompositeOperation = 'overlay'; const gr = grain(), ox = (t*997)%256|0, oy = (t*613)%256|0;
+  for (let y = -oy; y < H; y += 256) for (let x = -ox; x < W; x += 256) cx.drawImage(gr, x, y); cx.restore();
 }
+function stamp(t, x, y, bg, a, right){ if (a <= 0) return; cx.save(); cx.globalAlpha = Math.min(1,a); cx.font = '700 30px '+BOD; const w = cx.measureText(t).width + 36, sx = right ? x - w : x; rr(sx, y-38, w, 54, 8); cx.fillStyle = bg; cx.fill(); text(t, sx + 18, y, '700 30px '+BOD, '#fff', 'left'); cx.restore(); }
 function label(t, x, y, bg){ cx.font = '700 24px '+BOD; const w = cx.measureText(t).width + 28; rr(x, y-30, w, 42, 10); cx.fillStyle = bg; cx.fill(); text(t, x+14, y, '700 24px '+BOD, '#fff', 'left'); }
 
 let busy = false, outFile = null;
@@ -441,7 +456,7 @@ async function shareOrSave(file){
 $('saveBtn').addEventListener('click', () => outFile && shareOrSave(outFile));
 $('picBtn').addEventListener('click', async () => {
   await prepImgs(); const ps = donePairs(); if (!ps.length) return;
-  const {seg} = timeline(); const s = seg.find(x => x.k === 'pair'); drawFrame(s.t0 + 2.3);
+  const {seg} = timeline(); const s = seg.find(x => x.k === 'pair'); drawFrame(s.t0 + s.d - 0.05);
   cv.hidden = false; $('vid').hidden = true;
   cv.toBlob(b => shareOrSave(new File([b], 'NO-UGLY-PEOPLE.jpg', {type:'image/jpeg'})), 'image/jpeg', .92);
 });
