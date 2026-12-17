@@ -144,7 +144,7 @@ section{display:flex;flex-direction:column;gap:16px}
   <details class="extra">
     <summary>拍完三組，再打開：團體合照和特寫</summary>
     <p><b>團體合照</b>：鏡頭舉高往下拍，每張臉都看得到；最邊邊的人身體轉向中間。</p>
-    <p><b>特寫</b>：留下事物的故事性，一雙握著杯子的手、一縷被風吹起的頭髮。再找一個不同的視角。</p>
+    <p><b>特寫</b>：用最大倍率，留下事物的故事性，一雙握著杯子的手、一縷被風吹起的頭髮。再找一個不同的視角。</p>
   </details>
 </section>
 
@@ -226,11 +226,11 @@ section{display:flex;flex-direction:column;gap:16px}
 {
 const PAIRS = [
   {id:'head', mount:'p-head', name:'頭像', task:'幫夥伴拍一張頭像。',
-   tip:'<div style="display:flex;gap:14px;align-items:center"><div class="thirds"><i style="left:33.3%;top:0;bottom:0;width:1px"></i><i style="left:66.6%;top:0;bottom:0;width:1px"></i><i style="top:33.3%;left:0;right:0;height:1px"></i><i style="top:66.6%;left:0;right:0;height:1px"></i></div><ul><li>打開相機格線：設定 → 相機 → 格線</li><li>把人放在中間<b>四個交叉點</b>上，其他不用在意</li><li>鏡頭<b>對準眼睛</b></li></ul></div>'},
+   tip:'<div style="display:flex;gap:14px;align-items:center"><div class="thirds"><i style="left:33.3%;top:0;bottom:0;width:1px"></i><i style="left:66.6%;top:0;bottom:0;width:1px"></i><i style="top:33.3%;left:0;right:0;height:1px"></i><i style="top:66.6%;left:0;right:0;height:1px"></i></div><ul><li>打開相機格線：設定 → 相機 → 格線</li><li>把人放在中間<b>四個交叉點</b>上，其他不用在意</li><li>用<b>最大倍率</b>的鏡頭（3x 以上）</li><li>鏡頭<b>對準眼睛</b></li></ul></div>'},
   {id:'half', mount:'p-half', name:'半身', task:'幫夥伴拍一張半身。',
-   tip:'<ul><li>鏡頭<b>對準鎖骨</b></li><li>人一樣放在交叉點上</li><li>裁在腰上，不要切在手肘、手腕</li></ul>'},
+   tip:'<ul><li>用 <b>2x</b> 鏡頭</li><li>鏡頭<b>對準鎖骨、心臟</b></li><li>人一樣放在交叉點上</li><li>裁在腰上，不要切在手肘、手腕</li></ul>'},
   {id:'full', mount:'p-full', name:'全身', task:'幫夥伴拍一張全身。',
-   tip:'<ul><li>鏡頭<b>對準大腿</b></li><li>腳底貼近畫面下緣，人會顯高</li><li>人放在左邊或右邊那條線上，旁邊留空氣</li></ul>'},
+   tip:'<ul><li>用 <b>1x</b> 鏡頭</li><li>鏡頭<b>對準大腿</b></li><li>腳底貼近畫面下緣，人會顯高</li><li>人放在左邊或右邊那條線上，旁邊留空氣</li></ul>'},
   {id:'thing', mount:'p-thing', name:'物品', task:'拍你手上的飲料，或桌上任何一樣東西。',
    tip:'<ul><li><b>平視</b>：鏡頭和物品一樣高，最立體</li><li><b>45 度</b>：像坐在桌前看，最有日常感</li><li><b>正上方</b>：從頭頂往下拍，最整齊</li><li><b>靠近拍質感，退一步拍故事</b></li></ul><p>挑一個角度，再拍一次。</p>'},
   {id:'exp', mount:'p-exp', name:'曝光', task:'對著同一個畫面，先直接按快門。',
