@@ -129,11 +129,11 @@ section{display:flex;flex-direction:column;gap:16px}
   <h1>島主項項｜我的手機裡，沒有醜的人</h1>
   <p>今晚不先給答案。每一題都先讓你自己拍，再打開島主的提示重拍一次，前後一比，你會自己看見差別。</p>
   <div class="how">
-    <div><b>1</b>先隨便拍</div>
+    <div><b>1</b>原相機隨便拍</div>
     <div><b>2</b>解鎖提示</div>
-    <div><b>3</b>照著再拍</div>
+    <div><b>3</b>照提示再拍</div>
   </div>
-  <p class="warn">請用 Safari 或 Chrome 打開這一頁。照片只留在你自己的手機，不會上傳。最後可以把今晚的前後對照，一鍵做成限動影片。</p>
+  <p class="warn"><b>拍照請用手機原本的相機</b>（才有九宮格和亮度調整），拍好回到這一頁，點格子從相簿選照片。請用 Safari 或 Chrome 打開這一頁；照片只留在你自己的手機，不會上傳。最後可以把今晚的前後對照，一鍵做成限動影片。</p>
 </header>
 
 <section id="s1">
@@ -220,7 +220,7 @@ section{display:flex;flex-direction:column;gap:16px}
   <div><p><b>課後福利：岩盤浴＋皮膚管理</b><span>學員價 NT$1,000　·　一人一次</span></p><a href="../#/book/mens">預約</a></div>
 </aside>
 
-<input type="file" id="picker" accept="image/*" capture="environment" hidden>
+<input type="file" id="picker" accept="image/*" hidden>
 
 <script>
 {
@@ -257,8 +257,8 @@ function render(p){
     '<h3>'+p.name+(a&&b?'<span class="ok">完成</span>':'')+'</h3>' +
     '<p class="task">'+p.task+'</p>' +
     '<div class="slots">' +
-      slot(p,'A','BEFORE','先隨便拍','不用想，直接拍',a,false) +
-      slot(p,'B','AFTER','照提示再拍','先拍左邊才能開',b,!open) +
+      slot(p,'A','BEFORE','先隨便拍','用原相機拍好，點這裡選照片',a,false) +
+      slot(p,'B','AFTER','照提示再拍','用原相機拍好，點這裡選照片',b,!open) +
       (a&&b?'<span class="vs">VS</span>':'') +
     '</div>' +
     (open ? '<div class="tip"><strong>島主的提示</strong>'+p.tip+'</div>' : '<p class="locked">🔒 拍完 BEFORE，島主的提示就會出現</p>') +
@@ -268,7 +268,7 @@ function render(p){
 function slot(p,k,tag,lbl,sub,ph,lock){
   return '<button type="button" class="slot '+(k==='B'?'b ':'')+(ph?'has ':'')+(lock?'lock':'')+'" data-k="'+p.id+k+'"'+(lock?' aria-disabled="true"':'')+' aria-label="'+p.name+' '+tag+'">' +
     '<span class="tag">'+tag+'</span>' + (ph?'<img alt="" src="'+ph.url+'">':'') +
-    '<span class="cam">📷</span><span class="lbl">'+lbl+'</span><span class="sub">'+sub+'</span></button>';
+    '<span class="cam">＋</span><span class="lbl">'+lbl+'</span><span class="sub">'+sub+'</span></button>';
 }
 function renderAll(){ PAIRS.forEach(render); updReel(); }
 
