@@ -47,7 +47,9 @@ section{display:flex;flex-direction:column;gap:16px}
 .task{font-size:15px}
 .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
 .slot{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1.5px dashed var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:8px;text-align:center}
-.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot img,.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.single .slots{grid-template-columns:minmax(0,1fr)}
+.single .slot{aspect-ratio:9/16;max-height:420px;width:auto}
 .slot .tag{position:absolute;left:8px;top:8px;z-index:2;font-family:var(--bod);font-weight:700;font-size:12px;letter-spacing:.08em;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:6px}
 .slot .cam{font-size:28px;line-height:1}
 .slot .lbl{font-size:14px;font-weight:700}
@@ -169,6 +171,7 @@ section{display:flex;flex-direction:column;gap:16px}
     <div><b>跟拍</b><span>跟在人身後走</span></div>
     <div><b>拍穩</b><span>雙手握、手肘夾緊、膝蓋微彎走</span></div>
   </div>
+  <div id="p-move"></div>
 </section>
 
 <section id="reel" class="reel">
@@ -234,7 +237,7 @@ const PAIRS = [
    tip:'<ul><li><b>平視</b>：鏡頭和物品一樣高，最立體</li><li><b>45 度</b>：像坐在桌前看，最有日常感</li><li><b>正上方</b>：從頭頂往下拍，最整齊</li><li><b>靠近拍質感，退一步拍故事</b></li></ul><p>挑一個角度，再拍一次。</p>'},
   {id:'exp', mount:'p-exp', name:'故事性', task:'拍一張你覺得「有故事」的照片：一個人，或一樣東西。',
    tip:'<ul><li>用<b>最大倍率</b>靠近，只拍一個局部</li><li>留下<b>人的痕跡</b>：握著杯子的手、咬一口的甜點、杯緣的口紅印</li><li>拍<b>動作的瞬間</b>：倒水、翻書、撥頭髮</li><li>留一點<b>環境線索</b>，讓人猜得到這是哪裡、什麼時候</li><li>換一個<b>不同的視角</b></li></ul><p>讓看的人忍不住想問「然後呢？」，再拍一次。</p>'},
-  {id:'view', mount:'p-view', name:'視角', task:'拍一張你覺得「很普通」的限動畫面。',
+  {id:'view', mount:'p-view', name:'視角', vid:true, task:'拍一則你覺得「很普通」的限動畫面，照片或影片都可以。',
    tip:'<ul><li><b>貼地</b>：手機貼近地面往上拍</li><li><b>從上往下</b>：站高一點往下拍</li><li><b>穿過前景</b>：隔著杯子、玻璃、葉子拍</li><li><b>倒影</b>：鏡子、窗戶、地上的水</li></ul><p>換一個視角，同一個東西再拍一次。</p>'}
 ];
 
@@ -256,8 +259,8 @@ function render(p){
     '<h3>'+p.name+(a&&b?'<span class="ok">完成</span>':'')+'</h3>' +
     '<p class="task">'+p.task+'</p>' +
     '<div class="slots">' +
-      slot(p,'A','BEFORE','先隨便拍','用原相機拍好，點這裡選照片',a,false) +
-      slot(p,'B','AFTER','照提示再拍','用原相機拍好，點這裡選照片',b,!open) +
+      slot(p,'A','BEFORE','先隨便拍','用原相機拍好，點這裡選'+(p.vid?'照片或影片':'照片'),a,false) +
+      slot(p,'B','AFTER','照提示再拍','用原相機拍好，點這裡選'+(p.vid?'照片或影片':'照片'),b,!open) +
       (a&&b?'<span class="vs">VS</span>':'') +
     '</div>' +
     (open ? '<div class="tip"><strong>島主的提示</strong>'+p.tip+'</div>' : '<p class="locked">🔒 拍完 BEFORE，島主的提示就會出現</p>') +
@@ -266,15 +269,22 @@ function render(p){
 }
 function slot(p,k,tag,lbl,sub,ph,lock){
   return '<button type="button" class="slot '+(k==='B'?'b ':'')+(ph?'has ':'')+(lock?'lock':'')+'" data-k="'+p.id+k+'"'+(lock?' aria-disabled="true"':'')+' aria-label="'+p.name+' '+tag+'">' +
-    '<span class="tag">'+tag+'</span>' + (ph?'<img alt="" src="'+ph.url+'">':'') +
+    '<span class="tag">'+tag+'</span>' + (ph?(ph.vid?'<video muted playsinline autoplay loop src="'+ph.url+'"></video>':'<img alt="" src="'+ph.url+'">'):'') +
     '<span class="cam">＋</span><span class="lbl">'+lbl+'</span><span class="sub">'+sub+'</span></button>';
 }
-function renderAll(){ PAIRS.forEach(render); updReel(); }
+function renderMove(){
+  const m = photos.moveA;
+  $('p-move').innerHTML = '<div class="pair single"><h3>我的運鏡'+(m?'<span class="ok">完成</span>':'')+'</h3>' +
+    '<p class="task">用原相機錄一段 3–5 秒的運鏡，放進來，最後會一起剪進你的限動影片。</p>' +
+    '<div class="slots">' + slot({id:'move',name:'運鏡'},'A','MOVE','放進你的運鏡影片','用原相機錄好，點這裡選影片',m,false) + '</div>' +
+    (m ? '<button class="redo" type="button" data-redo="move">清掉，重新錄</button>' : '') + '</div>';
+}
+function renderAll(){ PAIRS.forEach(render); renderMove(); updReel(); }
 
 let want = null;
 document.addEventListener('click', e => {
   const s = e.target.closest('.slot');
-  if (s) { if (s.classList.contains('lock')) return; want = s.dataset.k; $('picker').value=''; $('picker').click(); return; }
+  if (s) { if (s.classList.contains('lock')) return; want = s.dataset.k; const pk=$('picker'); pk.accept = /^(view|move)/.test(want) ? (want==='moveA'?'video/*':'image/*,video/*') : 'image/*'; pk.value=''; pk.click(); return; }
   const r = e.target.closest('[data-redo]');
   if (r) { const id=r.dataset.redo; ['A','B'].forEach(x=>{const k=id+x; if(photos[k]){URL.revokeObjectURL(photos[k].url); delete photos[k]; DB.del(k);} }); renderAll(); }
 });
@@ -282,12 +292,13 @@ $('picker').addEventListener('change', async () => {
   const f = $('picker').files && $('picker').files[0]; if (!f || !want) return;
   const k = want; want = null;
   try {
-    const blob = await shrink(f);
+    const isV = /^video/.test(f.type) || /\.(mov|mp4|m4v|webm)$/i.test(f.name||'');
+    const blob = isV ? f : await shrink(f);
     if (photos[k]) URL.revokeObjectURL(photos[k].url);
-    photos[k] = {blob, url: URL.createObjectURL(blob)};
+    photos[k] = {blob, url: URL.createObjectURL(blob), vid: isV};
     DB.put(k, blob); renderAll();
-    if (k.endsWith('A')) setTimeout(()=>{ const t=$( PAIRS.find(p=>p.id+'A'===k).mount ).querySelector('.tip'); t&&t.scrollIntoView({behavior:'smooth',block:'center'}); }, 80);
-  } catch (err) { alertMsg('這張照片讀不到，換一張再試試。'); }
+    if (k.endsWith('A') && k !== 'moveA') setTimeout(()=>{ const t=$( PAIRS.find(p=>p.id+'A'===k).mount ).querySelector('.tip'); t&&t.scrollIntoView({behavior:'smooth',block:'center'}); }, 80);
+  } catch (err) { alertMsg('這個檔案讀不到，換一個再試試。'); }
 });
 function loadImg(src){ return new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=src; }); }
 async function shrink(file){
@@ -304,18 +315,21 @@ function alertMsg(t){ $('msg').textContent = t; }
 /* ---------- 限動影片 ---------- */
 const W = 720, H = 1280, cv = $('cv'), cx = cv.getContext('2d');
 const C = {bg:'#EFEAE2', ink:'#1E1B18', or:'#E5602B', mut:'#6F665E'};
-let imgs = {};   // key -> HTMLImageElement
+let imgs = {};   // key -> 圖片或影片
+function loadVid(src){ return new Promise(ok => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'auto'; v.loop = true; let d = false; const go = () => { if (!d) { d = true; ok(v); } }; v.onloadeddata = go; v.onerror = go; setTimeout(go, 4000); v.src = src; try { v.load(); } catch(e){} }); }
+const mw = m => m.videoWidth || m.naturalWidth || 1, mh = m => m.videoHeight || m.naturalHeight || 1;
+const media = k => photos[k].vid ? loadVid(photos[k].url) : loadImg(photos[k].url);
 function donePairs(){ return PAIRS.filter(p => photos[p.id+'A'] && photos[p.id+'B']); }
-async function prepImgs(){ imgs = {}; for (const p of donePairs()) for (const x of ['A','B']) imgs[p.id+x] = await loadImg(photos[p.id+x].url); }
+async function prepImgs(){ Object.values(imgs).forEach(m => { try { m.pause && m.pause(); } catch(e){} }); imgs = {}; for (const p of donePairs()) for (const x of ['A','B']) imgs[p.id+x] = await media(p.id+x); if (photos.moveA) imgs.moveA = await media('moveA'); }
 function updReel(){
-  const n = donePairs().length;
-  $('reelCount').textContent = '完成 ' + n + ' / 6 組對照';
-  $('makeBtn').disabled = n === 0; $('picBtn').disabled = n === 0;
+  const n = donePairs().length, mv = !!photos.moveA;
+  $('reelCount').textContent = '完成 ' + n + ' / 6 組對照' + (mv ? '　·　運鏡影片已放進來' : '');
+  $('makeBtn').disabled = n === 0 && !mv; $('picBtn').disabled = n === 0;
   if (!busy) { prepImgs().then(()=>drawFrame(n ? 2.4 : 0.5)); }
 }
 function cover(im, x, y, w, h){
-  const s = Math.max(w/im.naturalWidth, h/im.naturalHeight), sw = w/s, sh = h/s;
-  cx.drawImage(im, (im.naturalWidth-sw)/2, (im.naturalHeight-sh)/2, sw, sh, x, y, w, h);
+  if (!im) return; const iw = mw(im), ih = mh(im), s = Math.max(w/iw, h/ih), sw = w/s, sh = h/s;
+  try { cx.drawImage(im, (iw-sw)/2, (ih-sh)/2, sw, sh, x, y, w, h); } catch(e){}
 }
 function rr(x,y,w,h,r){ cx.beginPath(); cx.roundRect ? cx.roundRect(x,y,w,h,r) : cx.rect(x,y,w,h); }
 function text(t, x, y, font, color, align){ cx.font = font; cx.fillStyle = color; cx.textAlign = align || 'center'; cx.textBaseline = 'alphabetic'; cx.fillText(t, x, y); }
@@ -325,8 +339,9 @@ const SERIF = '"Noto Serif TC", serif', BOD = '"Bodoni Moda", Georgia, serif', S
 function timeline(){
   const pairs = donePairs(), seg = [];
   seg.push({k:'cover', d:2.2});
-  pairs.forEach(p => seg.push({k:'pair', p, d:2.4}));
-  seg.push({k:'grid', d:2.6});
+  pairs.forEach(p => { const hasV = photos[p.id+'A'].vid || photos[p.id+'B'].vid; seg.push({k:'pair', p, d: hasV ? 4.5 : 2.4, vids: hasV ? [p.id+'A', p.id+'B'] : []}); });
+  if (photos.moveA) { const m = imgs.moveA, dur = m && isFinite(m.duration) && m.duration > 0 ? m.duration : 5; seg.push({k:'move', d: Math.max(2, Math.min(6, dur)), vids:['moveA']}); }
+  if (pairs.length) seg.push({k:'grid', d:2.6});
   seg.push({k:'end', d:2.2});
   let t = 0; seg.forEach(s => { s.t0 = t; t += s.d; });
   return {seg, total:t};
@@ -359,6 +374,10 @@ function drawFrame(t){
     label('AFTER', bx+20, y2+40, C.or);
     cx.globalAlpha = 1;
     if (lt > 1.1) { const v = ease((lt-1.1)/0.3); cx.save(); cx.translate(W/2, 685); cx.scale(v, v); cx.beginPath(); cx.arc(0,0,48,0,7); cx.fillStyle = C.or; cx.fill(); cx.lineWidth = 8; cx.strokeStyle = C.bg; cx.stroke(); text('VS', 0, 14, '700 36px '+BOD, '#fff'); cx.restore(); }
+  } else if (s.k === 'move') {
+    cx.fillStyle = C.ink; cx.fillRect(0,0,W,H);
+    cover(imgs.moveA, 0, 0, W, H);
+    label('我的運鏡', 40, 90, C.or);
   } else if (s.k === 'grid') {
     const ps = donePairs(), n = ps.length, cols = n > 2 ? 2 : 1, rows = Math.ceil(n/cols);
     text('今晚的 AFTER', W/2, 120, '700 48px '+SERIF, C.ink);
@@ -400,9 +419,13 @@ $('makeBtn').addEventListener('click', async () => {
   const done = new Promise(r => rec.onstop = r);
   $('prog').hidden = false; alertMsg('影片製作中，請不要切換畫面…');
   rec.start(250);
+  const segs = timeline().seg; let cur = null;
   const t0 = performance.now();
-  await new Promise(res => { (function tick(){ const t = (performance.now()-t0)/1000; drawFrame(Math.min(t,total-0.001)); $('prog').firstElementChild.style.width = Math.min(100, t/total*100)+'%'; if (t < total) requestAnimationFrame(tick); else res(); })(); });
-  rec.stop(); await done; stream.getTracks().forEach(x=>x.stop());
+  await new Promise(res => { (function tick(){ const t = (performance.now()-t0)/1000;
+    const sg = segs.find(x => t >= x.t0 && t < x.t0 + x.d);
+    if (sg !== cur) { (cur && cur.vids || []).forEach(k => { try { imgs[k].pause(); } catch(e){} }); cur = sg; (sg && sg.vids || []).forEach(k => { const v = imgs[k]; if (v && v.play) { try { v.currentTime = 0; } catch(e){} v.play().catch(()=>{}); } }); }
+    drawFrame(Math.min(t,total-0.001)); $('prog').firstElementChild.style.width = Math.min(100, t/total*100)+'%'; if (t < total) requestAnimationFrame(tick); else res(); })(); });
+  rec.stop(); await done; stream.getTracks().forEach(x=>x.stop()); Object.values(imgs).forEach(m => { try { m.pause && m.pause(); } catch(e){} });
   const mt = (rec.mimeType || type || 'video/webm').split(';')[0], ext = mt.includes('mp4') ? 'mp4' : 'webm';
   const blob = new Blob(chunks, {type: mt});
   outFile = new File([blob], 'NO-UGLY-PEOPLE.' + ext, {type: mt});
@@ -424,7 +447,7 @@ $('picBtn').addEventListener('click', async () => {
 });
 
 DB.open().then(DB.all.bind(DB)).then(all => {
-  Object.keys(all).forEach(k => { const b = all[k]; if (b) photos[k] = {blob:b, url:URL.createObjectURL(b)}; });
+  Object.keys(all).forEach(k => { const b = all[k]; if (b) photos[k] = {blob:b, url:URL.createObjectURL(b), vid: /^video/.test(b.type||'')}; });
   renderAll();
 });
 renderAll();
