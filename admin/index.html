@@ -135,13 +135,17 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     a.href = 'https://claude.ai/artifact/4wJ7yKo8zsnGXjsZKJn1oQ';
     a.target = '_blank'; a.rel = 'noopener';
     a.textContent = '💡'; a.setAttribute('aria-label', '靈感箱');
-    a.style.cssText = 'position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:80;width:46px;height:46px;border-radius:50%;background:#2b2a26;color:#fff;font-size:22px;line-height:46px;text-align:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.18)';
+    a.style.cssText = 'position:fixed;right:14px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:80;width:46px;height:46px;border-radius:50%;background:#2b2a26;color:#fff;font-size:22px;line-height:46px;text-align:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.18)';
     document.body.appendChild(a);
     // 🎙 交辦：用說的交代事情，AI 整理員每小時處理，做好放回這裡
+    // 12/17 島主：控台以麥克風為主體，像對講機一樣最顯眼 → 每一頁底部選單上方一條大大的橘色「對講機」
     var t = document.createElement('button');
-    t.type = 'button'; t.textContent = '🎙'; t.setAttribute('aria-label', '交辦');
-    t.style.cssText = 'position:fixed;right:14px;bottom:calc(142px + env(safe-area-inset-bottom));z-index:80;width:46px;height:46px;border-radius:50%;border:0;background:#c86b4a;color:#fff;font-size:22px;line-height:46px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.18)';
-    var dot = document.createElement('span'); dot.style.cssText = 'position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#2f8a4f;border:2px solid #fff;display:none'; t.appendChild(dot);
+    t.type = 'button'; t.setAttribute('aria-label', '交辦');
+    t.innerHTML = '<span style="font-size:24px;line-height:1">🎙</span><span>按這裡，用說的交代事情</span>';
+    t.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:80;max-width:616px;margin:0 auto;height:56px;border-radius:28px;border:0;background:#c86b4a;color:#fff;font:600 17px/1 -apple-system,\'PingFang TC\',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 18px rgba(200,107,74,.35)';
+    var dot = document.createElement('span'); dot.style.cssText = 'position:absolute;top:8px;right:18px;min-width:12px;height:12px;border-radius:6px;background:#2f8a4f;border:2px solid #fff;display:none'; t.appendChild(dot);
+    if (PAGE === 'book') { t.style.bottom = 'calc(136px + env(safe-area-inset-bottom))'; a.style.bottom = 'calc(202px + env(safe-area-inset-bottom))'; }  // 預約核對頁底下有「一次確認」條，對講機讓位
+    var pad = document.createElement('div'); pad.style.height = '70px'; document.body.appendChild(pad);
     document.body.appendChild(t);
     var E = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
     var run = function (fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, bad) { window.google.script.run.withSuccessHandler(ok).withFailureHandler(bad)[fn].apply(null, [KEY].concat(a)); }); };
@@ -161,12 +165,13 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       w.style.cssText = 'position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.3)';
       w.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fffdf8;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26">' +
         '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🎙 交辦給 AI 助理</b><button type="button" data-tclose="1" style="border:0;background:none;font-size:22px">✕</button></div>' +
-        '<p style="color:#7a7468;font-size:13px;margin:4px 0 8px">點下面的框，按鍵盤上的麥克風用說的就好。AI 每小時 :07 處理，做好會出現在下面，🎙 會亮綠點。</p>' +
+        '<p style="color:#7a7468;font-size:13px;margin:4px 0 8px">按鍵盤上的 🎙 用說的就好。行程、客人、發文、活動、想法都可以丟進來，AI 會分給對的部門；整點 :07 處理，好了對講機會亮綠點。</p>' +
         '<textarea id="tText" rows="4" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid #e3dccd;border-radius:12px" placeholder="例：幫我寫一篇冬季戀歌的 Threads 文／查一下最近大家在聊的療癒話題／幫我想 12 月滿月儀式的主題"></textarea>' +
         '<button type="button" data-tsend="1" style="width:100%;margin-top:8px;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#c86b4a;color:#fff">送出交辦</button>' +
         '<a href="https://claude.ai/projects" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px;border:1px solid #d9d0bf;border-radius:12px;padding:12px;color:#2b2a26;text-decoration:none">💬 現在就想聊：打開「島主助理」專案</a><p id="tMsg" style="font-size:14px;color:#4f7a5a;margin:6px 0 0"></p>' +
         '<div style="margin-top:12px"><b>最近交辦</b><div id="tList"><p style="color:#7a7468">讀取中…</p></div></div></div>';
       document.body.appendChild(w);
+      try { document.getElementById('tText').focus(); } catch (e) {}
       list(document.getElementById('tList'));
       w.addEventListener('click', function (ev) {
         if (ev.target === w || ev.target.closest('[data-tclose]')) { w.remove(); return; }
