@@ -137,52 +137,140 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     a.textContent = '💡'; a.setAttribute('aria-label', '靈感箱');
     a.style.cssText = 'position:fixed;right:14px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:80;width:46px;height:46px;border-radius:50%;background:#2b2a26;color:#fff;font-size:22px;line-height:46px;text-align:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.18)';
     document.body.appendChild(a);
-    // 🎙 交辦：用說的交代事情，AI 整理員每小時處理，做好放回這裡
-    // 12/17 島主：控台以麥克風為主體，像對講機一樣最顯眼 → 每一頁底部選單上方一條大大的橘色「對講機」
+    // 🎙 管家對講機（島主 12/19）：今天頁最上面一顆大麥克風；其他頁右下角一顆小的。
+    // 說一句話：「打開行事曆」就跳頁、「找 小美」就找客人、「幫我錄…」就開始錄音，其他的交給 AI 整理員（交辦）。
+    var HOME = PAGE === 'today';
     var t = document.createElement('button');
-    t.type = 'button'; t.setAttribute('aria-label', '交辦');
-    t.innerHTML = '<span style="font-size:24px;line-height:1">🎙</span><span>按這裡，用說的交代事情</span>';
-    t.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:80;max-width:616px;margin:0 auto;height:56px;border-radius:28px;border:0;background:#c86b4a;color:#fff;font:600 17px/1 -apple-system,\'PingFang TC\',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 18px rgba(200,107,74,.35)';
-    var dot = document.createElement('span'); dot.style.cssText = 'position:absolute;top:8px;right:18px;min-width:12px;height:12px;border-radius:6px;background:#2f8a4f;border:2px solid #fff;display:none'; t.appendChild(dot);
-    if (PAGE === 'book') { t.style.bottom = 'calc(136px + env(safe-area-inset-bottom))'; a.style.bottom = 'calc(202px + env(safe-area-inset-bottom))'; }  // 預約核對頁底下有「一次確認」條，對講機讓位
-    var pad = document.createElement('div'); pad.style.height = '70px'; document.body.appendChild(pad);
-    document.body.appendChild(t);
+    t.type = 'button'; t.setAttribute('aria-label', '對講機');
+    var dot = document.createElement('span'); dot.style.cssText = 'position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:7px;background:#2f8a4f;border:2px solid #fff;display:none';
+    if (HOME) {
+      var hero = document.createElement('div');
+      hero.style.cssText = 'text-align:center;padding:calc(18px + env(safe-area-inset-top)) 16px 6px';
+      t.innerHTML = '🎙';
+      t.style.cssText = 'position:relative;width:112px;height:112px;border-radius:50%;border:0;background:#c86b4a;color:#fff;font-size:50px;box-shadow:0 10px 26px rgba(200,107,74,.4)';
+      t.appendChild(dot);
+      hero.appendChild(t);
+      hero.insertAdjacentHTML('beforeend', '<div style="margin-top:8px;font:600 16px -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26">跟管家說一句話</div>' +
+        '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">' +
+        [['📅 看行事曆', 'go:cal'], ['🔴 開始錄音', 'rec'], ['🔍 找客人', 'find'], ['🛎 櫃台', 'go:desk']].map(function (c) {
+          return '<button type="button" data-chip="' + c[1] + '" style="border:1px solid #e3dccd;background:#fffdf8;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:#2b2a26">' + c[0] + '</button>'; }).join('') + '</div>');
+      document.body.insertBefore(hero, document.body.firstChild);
+    } else {
+      t.innerHTML = '🎙'; t.appendChild(dot);
+      t.style.cssText = 'position:fixed;right:14px;bottom:calc(' + (PAGE === 'book' ? 140 : 84) + 'px + env(safe-area-inset-bottom));z-index:80;width:60px;height:60px;border-radius:50%;border:0;background:#c86b4a;color:#fff;font-size:28px;box-shadow:0 6px 16px rgba(200,107,74,.35)';
+      document.body.appendChild(t);
+    }
+    a.style.bottom = HOME ? 'calc(86px + env(safe-area-inset-bottom))' : 'calc(' + (PAGE === 'book' ? 210 : 154) + 'px + env(safe-area-inset-bottom))';
     var E = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
     var run = function (fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, bad) { window.google.script.run.withSuccessHandler(ok).withFailureHandler(bad)[fn].apply(null, [KEY].concat(a)); }); };
+    var go = function (p) { location.href = HERE + '?p=' + p + '#key=' + encodeURIComponent(KEY); };
+    var GO = [[/行事曆|行程|日曆|月曆/, 'cal'], [/櫃台|案件|個案/, 'desk'], [/帳本|記帳|收入|支出/, 'money'], [/預約核對|核對|待確認/, 'book'], [/自媒體|Threads|輪播|貼文/i, 'media'], [/照片/, 'photos'], [/今天|首頁/, 'today'], [/官方 ?LINE|LINE 設定/i, 'line']];
     var list = function (box) {
       run('taskList').then(function (l) {
         dot.style.display = l.some(function (x) { return x.done && !x.seen; }) ? 'block' : 'none';
         if (!box) return;
         box.innerHTML = l.length ? l.map(function (x) {
-          return '<div style="border-top:1px solid #eee5d6;padding:10px 0"><div style="font-size:12px;color:#7a7468">' + E(x.at) + (x.done ? '｜✓ 好了 ' + E(x.doneAt) : '｜⏳ 處理中（AI 每小時 :07 會處理）') + '</div><div style="margin:4px 0;color:#7a7468">「' + E(x.text) + '」</div>' +
+          return '<div style="border-top:1px solid #eee5d6;padding:10px 0"><div style="font-size:12px;color:#7a7468">' + E(x.at) + (x.done ? '｜✓ 好了 ' + E(x.doneAt) : '｜⏳ 處理中（AI 整點 :07 會處理）') + '</div><div style="margin:4px 0;color:#7a7468">「' + E(x.text) + '」</div>' +
             (x.done ? '<div style="white-space:pre-wrap;background:#f7f3ec;border-radius:10px;padding:10px;font-size:15px">' + E(x.result) + '</div>' + (x.links || []).map(function (u) { return '<a href="' + E(u.url || u) + '" target="_blank" style="display:block;margin-top:4px;font-size:14px">' + E(u.name || u.url || u) + '</a>'; }).join('') + (x.seen ? '' : '<button type="button" data-tseen="' + E(x.id) + '" style="margin-top:6px;border:1px solid #d9d0bf;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px">看過了</button>') : '') + '</div>';
         }).join('') : '<p style="color:#7a7468">還沒有交辦過事情</p>';
       }).catch(function () { if (box) box.innerHTML = '<p style="color:#a0453a">讀取失敗，等一下再試</p>'; });
     };
     setTimeout(function () { list(null); }, 5000);
-    t.onclick = function () {
+    // 🔴 錄音：每一分鐘傳一段音檔上雲端（當掉也不會全丟）；手機支援的話同時轉成文字；結束後自動交給 AI 歸檔
+    var rec = function (said) {
+      var o = document.createElement('div');
+      o.style.cssText = 'position:fixed;inset:0;z-index:99;background:#2b2a26;color:#fff;display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));font:16px/1.6 -apple-system,\'PingFang TC\',sans-serif';
+      o.innerHTML = '<div style="display:flex;align-items:center;gap:10px"><span id="rDot" style="width:14px;height:14px;border-radius:7px;background:#e0533d"></span><b id="rTime" style="font-size:28px">準備中…</b></div>' +
+        '<div style="color:#cfc6b6;font-size:14px;margin:4px 0 10px">「' + E(said) + '」｜螢幕會保持亮著，請不要鎖螢幕或切到別的 App</div>' +
+        '<div id="rTxt" style="flex:1;overflow:auto;background:rgba(255,255,255,.08);border-radius:14px;padding:12px;font-size:15px;white-space:pre-wrap;color:#f4efe6"></div>' +
+        '<p id="rMsg" style="color:#cfc6b6;font-size:13px;margin:8px 0"></p>' +
+        '<button type="button" id="rStop" style="border:0;border-radius:16px;padding:16px;font:600 18px -apple-system,sans-serif;background:#c86b4a;color:#fff">⏹ 結束並存檔</button>';
+      document.body.appendChild(o);
+      var $ = function (i) { return o.querySelector('#' + i); }, folder = null, n = 0, q = Promise.resolve(), t0 = 0, timer = null, mr = null, sr = null, on = true, lock = null, finalTxt = '', live = '', sent = 0, fail = 0;
+      var msg = function (s) { $('rMsg').textContent = s; };
+      var up = function (blob) { n++; var k = n; q = q.then(function () { return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(String(fr.result).split(',')[1]); }; fr.readAsDataURL(blob); }); })
+        .then(function (b64) { return run('recPart', folder, k, b64, blob.type || 'audio/mp4'); }).then(function () { sent++; msg('已存 ' + sent + ' 段音檔到雲端'); }).catch(function () { fail++; msg('⚠️ 有 ' + fail + ' 段音檔沒傳上去，網路好一點再試'); }); };
+      var stopAll = function () {
+        on = false; clearInterval(timer); try { sr && sr.stop(); } catch (e) {} try { lock && lock.release(); } catch (e) {}
+        $('rStop').disabled = true; $('rStop').textContent = '存檔中…';
+        var mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
+        new Promise(function (ok) { if (mr && mr.state !== 'inactive') { mr.onstop = function () { setTimeout(ok, 300); }; mr.stop(); } else ok(); })
+          .then(function () { if (mr && mr.stream) mr.stream.getTracks().forEach(function (x) { x.stop(); }); return q; })
+          .then(function () { return run('recFinish', folder, (finalTxt + live).trim(), mins); })
+          .then(function () { $('rTime').textContent = '✓ 存好了'; $('rDot').style.background = '#2f8a4f'; msg('AI 整理員整點 :07 會把它歸到對的客人或活動，好了對講機會亮綠點。'); $('rStop').disabled = false; $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; })
+          .catch(function (e) { msg('存檔沒有成功：' + e.message + '（音檔已傳的部分都在雲端「13_對講機錄音」）'); $('rStop').disabled = false; $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; });
+      };
+      $('rStop').onclick = stopAll;
+      run('recStart', said).then(function (r) {
+        folder = r.folder;
+        return navigator.mediaDevices.getUserMedia({audio: true});
+      }).then(function (stream) {
+        t0 = Date.now();
+        timer = setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); $('rTime').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); $('rDot').style.opacity = s % 2 ? .3 : 1; }, 500);
+        try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; }); } catch (e) {}
+        mr = new MediaRecorder(stream); mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) up(ev.data); }; mr.start(60000);
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) {
+          var startSR = function () { if (!on) return; sr = new SR(); sr.lang = 'zh-TW'; sr.continuous = true; sr.interimResults = true;
+            sr.onresult = function (e) { var f = '', im = ''; for (var i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) f += e.results[i][0].transcript; else im += e.results[i][0].transcript; } if (f) finalTxt += f + '\n'; live = im; $('rTxt').textContent = finalTxt + im; $('rTxt').scrollTop = 1e9; };
+            sr.onend = function () { if (on) setTimeout(startSR, 300); }; sr.onerror = function () {}; try { sr.start(); } catch (e) {} };
+          startSR();
+        } else $('rTxt').textContent = '（這台手機不能邊錄邊轉文字，音檔照樣會存，AI 之後整理）';
+      }).catch(function (e) { msg('沒辦法開始錄音：' + (e && e.message || e) + '。請允許麥克風權限再試一次。'); $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; });
+    };
+    var find = function (q, box) {
+      box.innerHTML = '<p style="color:#7a7468">找「' + E(q) + '」中…</p>';
+      run('rosterFind', q).catch(function () { return run('clientSearch', q).then(function (r) { return {items: (r.items || []).map(function (p) { return {'姓名': p.name, '手機': p.phone, '套票（剩餘／到期）': (p.pkgs || []).map(function (k) { return '剩 ' + k.remain + ' 堂'; }).join('；')}; })}; }); })
+        .then(function (r) { var it = r.items || []; box.innerHTML = it.length ? it.map(function (p) {
+          return '<div style="border:1px solid #eee5d6;border-radius:12px;padding:10px;margin-top:8px;font-size:14px"><b style="font-size:16px">' + E(p['姓名']) + '</b> ' + E(p['別名／LINE 名'] || '') + '<br>' + E(String(p['手機'] || '').replace(/^'/, '')) +
+            (p['最近一次'] ? '｜最近 ' + E(p['最近一次']) + '（' + E(p['多久沒來（天）']) + ' 天前）｜來過 ' + E(p['上島次數']) + ' 次' : '') + (p['套票（剩餘／到期）'] ? '<br>🎫 ' + E(p['套票（剩餘／到期）']) : '') +
+            (p['做過的療程'] ? '<br>做過：' + E(p['做過的療程']) : '') + (p['標籤'] ? '<br><span style="color:#7a7468">' + E(p['標籤']) + '</span>' : '') +
+            (p['最近療程紀錄與下次建議'] ? '<div style="white-space:pre-wrap;color:#5a5448;margin-top:4px">' + E(p['最近療程紀錄與下次建議']) + '</div>' : '') + '</div>'; }).join('') : '<p style="color:#7a7468">找不到「' + E(q) + '」，可以改說電話末 3 碼試試</p>'; })
+        .catch(function () { box.innerHTML = '<p style="color:#a0453a">找不到，等一下再試</p>'; });
+    };
+    // 說一句話 → 分派：跳頁／找客人／錄音／交辦
+    var dispatch = function (v, box, msgEl) {
+      if (/錄音|錄下|幫我錄|開始錄|錄起來/.test(v)) { rec(v); return 'rec'; }
+      var fm = v.match(/^(?:幫我)?(?:找|查|查一下|調出|叫出)\s*(?:客人)?\s*([^\s，,。]{1,12})(?:的資料|的套票|的紀錄|資料)?$/);
+      if (fm && !GO.some(function (g) { return g[0].test(fm[1]); })) { find(fm[1], box); return 'find'; }
+      if (v.length <= 20 && /(打開|開|看|調出|叫出|去|到|切到|帶我去)/.test(v)) { for (var i = 0; i < GO.length; i++) if (GO[i][0].test(v)) { go(GO[i][1]); return 'go'; } }
+      return '';
+    };
+    var openPanel = function (pre) {
       var w = document.createElement('div');
       w.style.cssText = 'position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.3)';
       w.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fffdf8;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🎙 交辦給 AI 助理</b><button type="button" data-tclose="1" style="border:0;background:none;font-size:22px">✕</button></div>' +
-        '<p style="color:#7a7468;font-size:13px;margin:4px 0 8px">按鍵盤上的 🎙 用說的就好。行程、客人、發文、活動、想法都可以丟進來，AI 會分給對的部門；整點 :07 處理，好了對講機會亮綠點。</p>' +
-        '<textarea id="tText" rows="4" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid #e3dccd;border-radius:12px" placeholder="例：幫我寫一篇冬季戀歌的 Threads 文／查一下最近大家在聊的療癒話題／幫我想 12 月滿月儀式的主題"></textarea>' +
-        '<button type="button" data-tsend="1" style="width:100%;margin-top:8px;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#c86b4a;color:#fff">送出交辦</button>' +
-        '<a href="https://claude.ai/projects" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px;border:1px solid #d9d0bf;border-radius:12px;padding:12px;color:#2b2a26;text-decoration:none">💬 現在就想聊：打開「島主助理」專案</a><p id="tMsg" style="font-size:14px;color:#4f7a5a;margin:6px 0 0"></p>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🎙 跟管家說</b><button type="button" data-tclose="1" style="border:0;background:none;font-size:22px">✕</button></div>' +
+        '<p style="color:#7a7468;font-size:13px;margin:4px 0 8px">按鍵盤上的 🎙 用說的。例：「打開行事曆」「找 小美」「小美要做精油抓周，幫我錄音」；其他事情交給 AI，整點 :07 處理。</p>' +
+        '<textarea id="tText" rows="3" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:1px solid #e3dccd;border-radius:12px" placeholder="想做什麼，直接說"></textarea>' +
+        '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" data-tsend="1" style="flex:2;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#c86b4a;color:#fff">送出</button>' +
+        '<button type="button" data-trec="1" style="flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#2b2a26;color:#fff">🔴 錄音</button></div>' +
+        '<p id="tMsg" style="font-size:14px;color:#4f7a5a;margin:6px 0 0"></p><div id="tOut"></div>' +
         '<div style="margin-top:12px"><b>最近交辦</b><div id="tList"><p style="color:#7a7468">讀取中…</p></div></div></div>';
       document.body.appendChild(w);
-      try { document.getElementById('tText').focus(); } catch (e) {}
+      var ta = document.getElementById('tText'); if (pre) ta.value = pre;
+      try { ta.focus(); } catch (e) {}
       list(document.getElementById('tList'));
       w.addEventListener('click', function (ev) {
         if (ev.target === w || ev.target.closest('[data-tclose]')) { w.remove(); return; }
+        if (ev.target.closest('[data-trec]')) { var sv = ta.value.trim() || '現場錄音'; w.remove(); rec(sv); return; }
         var s = ev.target.closest('[data-tsend]');
-        if (s) { var v = document.getElementById('tText').value.trim(); if (!v) return; s.disabled = true; s.textContent = '送出中…';
-          run('taskAdd', v).then(function (r) { s.disabled = false; s.textContent = '送出交辦'; if (r && r.ok) { document.getElementById('tText').value = ''; document.getElementById('tMsg').textContent = '✓ 收到了，AI 下次整點 :07 會處理'; list(document.getElementById('tList')); } else document.getElementById('tMsg').textContent = (r && r.error) || '沒有成功'; }).catch(function (e) { s.disabled = false; s.textContent = '送出交辦'; document.getElementById('tMsg').textContent = '沒有成功：' + e.message; });
+        if (s) { var v = ta.value.trim(); if (!v) return;
+          var d = dispatch(v, document.getElementById('tOut'), document.getElementById('tMsg'));
+          if (d === 'rec') { w.remove(); return; } if (d) return;
+          s.disabled = true; s.textContent = '送出中…';
+          run('taskAdd', v).then(function (r) { s.disabled = false; s.textContent = '送出'; if (r && r.ok) { ta.value = ''; document.getElementById('tMsg').textContent = '✓ 收到了，交給 AI，整點 :07 處理'; list(document.getElementById('tList')); } else document.getElementById('tMsg').textContent = (r && r.error) || '沒有成功'; }).catch(function (e) { s.disabled = false; s.textContent = '送出'; document.getElementById('tMsg').textContent = '沒有成功：' + e.message; });
           return; }
         var k = ev.target.closest('[data-tseen]');
         if (k) { k.disabled = true; run('taskSeen', k.getAttribute('data-tseen')).then(function () { list(document.getElementById('tList')); }); }
       });
     };
+    t.onclick = function () { openPanel(''); };
+    document.addEventListener('click', function (ev) {
+      var c = ev.target.closest && ev.target.closest('[data-chip]'); if (!c) return;
+      var v = c.getAttribute('data-chip');
+      if (v.indexOf('go:') === 0) go(v.slice(3)); else if (v === 'rec') rec('現場錄音'); else if (v === 'find') openPanel('找 ');
+    });
   });
 } + ')(' + JSON.stringify(EXEC) + ',' + JSON.stringify(KEY) + ',' + JSON.stringify(location.pathname) + ',' + JSON.stringify(PAGE) + ',' + JSON.stringify(Object.keys(PAGES)) + ',';
 
