@@ -270,7 +270,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         new Promise(function (ok) { if (mr && mr.state !== 'inactive') { mr.onstop = function () { setTimeout(ok, 300); }; mr.stop(); } else ok(); })
           .then(function () { if (mr && mr.stream) mr.stream.getTracks().forEach(function (x) { x.stop(); }); return q; })
           .then(function () { return run('recFinish', folder, (finalTxt + live).trim(), mins); })
-          .then(function () { $('rTime').textContent = '✓ 存好了'; $('rDot').style.background = '#2f8a4f'; msg('AI 整理員整點 :07 會把它歸到對的客人或活動，好了對講機會亮綠點。'); $('rStop').disabled = false; $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; })
+          .then(function (r) { $('rTime').textContent = '✓ 存好了'; $('rDot').style.background = '#2f8a4f'; msg(r && r.queued ? '手機這次沒轉到多少字，我會在自己的機器上把音檔轉成逐字稿（不外流），轉好再歸到對的客人或活動，好了對講機會亮綠點。' : 'AI 整理員整點 :07 會把它歸到對的客人或活動，好了對講機會亮綠點。'); $('rStop').disabled = false; $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; })
           .catch(function (e) { msg('存檔沒有成功：' + e.message + '（音檔已傳的部分都在雲端「13_對講機錄音」）'); $('rStop').disabled = false; $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; });
       };
       $('rStop').onclick = stopAll;
