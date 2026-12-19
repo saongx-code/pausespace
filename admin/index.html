@@ -153,10 +153,12 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       t.innerHTML = '<img id="spImg" src="sp-bow.webp" alt="島精靈">';
       t.style.cssText = 'position:absolute;right:-6px;top:4px;width:240px;height:240px;border:0;padding:0;background:none';
       t.appendChild(dot);
+      t.insertAdjacentHTML('beforeend', '<span style="position:absolute;left:18px;top:96px;background:#c86b4a;color:#fff;border:2px solid #fff;border-radius:999px;padding:3px 10px;font:700 13px -apple-system,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.2);animation:spFloat 2.4s ease-in-out infinite">🎤 點我說話</span>');
       stage.appendChild(t);
       stage.insertAdjacentHTML('beforeend', '<div id="spBox" style="position:absolute;left:10px;right:10px;bottom:10px;min-height:88px;background:rgba(43,42,38,.9);color:#fff;border:2px solid #e8c9a0;border-radius:14px;padding:16px 14px 10px;box-shadow:0 4px 14px rgba(0,0,0,.18)">' +
         '<span style="position:absolute;top:-13px;left:12px;background:#c86b4a;color:#fff;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700;border:2px solid #e8c9a0">島精靈</span>' +
         '<div id="spSay" style="font-size:16px;line-height:1.55;min-height:50px"></div>' +
+        '<button type="button" id="spAct" style="display:none;margin-top:6px;border:0;border-radius:999px;padding:6px 14px;background:#e8c9a0;color:#2b2a26;font:700 14px -apple-system,sans-serif"></button>' +
         '<div style="display:flex;justify-content:space-between;font-size:12px;color:#cfc6b6;margin-top:2px"><span id="spN"></span><span id="spNext" style="animation:spBlink 1s steps(1) infinite">▼</span></div></div>');
       hero.appendChild(stage);
       // 12/19 島主：快捷鍵只要圖示、不寫字
@@ -172,11 +174,14 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         var img = hero.querySelector('#spImg'), want = 'sp-' + ln.p + '.webp';
         if (img.getAttribute('src') !== want) { img.setAttribute('src', want); img.classList.remove('hop'); void img.offsetWidth; img.classList.add('hop'); }
         var el = hero.querySelector('#spSay'), n = 0; sp.full = ln.t; clearInterval(sp.timer); el.textContent = '';
+        var act = hero.querySelector('#spAct'); act.style.display = ln.a ? 'inline-block' : 'none'; act.textContent = ln.a === 'tasks' ? '👉 打開看看' : '👇 帶我去看';
         hero.querySelector('#spN').textContent = sp.lines.length > 1 ? (k + 1) + '／' + sp.lines.length : '';
         hero.querySelector('#spNext').style.visibility = 'hidden';
         sp.timer = setInterval(function () { n++; el.textContent = ln.t.slice(0, n); if (n >= ln.t.length) { clearInterval(sp.timer); sp.timer = null; hero.querySelector('#spNext').style.visibility = sp.lines.length > 1 ? 'visible' : 'hidden'; } }, 45);
       };
       window.spTalk = function (lines) { sp.lines = lines; spShow(0); };
+      hero.querySelector('#spAct').addEventListener('click', function (e) { e.stopPropagation(); var ln = sp.lines[sp.i] || {};
+        if (ln.a === 'tasks') openPanel('', true); else if (ln.a === 'down') { var nx = hero.nextElementSibling; if (nx) nx.scrollIntoView({behavior: 'smooth', block: 'start'}); } });
       hero.querySelector('#spBox').addEventListener('click', function () {
         if (sp.timer) { clearInterval(sp.timer); sp.timer = null; hero.querySelector('#spSay').textContent = sp.full; hero.querySelector('#spNext').style.visibility = 'visible'; return; }
         if (sp.lines.length > 1) spShow((sp.i + 1) % sp.lines.length);
@@ -217,9 +222,9 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         if (next) L.push({p: 'time', t: hi + '下一個是 ' + next.start + ' ' + String(next.title).replace(/^【PAUSE】[^｜]*｜/, '') + '，時間我幫你盯著。'});
         else if (guests.length) L.push({p: 'bow', t: hi + '今天 ' + guests.length + ' 位客人都結束了，辛苦了 🌿'});
         var todo = (sm.pending || 0) + (sm.pkg || 0) + ((b.unpaidSpa || {}).items || []).length + ((b.guestMsgList || {}).items || []).length + ((b.bar1fPending || {}).n || 0);
-        if (todo) L.push({p: 'warn', t: (L.length ? '' : hi) + '下面有 ' + todo + ' 件要你動手，我排好了，往下滑就看得到。'});
+        if (todo) L.push({p: 'warn', a: 'down', t: (L.length ? '' : hi) + '下面有 ' + todo + ' 件要你動手，我排好了。'});
         var dn = (r[1] || []).filter(function (x) { return x.done && !x.seen; }).length;
-        if (dn) L.push({p: 'ok', t: (L.length ? '' : hi) + '你交代的 ' + dn + ' 件事我做好了，點我看。'});
+        if (dn) L.push({p: 'ok', a: 'tasks', t: (L.length ? '' : hi) + '你交代的 ' + dn + ' 件事我做好了。'});
         spTalk(L.length ? L : [{p: 'bow', t: hi + '今天很順，沒有要你操心的事。有事點我說 🌿'}]);
       });
       // 🏢 部門狀況：用已經讀到的資料，一個部門一行（不花 AI）
@@ -313,12 +318,13 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       if (v.length <= 20 && /(打開|開|看|調出|叫出|去|到|切到|帶我去)/.test(v)) { for (var i = 0; i < GO.length; i++) if (GO[i][0].test(v)) { go(GO[i][1]); return 'go'; } }
       return '';
     };
-    var openPanel = function (pre) {
+    var openPanel = function (pre, noTalk) {
       var w = document.createElement('div');
       w.style.cssText = 'position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.3)';
       w.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fffdf8;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26">' +
         '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px"><img src="sprite.webp" alt="" style="width:30px;height:30px;border-radius:50%;vertical-align:middle;background:#f6e2d6"> 跟島精靈說</b><button type="button" data-tclose="1" style="border:0;background:none;font-size:22px">✕</button></div>' +
-        '<p style="color:#7a7468;font-size:13px;margin:4px 0 8px">按鍵盤上的 🎙 用說的。例：「打開行事曆」「找 小美」「小美要做精油抓周，幫我錄音」；其他事情交給 AI，整點 :07 處理。</p>' +
+        '<button type="button" id="tTalk" style="display:block;width:100%;margin:8px 0;border:0;border-radius:16px;padding:16px;font:700 18px -apple-system,sans-serif;background:#c86b4a;color:#fff">🎤 點我說話</button>' +
+        '<p style="color:#7a7468;font-size:13px;margin:0 0 8px">例：「打開行事曆」「找 小美」「小美要做精油抓周，幫我錄音」；其他事情交給 AI，整點 :07 處理。也可以直接打字。</p>' +
         '<textarea id="tText" rows="3" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:1px solid #e3dccd;border-radius:12px" placeholder="想做什麼，直接說"></textarea>' +
         '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" data-tsend="1" style="flex:2;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#c86b4a;color:#fff">送出</button>' +
         '<button type="button" data-trec="1" style="flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#2b2a26;color:#fff">🔴 錄音</button></div>' +
@@ -326,7 +332,20 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         '<div style="margin-top:12px"><b>最近交辦</b><div id="tList"><p style="color:#7a7468">讀取中…</p></div></div></div>';
       document.body.appendChild(w);
       var ta = document.getElementById('tText'); if (pre) ta.value = pre;
-      try { ta.focus(); } catch (e) {}
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition, tk = document.getElementById('tTalk'), sr = null;
+      var talk = function () {
+        if (!SR) { tk.textContent = '這台手機請按鍵盤上的 🎙 用說的'; try { ta.focus(); } catch (e) {} return; }
+        if (sr) { try { sr.stop(); } catch (e) {} return; }
+        sr = new SR(); sr.lang = 'zh-TW'; sr.interimResults = true; sr.continuous = false;
+        var fin = '';
+        sr.onresult = function (e) { var im = ''; for (var i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += e.results[i][0].transcript; else im += e.results[i][0].transcript; } ta.value = fin + im; };
+        sr.onend = function () { sr = null; tk.textContent = '🎤 點我說話'; tk.style.background = '#c86b4a'; if (fin.trim()) { ta.value = fin.trim(); var b = w.querySelector('[data-tsend]'); if (b) b.click(); } };
+        sr.onerror = function (e) { document.getElementById('tMsg').textContent = e.error === 'not-allowed' ? '請允許麥克風，或按鍵盤上的 🎙 用說的' : '沒聽清楚，再說一次'; };
+        tk.textContent = '👂 我在聽…說完停一下就送出（點一下取消）'; tk.style.background = '#2f8a4f';
+        try { sr.start(); } catch (e) { sr = null; }
+      };
+      tk.onclick = talk;
+      if (!pre && !noTalk) talk(); else { try { ta.focus(); } catch (e) {} }
       list(document.getElementById('tList'));
       w.addEventListener('click', function (ev) {
         if (ev.target === w || ev.target.closest('[data-tclose]')) { w.remove(); return; }
