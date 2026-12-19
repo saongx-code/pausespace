@@ -144,23 +144,45 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     t.type = 'button'; t.setAttribute('aria-label', '對講機');
     var dot = document.createElement('span'); dot.style.cssText = 'position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:7px;background:#2f8a4f;border:2px solid #fff;display:none';
     if (HOME) {
-      // 12/19 島主：要一個「小精靈」，會主動提醒要注意的事，比較有人味
+      // 12/19 島主：要一個「小精靈」，會主動提醒要注意的事；像手遊一樣有表情、會換姿勢、對話框一句一句打字
       var hero = document.createElement('div');
-      hero.style.cssText = 'padding:calc(16px + env(safe-area-inset-top)) 16px 6px;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26';
-      t.innerHTML = '<img src="sprite.webp" alt="島精靈" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">';
-      t.style.cssText = 'position:relative;flex:none;width:84px;height:84px;border-radius:50%;border:0;padding:0;background:#f6e2d6;border:3px solid #c86b4a;box-shadow:0 8px 22px rgba(200,107,74,.4)';
+      hero.style.cssText = 'padding:calc(10px + env(safe-area-inset-top)) 12px 6px;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26';
+      hero.insertAdjacentHTML('afterbegin', '<style>@keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spHop{0%{transform:scale(.94) translateY(8px);opacity:.4}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}@keyframes spBlink{50%{opacity:0}}#spImg{width:100%;height:100%;object-fit:contain;object-position:bottom;animation:spFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(80,50,40,.18))}#spImg.hop{animation:spHop .35s ease-out,spFloat 3.2s ease-in-out .35s infinite}</style>');
+      var stage = document.createElement('div');
+      stage.style.cssText = 'position:relative;height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 75% 35%,#fbefe6 0,#f3e2d3 55%,#ead3c0 100%)';
+      t.innerHTML = '<img id="spImg" src="sp-bow.webp" alt="島精靈">';
+      t.style.cssText = 'position:absolute;right:-6px;top:4px;width:240px;height:240px;border:0;padding:0;background:none';
       t.appendChild(dot);
-      var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:12px;align-items:flex-start';
-      row.appendChild(t);
-      row.insertAdjacentHTML('beforeend', '<div style="flex:1;position:relative;background:#fffdf8;border:1px solid #e3dccd;border-radius:16px;padding:10px 12px;min-height:60px"><b id="spHi" style="font-size:15px"></b><div id="spSay" style="font-size:14px;color:#4a463e;margin-top:2px">我看一下今天有什麼要提醒你…</div></div>');
-      hero.appendChild(row);
-      hero.insertAdjacentHTML('beforeend', '<div style="font-size:12px;color:#7a7468;margin:6px 0 0 96px">點我說話：叫資料、交代事情、開始錄音</div>' +
-        '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">' +
+      stage.appendChild(t);
+      stage.insertAdjacentHTML('beforeend', '<div id="spBox" style="position:absolute;left:10px;right:10px;bottom:10px;min-height:88px;background:rgba(43,42,38,.9);color:#fff;border:2px solid #e8c9a0;border-radius:14px;padding:16px 14px 10px;box-shadow:0 4px 14px rgba(0,0,0,.18)">' +
+        '<span style="position:absolute;top:-13px;left:12px;background:#c86b4a;color:#fff;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700;border:2px solid #e8c9a0">島精靈</span>' +
+        '<div id="spSay" style="font-size:16px;line-height:1.55;min-height:50px"></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;color:#cfc6b6;margin-top:2px"><span id="spN"></span><span id="spNext" style="animation:spBlink 1s steps(1) infinite">▼</span></div></div>');
+      hero.appendChild(stage);
+      hero.insertAdjacentHTML('beforeend', '<div style="font-size:12px;color:#7a7468;text-align:center;margin-top:6px">點對話框看下一句・點我說話：叫資料、交代事情、開始錄音</div>' +
+        '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">' +
         [['📅 看行事曆', 'go:cal'], ['🔴 開始錄音', 'rec'], ['🔍 找客人', 'find'], ['🛎 櫃台', 'go:desk']].map(function (c) {
           return '<button type="button" data-chip="' + c[1] + '" style="border:1px solid #e3dccd;background:#fffdf8;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:#2b2a26">' + c[0] + '</button>'; }).join('') + '</div>');
       document.body.insertBefore(hero, document.body.firstChild);
+      ['hi', 'write', 'time', 'warn', 'ok'].forEach(function (k) { new Image().src = 'sp-' + k + '.webp'; });
+      // 對話：一句一個姿勢，打字機效果；打字中點一下＝直接顯示整句，打完點一下＝下一句
+      var sp = {lines: [], i: 0, timer: null, full: ''};
+      var spShow = function (k) {
+        var ln = sp.lines[k]; if (!ln) return; sp.i = k;
+        var img = hero.querySelector('#spImg'), want = 'sp-' + ln.p + '.webp';
+        if (img.getAttribute('src') !== want) { img.setAttribute('src', want); img.classList.remove('hop'); void img.offsetWidth; img.classList.add('hop'); }
+        var el = hero.querySelector('#spSay'), n = 0; sp.full = ln.t; clearInterval(sp.timer); el.textContent = '';
+        hero.querySelector('#spN').textContent = sp.lines.length > 1 ? (k + 1) + '／' + sp.lines.length : '';
+        hero.querySelector('#spNext').style.visibility = 'hidden';
+        sp.timer = setInterval(function () { n++; el.textContent = ln.t.slice(0, n); if (n >= ln.t.length) { clearInterval(sp.timer); sp.timer = null; hero.querySelector('#spNext').style.visibility = sp.lines.length > 1 ? 'visible' : 'hidden'; } }, 45);
+      };
+      window.spTalk = function (lines) { sp.lines = lines; spShow(0); };
+      hero.querySelector('#spBox').addEventListener('click', function () {
+        if (sp.timer) { clearInterval(sp.timer); sp.timer = null; hero.querySelector('#spSay').textContent = sp.full; hero.querySelector('#spNext').style.visibility = 'visible'; return; }
+        if (sp.lines.length > 1) spShow((sp.i + 1) % sp.lines.length);
+      });
       var hr = new Date().getHours();
-      hero.querySelector('#spHi').textContent = (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主 🌿';
+      spTalk([{p: 'bow', t: (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主。我翻一下今天的本子…'}]);
     } else {
       t.innerHTML = '<img src="sprite.webp" alt="島精靈" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">'; t.appendChild(dot);
       t.style.cssText = 'position:fixed;right:14px;bottom:calc(' + (PAGE === 'book' ? 140 : 84) + 'px + env(safe-area-inset-bottom));z-index:80;width:60px;height:60px;border-radius:50%;padding:0;background:#f6e2d6;border:3px solid #c86b4a;box-shadow:0 6px 16px rgba(200,107,74,.35)';
@@ -184,20 +206,24 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     setTimeout(function () { list(null); }, 5000);
     // 🧚 島精靈的提醒：從今天頁已經在讀的資料挑出要注意的事（不另外花 AI）
     if (HOME) {
-      var say = function (lines) { var el = document.getElementById('spSay'); if (el) el.innerHTML = lines.length ? lines.map(function (x) { return '・' + E(x); }).join('<br>') : '今天很順，沒有要你操心的事，好好照顧自己 🌿'; };
+      var say = function (L) {
+        var hr = new Date().getHours(), hi = (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主！';
+        if (!L.length) return spTalk([{p: 'bow', t: hi + '今天很順，沒有要你操心的事，好好照顧自己 🌿'}, {p: 'ok', t: '有事就點我說，我都記下來。'}]);
+        spTalk([{p: 'hi', t: hi + '今天有 ' + L.length + ' 件事跟你報告，點我一句一句看。'}].concat(L, [{p: 'ok', t: '就這些！有事點我說，我都記下來。'}]));
+      };
       var now = new Date(), hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
       Promise.all([run('todayBundle').catch(function () { return null; }), run('taskList').catch(function () { return []; })]).then(function (r) {
         var b = r[0] || {}, L = [], sm = b.todaySummary || {};
         var ev = (sm.events || []).filter(function (e) { return e.date === sm.today && !e.allDay; });
         var guests = ev.filter(function (e) { return e.src === 'spa'; }), next = ev.filter(function (e) { return e.start >= hm; }).sort(function (x, y) { return x.start < y.start ? -1 : 1; })[0];
-        if (guests.length) L.push('今天有 ' + guests.length + ' 位客人' + (next ? '，下一個是 ' + next.start + ' ' + String(next.title).replace(/^【PAUSE】[^｜]*｜/, '') : '，都結束了，辛苦了'));
-        else if (next) L.push('下一個行程：' + next.start + ' ' + next.title);
-        if (sm.pending) L.push(sm.pending + ' 筆預約等你點頭');
-        if (sm.pkg) L.push(sm.pkg + ' 筆套票客人已匯款，等你開通');
-        var up = ((b.unpaidSpa || {}).items || []).length; if (up) L.push(up + ' 位做完還沒結帳，記得收');
-        var gm = ((b.guestMsgList || {}).items || []).length; if (gm) L.push(gm + ' 位客人的訊息等你看');
-        var bf = (b.bar1fPending || {}).n; if (bf) L.push('1F 有 ' + bf + ' 筆登島等確認');
-        var dn = (r[1] || []).filter(function (x) { return x.done && !x.seen; }).length; if (dn) L.push(dn + ' 件交代的事我做好了，點我看');
+        if (guests.length) L.push({p: 'time', t: '今天有 ' + guests.length + ' 位客人' + (next ? '，下一個是 ' + next.start + ' ' + String(next.title).replace(/^【PAUSE】[^｜]*｜/, '') + '，時間我幫你盯著。' : '，都結束了，辛苦了')});
+        else if (next) L.push({p: 'time', t: '下一個行程：' + next.start + ' ' + next.title});
+        if (sm.pending) L.push({p: 'warn', t: '注意！有 ' + sm.pending + ' 筆預約等你點頭。'});
+        if (sm.pkg) L.push({p: 'warn', t: sm.pkg + ' 位套票客人已經匯款，等你開通喔。'});
+        var up = ((b.unpaidSpa || {}).items || []).length; if (up) L.push({p: 'warn', t: '有 ' + up + ' 位做完還沒結帳，錢要記得收！'});
+        var gm = ((b.guestMsgList || {}).items || []).length; if (gm) L.push({p: 'write', t: gm + ' 位客人的訊息我擬好回覆了，等你看一眼。'});
+        var bf = (b.bar1fPending || {}).n; if (bf) L.push({p: 'warn', t: '1F 有 ' + bf + ' 筆登島等你確認。'});
+        var dn = (r[1] || []).filter(function (x) { return x.done && !x.seen; }).length; if (dn) L.push({p: 'ok', t: '你交代的 ' + dn + ' 件事我做好了，點我看。'});
         say(L.slice(0, 5));
       });
     }
