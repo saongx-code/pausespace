@@ -318,13 +318,31 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       if (v.length <= 20 && /(打開|開|看|調出|叫出|去|到|切到|帶我去)/.test(v)) { for (var i = 0; i < GO.length; i++) if (GO[i][0].test(v)) { go(GO[i][1]); return 'go'; } }
       return '';
     };
+    // 島精靈對答：最近 12 句留在這次打開的控台（關掉就清掉）
+    var CHAT = []; try { CHAT = JSON.parse(sessionStorage.getItem('spChat') || '[]'); } catch (e) {}
+    var muted = function () { return localStorage.getItem('spMute') === '1'; };
+    var unlockVoice = function () { try { if (!muted() && window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) {} };
+    var say1 = function (t) {
+      if (muted() || !window.speechSynthesis) return;
+      try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(String(t).replace(/[「」『』～~]/g, ' ')); u.lang = 'zh-TW'; u.rate = 1.05;
+        var vs = speechSynthesis.getVoices().filter(function (x) { return /zh[-_]TW/i.test(x.lang); }); if (vs.length) u.voice = vs[0]; speechSynthesis.speak(u); } catch (e) {}
+    };
+    var chatEl = null;
+    var bubble = function (role, text) {
+      var b = document.createElement('div');
+      b.style.cssText = role === 'user' ? 'align-self:flex-end;max-width:80%;background:#c86b4a;color:#fff;border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:15px'
+        : 'align-self:flex-start;max-width:85%;background:#f3e6d8;color:#2b2a26;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:15px';
+      b.textContent = (role === 'user' ? '' : '🐰 ') + text; if (chatEl) { chatEl.appendChild(b); b.scrollIntoView({block: 'nearest'}); } return b;
+    };
+    var chatPush = function (role, text) { CHAT.push({role: role, text: text}); CHAT = CHAT.slice(-12); try { sessionStorage.setItem('spChat', JSON.stringify(CHAT.filter(function (x) { return x.text !== '想一下…'; }))); } catch (e) {} return bubble(role, text); };
     var openPanel = function (pre, noTalk) {
       var w = document.createElement('div');
       w.style.cssText = 'position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.3)';
       w.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fffdf8;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px"><img src="sprite.webp" alt="" style="width:30px;height:30px;border-radius:50%;vertical-align:middle;background:#f6e2d6"> 跟島精靈說</b><button type="button" data-tclose="1" style="border:0;background:none;font-size:22px">✕</button></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px"><img src="sprite.webp" alt="" style="width:30px;height:30px;border-radius:50%;vertical-align:middle;background:#f6e2d6"> 跟島精靈說</b><button type="button" id="tMute" style="margin-left:auto;margin-right:6px;border:1px solid #e3dccd;background:#fffdf8;border-radius:999px;padding:4px 10px;font-size:16px"></button><button type="button" data-tclose="1" style="border:0;background:none;font-size:22px">✕</button></div>' +
+        '<div id="tChat" style="display:flex;flex-direction:column;gap:8px;margin:8px 0"></div>' +
         '<button type="button" id="tTalk" style="display:block;width:100%;margin:8px 0;border:0;border-radius:16px;padding:16px;font:700 18px -apple-system,sans-serif;background:#c86b4a;color:#fff">🎤 點我說話</button>' +
-        '<p style="color:#7a7468;font-size:13px;margin:0 0 8px">例：「打開行事曆」「找 小美」「小美要做精油抓周，幫我錄音」；其他事情交給 AI，整點 :07 處理。也可以直接打字。</p>' +
+        '<p style="color:#7a7468;font-size:13px;margin:0 0 8px">例：「24 號到 27 號姐姐去東京」「小美套票還剩幾堂」「明天有誰」「幫我錄音」。也可以直接打字。</p>' +
         '<textarea id="tText" rows="3" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:1px solid #e3dccd;border-radius:12px" placeholder="想做什麼，直接說"></textarea>' +
         '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" data-tsend="1" style="flex:2;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#c86b4a;color:#fff">送出</button>' +
         '<button type="button" data-trec="1" style="flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#2b2a26;color:#fff">🔴 錄音</button></div>' +
@@ -332,6 +350,9 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         '<div style="margin-top:12px"><b>最近交辦</b><div id="tList"><p style="color:#7a7468">讀取中…</p></div></div></div>';
       document.body.appendChild(w);
       var ta = document.getElementById('tText'); if (pre) ta.value = pre;
+      chatEl = document.getElementById('tChat'); CHAT.slice(-6).forEach(function (m) { bubble(m.role, m.text); });
+      var mb = document.getElementById('tMute'), paintMute = function () { mb.textContent = muted() ? '🔇' : '🔊'; mb.setAttribute('aria-label', muted() ? '已靜音' : '會念出來'); };
+      paintMute(); mb.onclick = function () { localStorage.setItem('spMute', muted() ? '0' : '1'); paintMute(); if (muted()) try { speechSynthesis.cancel(); } catch (e) {} };
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition, tk = document.getElementById('tTalk'), sr = null;
       var talk = function () {
         if (!SR) { tk.textContent = '這台手機請按鍵盤上的 🎙 用說的'; try { ta.focus(); } catch (e) {} return; }
@@ -344,7 +365,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         tk.textContent = '👂 我在聽…說完停一下就送出（點一下取消）'; tk.style.background = '#2f8a4f';
         try { sr.start(); } catch (e) { sr = null; }
       };
-      tk.onclick = talk;
+      tk.onclick = function () { unlockVoice(); talk(); };
       if (!pre && !noTalk) talk(); else { try { ta.focus(); } catch (e) {} }
       list(document.getElementById('tList'));
       w.addEventListener('click', function (ev) {
@@ -352,16 +373,24 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         if (ev.target.closest('[data-trec]')) { var sv = ta.value.trim() || '現場錄音'; w.remove(); rec(sv); return; }
         var s = ev.target.closest('[data-tsend]');
         if (s) { var v = ta.value.trim(); if (!v) return;
-          var d = dispatch(v, document.getElementById('tOut'), document.getElementById('tMsg'));
-          if (d === 'rec') { w.remove(); return; } if (d) return;
-          s.disabled = true; s.textContent = '送出中…';
-          run('taskAdd', v).then(function (r) { s.disabled = false; s.textContent = '送出'; if (r && r.ok) { ta.value = ''; document.getElementById('tMsg').textContent = '✓ 收到了，交給 AI，整點 :07 處理'; list(document.getElementById('tList')); } else document.getElementById('tMsg').textContent = (r && r.error) || '沒有成功'; }).catch(function (e) { s.disabled = false; s.textContent = '送出'; document.getElementById('tMsg').textContent = '沒有成功：' + e.message; });
+          if (/^(AIza|AQ\.)/.test(v) || /錄音|錄下|幫我錄|開始錄|錄起來/.test(v)) { var d = dispatch(v, document.getElementById('tOut'), document.getElementById('tMsg')); if (d === 'rec') { w.remove(); return; } if (d) return; }
+          // 12/19 島主：要像對講機一樣有回應、真的辦好 → 交給島精靈（後端 spriteChat，用 Google AI 當腦袋）
+          unlockVoice(); ta.value = ''; chatPush('user', v); var think = chatPush('model', '想一下…'); s.disabled = true;
+          run('spriteChat', CHAT.slice(0, -1)).then(function (r) {
+            s.disabled = false; CHAT.pop(); think.remove();
+            if (!r || r.handoff) { if (r && r.reply) { chatPush('model', r.reply); say1(r.reply); } return run('taskAdd', v).then(function () { list(document.getElementById('tList')); }); }
+            chatPush('model', r.reply); say1(r.reply);
+            if (window.spTalk) spTalk([{p: r.action ? 'ok' : (r.did && r.did.length ? 'ok' : 'hi'), t: r.reply}]);
+            if (r.did && r.did.indexOf('hand_off') >= 0) list(document.getElementById('tList'));
+            if (r.action && r.action.go) setTimeout(function () { go(r.action.go); }, 1500);
+            if (r.action && r.action.rec) { var about = r.action.rec; setTimeout(function () { w.remove(); rec(about); }, 1200); }
+          }).catch(function (e) { s.disabled = false; CHAT.pop(); think.textContent = '我這邊連線不順，這句先幫你記成交辦。'; run('taskAdd', v).then(function () { list(document.getElementById('tList')); }); });
           return; }
         var k = ev.target.closest('[data-tseen]');
         if (k) { k.disabled = true; run('taskSeen', k.getAttribute('data-tseen')).then(function () { list(document.getElementById('tList')); }); }
       });
     };
-    t.onclick = function () { openPanel(''); };
+    t.onclick = function () { unlockVoice(); openPanel(''); };
     document.addEventListener('click', function (ev) {
       var c = ev.target.closest && ev.target.closest('[data-chip]'); if (!c) return;
       var v = c.getAttribute('data-chip');
