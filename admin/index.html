@@ -306,7 +306,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     };
     // 說一句話 → 分派：跳頁／找客人／錄音／交辦
     var dispatch = function (v, box, msgEl) {
-      if (/^AIza[0-9A-Za-z_\-]{30,}$/.test(v.trim())) { box.innerHTML = '<p style="color:#7a7468">試用鑰匙中…</p>'; run('setGeminiKey', v.trim()).then(function () { box.innerHTML = '<p style="color:#2f8a4f">✓ Google AI 鑰匙存好了，之後錄音會自動轉逐字稿</p>'; }).catch(function (e) { box.innerHTML = '<p style="color:#a0453a">' + E(e.message || e) + '</p>'; }); return 'key'; }
+      if (/^(AIza[0-9A-Za-z_\-]{30,}|AQ\.[0-9A-Za-z_\-.]{30,})$/.test(v.trim())) { box.innerHTML = '<p style="color:#7a7468">試用鑰匙中…</p>'; run('setGeminiKey', v.trim()).then(function () { box.innerHTML = '<p style="color:#2f8a4f">✓ Google AI 鑰匙存好了，之後錄音會自動轉逐字稿</p>'; }).catch(function (e) { box.innerHTML = '<p style="color:#a0453a">' + E(e.message || e) + '</p>'; }); return 'key'; }
       if (/錄音|錄下|幫我錄|開始錄|錄起來/.test(v)) { rec(v); return 'rec'; }
       var fm = v.match(/^(?:幫我)?(?:找|查|查一下|調出|叫出)\s*(?:客人)?\s*([^\s，,。]{1,12})(?:的資料|的套票|的紀錄|資料)?$/);
       if (fm && !GO.some(function (g) { return g[0].test(fm[1]); })) { find(fm[1], box); return 'find'; }
