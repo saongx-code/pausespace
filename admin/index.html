@@ -144,17 +144,23 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     t.type = 'button'; t.setAttribute('aria-label', '對講機');
     var dot = document.createElement('span'); dot.style.cssText = 'position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:7px;background:#2f8a4f;border:2px solid #fff;display:none';
     if (HOME) {
+      // 12/19 島主：要一個「小精靈」，會主動提醒要注意的事，比較有人味
       var hero = document.createElement('div');
-      hero.style.cssText = 'text-align:center;padding:calc(18px + env(safe-area-inset-top)) 16px 6px';
-      t.innerHTML = '🎙';
-      t.style.cssText = 'position:relative;width:112px;height:112px;border-radius:50%;border:0;background:#c86b4a;color:#fff;font-size:50px;box-shadow:0 10px 26px rgba(200,107,74,.4)';
+      hero.style.cssText = 'padding:calc(16px + env(safe-area-inset-top)) 16px 6px;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26';
+      t.innerHTML = '🧚';
+      t.style.cssText = 'position:relative;flex:none;width:84px;height:84px;border-radius:50%;border:0;background:#c86b4a;color:#fff;font-size:44px;box-shadow:0 8px 22px rgba(200,107,74,.4)';
       t.appendChild(dot);
-      hero.appendChild(t);
-      hero.insertAdjacentHTML('beforeend', '<div style="margin-top:8px;font:600 16px -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26">跟管家說一句話</div>' +
+      var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:12px;align-items:flex-start';
+      row.appendChild(t);
+      row.insertAdjacentHTML('beforeend', '<div style="flex:1;position:relative;background:#fffdf8;border:1px solid #e3dccd;border-radius:16px;padding:10px 12px;min-height:60px"><b id="spHi" style="font-size:15px"></b><div id="spSay" style="font-size:14px;color:#4a463e;margin-top:2px">我看一下今天有什麼要提醒你…</div></div>');
+      hero.appendChild(row);
+      hero.insertAdjacentHTML('beforeend', '<div style="font-size:12px;color:#7a7468;margin:6px 0 0 96px">點我說話：叫資料、交代事情、開始錄音</div>' +
         '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">' +
         [['📅 看行事曆', 'go:cal'], ['🔴 開始錄音', 'rec'], ['🔍 找客人', 'find'], ['🛎 櫃台', 'go:desk']].map(function (c) {
           return '<button type="button" data-chip="' + c[1] + '" style="border:1px solid #e3dccd;background:#fffdf8;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:#2b2a26">' + c[0] + '</button>'; }).join('') + '</div>');
       document.body.insertBefore(hero, document.body.firstChild);
+      var hr = new Date().getHours();
+      hero.querySelector('#spHi').textContent = (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主 🌿';
     } else {
       t.innerHTML = '🎙'; t.appendChild(dot);
       t.style.cssText = 'position:fixed;right:14px;bottom:calc(' + (PAGE === 'book' ? 140 : 84) + 'px + env(safe-area-inset-bottom));z-index:80;width:60px;height:60px;border-radius:50%;border:0;background:#c86b4a;color:#fff;font-size:28px;box-shadow:0 6px 16px rgba(200,107,74,.35)';
@@ -176,6 +182,25 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       }).catch(function () { if (box) box.innerHTML = '<p style="color:#a0453a">讀取失敗，等一下再試</p>'; });
     };
     setTimeout(function () { list(null); }, 5000);
+    // 🧚 島精靈的提醒：從今天頁已經在讀的資料挑出要注意的事（不另外花 AI）
+    if (HOME) {
+      var say = function (lines) { var el = document.getElementById('spSay'); if (el) el.innerHTML = lines.length ? lines.map(function (x) { return '・' + E(x); }).join('<br>') : '今天很順，沒有要你操心的事，好好照顧自己 🌿'; };
+      var now = new Date(), hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+      Promise.all([run('todayBundle').catch(function () { return null; }), run('taskList').catch(function () { return []; })]).then(function (r) {
+        var b = r[0] || {}, L = [], sm = b.todaySummary || {};
+        var ev = (sm.events || []).filter(function (e) { return e.date === sm.today && !e.allDay; });
+        var guests = ev.filter(function (e) { return e.src === 'spa'; }), next = ev.filter(function (e) { return e.start >= hm; }).sort(function (x, y) { return x.start < y.start ? -1 : 1; })[0];
+        if (guests.length) L.push('今天有 ' + guests.length + ' 位客人' + (next ? '，下一個是 ' + next.start + ' ' + String(next.title).replace(/^【PAUSE】[^｜]*｜/, '') : '，都結束了，辛苦了'));
+        else if (next) L.push('下一個行程：' + next.start + ' ' + next.title);
+        if (sm.pending) L.push(sm.pending + ' 筆預約等你點頭');
+        if (sm.pkg) L.push(sm.pkg + ' 筆套票客人已匯款，等你開通');
+        var up = ((b.unpaidSpa || {}).items || []).length; if (up) L.push(up + ' 位做完還沒結帳，記得收');
+        var gm = ((b.guestMsgList || {}).items || []).length; if (gm) L.push(gm + ' 位客人的訊息等你看');
+        var bf = (b.bar1fPending || {}).n; if (bf) L.push('1F 有 ' + bf + ' 筆登島等確認');
+        var dn = (r[1] || []).filter(function (x) { return x.done && !x.seen; }).length; if (dn) L.push(dn + ' 件交代的事我做好了，點我看');
+        say(L.slice(0, 5));
+      });
+    }
     // 🔴 錄音：每一分鐘傳一段音檔上雲端（當掉也不會全丟）；手機支援的話同時轉成文字；結束後自動交給 AI 歸檔
     var rec = function (said) {
       var o = document.createElement('div');
@@ -240,7 +265,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       var w = document.createElement('div');
       w.style.cssText = 'position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.3)';
       w.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fffdf8;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🎙 跟管家說</b><button type="button" data-tclose="1" style="border:0;background:none;font-size:22px">✕</button></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🧚 跟島精靈說</b><button type="button" data-tclose="1" style="border:0;background:none;font-size:22px">✕</button></div>' +
         '<p style="color:#7a7468;font-size:13px;margin:4px 0 8px">按鍵盤上的 🎙 用說的。例：「打開行事曆」「找 小美」「小美要做精油抓周，幫我錄音」；其他事情交給 AI，整點 :07 處理。</p>' +
         '<textarea id="tText" rows="3" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:1px solid #e3dccd;border-radius:12px" placeholder="想做什麼，直接說"></textarea>' +
         '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" data-tsend="1" style="flex:2;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#c86b4a;color:#fff">送出</button>' +
