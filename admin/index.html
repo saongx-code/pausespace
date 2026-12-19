@@ -267,10 +267,10 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         on = false; clearInterval(timer); try { sr && sr.stop(); } catch (e) {} try { lock && lock.release(); } catch (e) {}
         $('rStop').disabled = true; $('rStop').textContent = '存檔中…';
         var mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
-        new Promise(function (ok) { if (mr && mr.state !== 'inactive') { mr.onstop = function () { setTimeout(ok, 300); }; mr.stop(); } else ok(); })
-          .then(function () { if (mr && mr.stream) mr.stream.getTracks().forEach(function (x) { x.stop(); }); return q; })
+        new Promise(function (ok) { if (mr && mr.state !== 'inactive') { mr.done = function () { setTimeout(ok, 300); }; mr.stop(); } else ok(); })
+          .then(function () { if (mr && mr.stream0) mr.stream0.getTracks().forEach(function (x) { x.stop(); }); return q; })
           .then(function () { return run('recFinish', folder, (finalTxt + live).trim(), mins); })
-          .then(function (r) { $('rTime').textContent = '✓ 存好了'; $('rDot').style.background = '#2f8a4f'; msg(r && r.queued ? '手機這次沒轉到多少字，我會在自己的機器上把音檔轉成逐字稿（不外流），轉好再歸到對的客人或活動，好了對講機會亮綠點。' : 'AI 整理員整點 :07 會把它歸到對的客人或活動，好了對講機會亮綠點。'); $('rStop').disabled = false; $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; })
+          .then(function (r) { $('rTime').textContent = '✓ 存好了'; $('rDot').style.background = '#2f8a4f'; msg(r && r.queued ? '手機這次沒轉到多少字，我會請 Google AI 把音檔轉成逐字稿，轉好再歸到對的客人或活動，好了對講機會亮綠點。' : 'AI 整理員整點 :07 會把它歸到對的客人或活動，好了對講機會亮綠點。'); $('rStop').disabled = false; $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; })
           .catch(function (e) { msg('存檔沒有成功：' + e.message + '（音檔已傳的部分都在雲端「13_對講機錄音」）'); $('rStop').disabled = false; $('rStop').textContent = '關閉'; $('rStop').onclick = function () { o.remove(); }; });
       };
       $('rStop').onclick = stopAll;
@@ -281,7 +281,10 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         t0 = Date.now();
         timer = setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); $('rTime').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); $('rDot').style.opacity = s % 2 ? .3 : 1; }, 500);
         try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; }); } catch (e) {}
-        mr = new MediaRecorder(stream); mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) up(ev.data); }; mr.start(60000);
+        // 每一分鐘重開一次錄音機，讓每段音檔都是完整的檔（各自有檔頭），AI 才能一段一段聽
+        var seg = function () { if (!on) return; mr = new MediaRecorder(stream); mr.stream0 = stream; mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) up(ev.data); };
+          mr.onstop = function () { if (on) seg(); else if (mr.done) mr.done(); }; mr.start(); setTimeout(function () { if (on && mr.state === 'recording') mr.stop(); }, 60000); };
+        seg();
         var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (SR) {
           var startSR = function () { if (!on) return; sr = new SR(); sr.lang = 'zh-TW'; sr.continuous = true; sr.interimResults = true;
@@ -303,6 +306,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     };
     // 說一句話 → 分派：跳頁／找客人／錄音／交辦
     var dispatch = function (v, box, msgEl) {
+      if (/^AIza[0-9A-Za-z_\-]{30,}$/.test(v.trim())) { box.innerHTML = '<p style="color:#7a7468">試用鑰匙中…</p>'; run('setGeminiKey', v.trim()).then(function () { box.innerHTML = '<p style="color:#2f8a4f">✓ Google AI 鑰匙存好了，之後錄音會自動轉逐字稿</p>'; }).catch(function (e) { box.innerHTML = '<p style="color:#a0453a">' + E(e.message || e) + '</p>'; }); return 'key'; }
       if (/錄音|錄下|幫我錄|開始錄|錄起來/.test(v)) { rec(v); return 'rec'; }
       var fm = v.match(/^(?:幫我)?(?:找|查|查一下|調出|叫出)\s*(?:客人)?\s*([^\s，,。]{1,12})(?:的資料|的套票|的紀錄|資料)?$/);
       if (fm && !GO.some(function (g) { return g[0].test(fm[1]); })) { find(fm[1], box); return 'find'; }
