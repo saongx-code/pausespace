@@ -159,10 +159,10 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         '<div id="spSay" style="font-size:16px;line-height:1.55;min-height:50px"></div>' +
         '<div style="display:flex;justify-content:space-between;font-size:12px;color:#cfc6b6;margin-top:2px"><span id="spN"></span><span id="spNext" style="animation:spBlink 1s steps(1) infinite">▼</span></div></div>');
       hero.appendChild(stage);
-      hero.insertAdjacentHTML('beforeend', '<div style="font-size:12px;color:#7a7468;text-align:center;margin-top:6px">點對話框看下一句・點我說話：叫資料、交代事情、開始錄音</div>' +
-        '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">' +
-        [['📅 看行事曆', 'go:cal'], ['🔴 開始錄音', 'rec'], ['🔍 找客人', 'find'], ['🛎 櫃台', 'go:desk']].map(function (c) {
-          return '<button type="button" data-chip="' + c[1] + '" style="border:1px solid #e3dccd;background:#fffdf8;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:#2b2a26">' + c[0] + '</button>'; }).join('') + '</div>');
+      // 12/19 島主：快捷鍵只要圖示、不寫字
+      hero.insertAdjacentHTML('beforeend', '<div style="display:flex;gap:18px;justify-content:center;margin-top:12px">' +
+        [['📅', 'go:cal', '行事曆'], ['🎙', 'rec', '錄音'], ['💬', 'go:desk', '服務櫃台'], ['🏢', 'dept', '部門狀況']].map(function (c) {
+          return '<button type="button" data-chip="' + c[1] + '" aria-label="' + c[2] + '" style="width:58px;height:58px;border-radius:50%;border:1px solid #e3dccd;background:#fffdf8;font-size:26px;box-shadow:0 2px 6px rgba(0,0,0,.06)">' + c[0] + '</button>'; }).join('') + '</div>');
       document.body.insertBefore(hero, document.body.firstChild);
       ['hi', 'write', 'time', 'warn', 'ok'].forEach(function (k) { new Image().src = 'sp-' + k + '.webp'; });
       // 對話：一句一個姿勢，打字機效果；打字中點一下＝直接顯示整句，打完點一下＝下一句
@@ -206,26 +206,48 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     setTimeout(function () { list(null); }, 5000);
     // 🧚 島精靈的提醒：從今天頁已經在讀的資料挑出要注意的事（不另外花 AI）
     if (HOME) {
-      var say = function (L) {
-        var hr = new Date().getHours(), hi = (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主！';
-        if (!L.length) return spTalk([{p: 'bow', t: hi + '今天很順，沒有要你操心的事，好好照顧自己 🌿'}, {p: 'ok', t: '有事就點我說，我都記下來。'}]);
-        spTalk([{p: 'hi', t: hi + '今天有 ' + L.length + ' 件事跟你報告，點我一句一句看。'}].concat(L, [{p: 'ok', t: '就這些！有事點我說，我都記下來。'}]));
-      };
-      var now = new Date(), hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
-      Promise.all([run('todayBundle').catch(function () { return null; }), run('taskList').catch(function () { return []; })]).then(function (r) {
-        var b = r[0] || {}, L = [], sm = b.todaySummary || {};
+      // 12/19 島主嫌首頁重複：下面的方塊已經列出待處理，精靈只說「下一位」「總共幾件」「做好的事」
+      var hm = ('0' + new Date().getHours()).slice(-2) + ':' + ('0' + new Date().getMinutes()).slice(-2);
+      window.spData = Promise.all([run('todayBundle').catch(function () { return null; }), run('taskList').catch(function () { return []; })]);
+      spData.then(function (r) {
+        var b = r[0] || {}, sm = b.todaySummary || {}, L = [];
         var ev = (sm.events || []).filter(function (e) { return e.date === sm.today && !e.allDay; });
         var guests = ev.filter(function (e) { return e.src === 'spa'; }), next = ev.filter(function (e) { return e.start >= hm; }).sort(function (x, y) { return x.start < y.start ? -1 : 1; })[0];
-        if (guests.length) L.push({p: 'time', t: '今天有 ' + guests.length + ' 位客人' + (next ? '，下一個是 ' + next.start + ' ' + String(next.title).replace(/^【PAUSE】[^｜]*｜/, '') + '，時間我幫你盯著。' : '，都結束了，辛苦了')});
-        else if (next) L.push({p: 'time', t: '下一個行程：' + next.start + ' ' + next.title});
-        if (sm.pending) L.push({p: 'warn', t: '注意！有 ' + sm.pending + ' 筆預約等你點頭。'});
-        if (sm.pkg) L.push({p: 'warn', t: sm.pkg + ' 位套票客人已經匯款，等你開通喔。'});
-        var up = ((b.unpaidSpa || {}).items || []).length; if (up) L.push({p: 'warn', t: '有 ' + up + ' 位做完還沒結帳，錢要記得收！'});
-        var gm = ((b.guestMsgList || {}).items || []).length; if (gm) L.push({p: 'write', t: gm + ' 位客人的訊息我擬好回覆了，等你看一眼。'});
-        var bf = (b.bar1fPending || {}).n; if (bf) L.push({p: 'warn', t: '1F 有 ' + bf + ' 筆登島等你確認。'});
-        var dn = (r[1] || []).filter(function (x) { return x.done && !x.seen; }).length; if (dn) L.push({p: 'ok', t: '你交代的 ' + dn + ' 件事我做好了，點我看。'});
-        say(L.slice(0, 5));
+        var hr = new Date().getHours(), hi = (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主！';
+        if (next) L.push({p: 'time', t: hi + '下一個是 ' + next.start + ' ' + String(next.title).replace(/^【PAUSE】[^｜]*｜/, '') + '，時間我幫你盯著。'});
+        else if (guests.length) L.push({p: 'bow', t: hi + '今天 ' + guests.length + ' 位客人都結束了，辛苦了 🌿'});
+        var todo = (sm.pending || 0) + (sm.pkg || 0) + ((b.unpaidSpa || {}).items || []).length + ((b.guestMsgList || {}).items || []).length + ((b.bar1fPending || {}).n || 0);
+        if (todo) L.push({p: 'warn', t: (L.length ? '' : hi) + '下面有 ' + todo + ' 件要你動手，我排好了，往下滑就看得到。'});
+        var dn = (r[1] || []).filter(function (x) { return x.done && !x.seen; }).length;
+        if (dn) L.push({p: 'ok', t: (L.length ? '' : hi) + '你交代的 ' + dn + ' 件事我做好了，點我看。'});
+        spTalk(L.length ? L : [{p: 'bow', t: hi + '今天很順，沒有要你操心的事。有事點我說 🌿'}]);
       });
+      // 🏢 部門狀況：用已經讀到的資料，一個部門一行（不花 AI）
+      var dept = function () {
+        var o = document.createElement('div');
+        o.style.cssText = 'position:fixed;inset:0;z-index:98;background:rgba(43,42,38,.45);display:flex;align-items:flex-end';
+        o.innerHTML = '<div style="background:#fffdf8;width:100%;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26"><div style="display:flex;justify-content:space-between"><b style="font-size:18px">🏢 部門狀況</b><button type="button" data-x="1" style="border:0;background:none;font-size:22px">✕</button></div><div id="dBody" style="margin-top:8px;color:#7a7468">各部門報告中…</div></div>';
+        o.addEventListener('click', function (e) { if (e.target === o || e.target.getAttribute('data-x')) o.remove(); });
+        document.body.appendChild(o);
+        spData.then(function (r) {
+          var b = r[0] || {}, sm = b.todaySummary || {}, tk = r[1] || [];
+          var ev = (sm.events || []).filter(function (e) { return e.date === sm.today && !e.allDay; }), g = ev.filter(function (e) { return e.src === 'spa'; }).length;
+          var gm = ((b.guestMsgList || {}).items || []).length, up = ((b.unpaidSpa || {}).items || []).length;
+          var doing = tk.filter(function (x) { return !x.done; }).length, dn = tk.filter(function (x) { return x.done && !x.seen; }).length;
+          var d = new Date(), nx = new Date(d); for (var i = 0; i < 4; i++) { if ((nx.getDate() - 1) % 3 === 0 && (i || d.getHours() * 60 + d.getMinutes() < 487)) break; nx.setDate(nx.getDate() + 1); nx.setHours(0); }
+          var rows = [
+            ['🎙 管家｜對講機', doing ? doing + ' 件交辦處理中' + (dn ? '，' + dn + ' 件做好了' : '') : (dn ? dn + ' 件做好了等你看' : '沒有卡住的事')],
+            ['🗓 時間管理', '今天 ' + ev.length + ' 個行程，其中 ' + g + ' 位客人' + (sm.pending ? '；' + sm.pending + ' 筆預約等你點頭' : '')],
+            ['💬 島主嘴替', gm ? gm + ' 則客人訊息擬好回覆，等你看' : '客人訊息都回完了'],
+            ['📒 恩客秘錄', '每天 10:30 自動更新名冊' + (up ? '；' + up + ' 位還沒結帳' : '')],
+            ['🎨 創意部・📣 行銷部', 'Threads 每天 12:30、21:00 自動發文'],
+            ['📡 資訊部', '每三天巡一次線上熱議，部門會議時報告'],
+            ['🧭 參謀部', '下次部門會議：' + (nx.getMonth() + 1) + '/' + nx.getDate() + ' 早上 8:07']
+          ];
+          o.querySelector('#dBody').innerHTML = rows.map(function (x) { return '<div style="padding:10px 0;border-bottom:1px solid #eee5d6"><b>' + x[0] + '</b><div style="color:#4a463e;font-size:14px">' + E(x[1]) + '</div></div>'; }).join('');
+        });
+      };
+      window.spDept = dept;
     }
     // 🔴 錄音：每一分鐘傳一段音檔上雲端（當掉也不會全丟）；手機支援的話同時轉成文字；結束後自動交給 AI 歸檔
     var rec = function (said) {
@@ -320,7 +342,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     document.addEventListener('click', function (ev) {
       var c = ev.target.closest && ev.target.closest('[data-chip]'); if (!c) return;
       var v = c.getAttribute('data-chip');
-      if (v.indexOf('go:') === 0) go(v.slice(3)); else if (v === 'rec') rec('現場錄音'); else if (v === 'find') openPanel('找 ');
+      if (v.indexOf('go:') === 0) go(v.slice(3)); else if (v === 'rec') rec('現場錄音'); else if (v === 'find') openPanel('找 '); else if (v === 'dept' && window.spDept) spDept();
     });
   });
 } + ')(' + JSON.stringify(EXEC) + ',' + JSON.stringify(KEY) + ',' + JSON.stringify(location.pathname) + ',' + JSON.stringify(PAGE) + ',' + JSON.stringify(Object.keys(PAGES)) + ',';
