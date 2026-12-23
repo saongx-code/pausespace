@@ -216,7 +216,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .ml-pm{width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;line-height:1;flex:none;padding:0}
 .ml-card{display:none;padding:14px 0 20px;border-bottom:1px solid var(--line)}.ml-row.open+.ml-card{display:block}
 .ml-art{width:100%;max-width:420px;margin:0 auto;aspect-ratio:5/4;border-radius:18px;overflow:hidden;background:#e9e4da;box-shadow:0 10px 30px rgba(23,51,47,.12)}
-.ml-art img{width:100%;height:100%;object-fit:cover;display:block}
+.ml-art.wide{max-width:560px;aspect-ratio:16/9}.ml-art img{width:100%;height:100%;object-fit:cover;display:block}
 .ml-card .ds{margin:14px 2px 12px;line-height:1.8}.ml-card .btn{display:block;max-width:420px;margin:0 auto}
 .ml-card .xc{margin-top:12px}.ml .tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.ml .tg span{font-size:12px;border:1px solid #b9c7c1;border-radius:999px;padding:1px 9px;background:#fbfaf6}
 </style>
@@ -235,7 +235,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 var EXEC = 'https://script.google.com/macros/s/AKfycbyvrueVSHIvLrRh_g-guanQgFqs_i6ih_El0nZsVu4iSXyQfT628P3nWqzcI18Vv0MZ/exec';
 var LINE_ID = '@010ievox';
 var GRACE_URL = 'https://lin.ee/OWfpkuz';
-var KV_V = '?v=7';
+var KV_V = '?v=1223b';
 var IMG = {
   beauty: 'L:kv/beauty.jpg', reset: 'L:kv/reset.jpg', soul: 'L:kv/soul.jpg', metime: 'L:kv/metime.jpg', pick: 'L:kv/pick.jpg', tools: 'L:kv/tools.jpg',
   mens: 'L:kv/mens.jpg', perk: 'L:kv/perk.jpg', oil: 'L:kv/oil.jpg', indiba: 'L:kv/indiba.jpg', sumei: 'L:kv/sumei.jpg',
@@ -387,7 +387,7 @@ function svList(ret) {
 function vServices(k0) {
   var rows = SV_ORDER.map(function (k, ix) {
     var m = SV_CAT[k]; SV.i = ix; var more = svList(true);
-    return {id: k, th: 'kv/th_series_' + k + '.jpg' + KV_V, big: 'kv/series_' + k + '.jpg' + KV_V, pos: '50% 50%', sub: m.en + '・' + SV.n + ' 項', title: m.zh, em: m.line, more: '<div style="margin-top:6px">' + more + '</div>', open: k === k0};
+    return {id: k, wide: 1, th: 'kv/th_series_' + k + '.jpg' + KV_V, big: IMG['series_' + k] || 'kv/series_' + k + '.jpg' + KV_V, pos: '50% 50%', sub: m.en + '・' + SV.n + ' 項', title: m.zh, em: m.line, more: '<div style="margin-top:6px">' + more + '</div>', open: k === k0};
   });
   page('services', 'ISLAND SERVICE',
     '<div class="eyebrow">Island Services / Pause Space</div><h1>島上服務</h1>' +
@@ -716,7 +716,7 @@ function thumb(k, big) { return TH[k] ? 'kv/th_' + TH[k] + '.jpg' + KV_V : big; 
 function mlList(rows) {
   return '<div class="ml">' + rows.map(function (r) {
     return '<div class="ml-row' + (r.soon ? ' soon' : '') + (r.open ? ' open' : '') + '" data-ml="' + esc(r.id) + '"><img src="' + r.th + '" alt="" loading="lazy"><div class="t"><small>' + esc(r.sub || '') + '</small><b>' + esc(r.title) + '</b>' + (r.em ? '<em>' + esc(r.em) + '</em>' : '') + (r.tags ? '<div class="tg">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '</div><button type="button" class="ml-pm" aria-label="展開">' + (r.open ? '−' : '+') + '</button></div>' +
-      '<div class="ml-card">' + (r.tags ? '<div class="tg" style="margin:0 0 12px">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '<div class="ml-art"><img src="' + r.big + '" alt="' + esc(r.title) + '" loading="lazy" style="object-position:' + (r.pos || '50% 30%') + '"></div>' + (r.desc ? '<p class="ds">' + esc(r.desc) + '</p>' : '') + (r.more || '') + (r.href ? '<a class="btn coral" href="' + r.href + '">' + esc(r.cta || '看完整內容／報名') + ' →</a>' : '') + '</div>';
+      '<div class="ml-card">' + (r.tags ? '<div class="tg" style="margin:0 0 12px">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '<div class="ml-art' + (r.wide ? ' wide' : '') + '"><img src="' + r.big + '" alt="' + esc(r.title) + '" loading="lazy" style="object-position:' + (r.pos || '50% 30%') + '"></div>' + (r.desc ? '<p class="ds">' + esc(r.desc) + '</p>' : '') + (r.more || '') + (r.href ? '<a class="btn coral" href="' + r.href + '">' + esc(r.cta || '看完整內容／報名') + ' →</a>' : '') + '</div>';
   }).join('') + '</div>';
 }
 document.addEventListener('click', function (ev) {
