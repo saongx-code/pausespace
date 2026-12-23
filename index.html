@@ -106,15 +106,6 @@ ul.steps{margin:6px 0;padding-left:20px}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}
 .tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px}
 .tab.on{background:var(--deep);color:#fff;border-color:var(--deep)}
-.drink{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.drink:first-child{border-top:0}
-.drink img{width:74px;height:74px;object-fit:cover;border-radius:14px;background:#eee;flex:none}
-.drink .x{flex:1;min-width:0}
-.drink .x b{display:block}
-.drink .x span{font-size:13px;color:var(--muted)}
-.qty{display:flex;align-items:center;gap:8px;flex:none}
-.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;line-height:1}
-.cartbar{position:sticky;bottom:0;margin:14px -16px -40px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--deep);color:#f3efe6;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .foot{max-width:980px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .foot a.addr{color:inherit}
 .lb{border:1px solid #bfe3c9;background:#f2faf4;border-radius:18px;padding:16px;margin:14px 0}.lb b{display:block;font-size:16px;color:#1d3b36;margin-bottom:4px}.lb p{margin:0 0 12px;font-size:13.5px;color:#5f736d}
@@ -135,17 +126,6 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .mb-eyebrow{text-align:center;font-size:12px;letter-spacing:.18em;font-weight:700;color:#8a6a55}
 .mb-h1{text-align:center;font-family:var(--serif);font-size:34px;font-weight:600;margin:8px 0 6px;color:#2b1d14}
 .mb-lead{text-align:center;color:#5d4a3d;font-size:14px;margin:0 0 16px}
-.mb-rules{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mb-rules div{border:1px solid #d9c5ae;border-radius:16px;padding:12px 14px;background:#fbf6ee}
-.mb-rules b{display:block;font-family:var(--serif);font-size:16px}.mb-rules span{font-size:12px;color:#7a6556}
-.mb-spa{display:flex;align-items:center;gap:8px;border:1px solid #d9c5ae;border-radius:16px;padding:12px 14px;background:#fbf6ee;margin:10px 0 0;font-weight:700;color:#2b1d14;font-size:15px}
-.mb-spa input{width:20px;height:20px;accent-color:#e8694a;margin:0}
-.mb-notes{margin:14px 4px 0}.mb-notes p{margin:2px 0;font-family:"Klee One","Noto Serif TC",serif;color:#c4562a;font-size:14px}
-.mb-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px 0 0;padding:6px 0 10px;border-bottom:1px solid #6b4f3d;position:sticky;top:104px;background:#f8f2e8;z-index:5;scroll-margin-top:110px}
-.mb-tabs button{border:0;background:none;border-radius:12px;padding:8px 0;cursor:pointer;color:#2b1d14}.mb-tabs b{display:block;font-family:var(--serif);font-size:22px;line-height:1.1}.mb-tabs span{font-size:11px;color:#6b5848}
-.mb-tabs button.on{background:#e8694a;color:#fff}.mb-tabs button.on span{color:#fff}
-.mb-cat{display:flex;align-items:baseline;gap:8px;padding:18px 4px 10px;border-top:1px solid #6b4f3d;margin-top:18px;border-bottom:1px solid #d9c5ae}
-.mb-cat b{font-family:var(--serif);font-size:44px;line-height:1;color:#2b1d14}.mb-cat span{font-family:var(--serif);font-size:19px}.mb-cat em{margin-left:auto;font-style:normal;font-weight:700;color:#b5532f;font-size:15px}
-.mb-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #d9c5ae;cursor:pointer}
 .ev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 4px}@media(min-width:760px){.ev-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.ev-grid .ev-c{width:auto;max-width:none}.ev-c .cap i{display:block;font-style:normal;font-size:13px;color:var(--ink);margin-top:6px;font-weight:600}
 .bro-info{margin-top:10px}.bro-cta{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .ev-tabs{margin:14px 0 10px}.ev-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 8px;padding:2px 16px 12px;-webkit-overflow-scrolling:touch}
@@ -161,41 +141,21 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .ev-c.soon,.xc.soon{opacity:.6}.ef{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 12px;font-size:14.5px}.ef dt{color:var(--muted);font-size:13px;padding-top:1px}.ef dd{margin:0}
 .jn-s{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}.jn-o{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfaf6}.jn-o input{width:18px;height:18px;margin:0}
 .tc{max-width:440px;margin:18px auto 40px;background:#fffdf8;border:1px solid #d9cfc2;border-radius:22px;padding:22px 20px;box-shadow:0 8px 30px rgba(30,40,38,.08)}.tc-top{display:flex;justify-content:space-between;font-family:var(--latin,Georgia,serif);letter-spacing:.25em;font-size:12px;color:#5f736d;border-bottom:1px solid #d9cfc2;padding-bottom:10px}.tc-hi{font-family:var(--serif,serif);font-size:24px;line-height:1.45;margin:18px 0 4px}.tc-sv{color:#5f736d;font-size:14px;margin-bottom:6px}.tc-b{border-top:1px dashed #d9cfc2;margin-top:14px;padding-top:12px}.tc-b small{display:block;color:#ee7a3d;font-size:12px;letter-spacing:.1em;margin-bottom:4px}.tc-b p{margin:0}.tc-b ul{margin:0;padding-left:18px}.tc-b .btn{margin-top:10px}.tc-rv{background:#eef3ef;border-radius:16px;padding:16px;margin-top:18px;text-align:center}.tc-rv b{font-size:17px}.tc-rv p{font-size:14px;color:#5f736d;margin:6px 0}.tc-rv ol{text-align:left;font-size:14px;margin:8px 0 12px;padding-left:20px}.tc-line{display:block;text-align:center;margin-top:14px;font-size:14px;color:#5f736d}
-.b1f-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.b1f-two>*{display:block;text-align:left;border:1px solid #d9c5ae;border-radius:18px;padding:14px 14px 13px;background:#fbf6ee;color:#2b1d14;text-decoration:none;font:inherit;cursor:pointer}.b1f-two a{background:#2b1d14;border-color:#2b1d14;color:#f8f2e8}.b1f-two small{display:block;font-size:11px;letter-spacing:.08em;opacity:.7}.b1f-two b{display:block;font-family:var(--serif);font-size:22px;margin:2px 0}.b1f-two span{font-size:12.5px;color:#b5532f}.b1f-two a span{color:#f0a27f}
-.b1f-in{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border-radius:16px;background:#2b1d14;color:#f8f2e8;text-decoration:none}.b1f-in b{display:block;font-family:var(--serif);font-size:19px}.b1f-in span{font-size:12px;opacity:.8}.b1f-in i{margin-left:auto;font-style:normal;font-size:22px;color:#f0a27f}
-.b1f-sec{margin:18px 0 0}.b1f-sec>label,.b1f-lbl{display:block;font-size:13px;font-weight:700;color:#4a3a2e;margin:0 0 6px}
-.b1f-days{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 8px;-webkit-overflow-scrolling:touch}.b1f-days button{flex:none;border:1px solid #d9c5ae;background:#fbf6ee;border-radius:14px;padding:8px 10px;min-width:58px;cursor:pointer;color:#2b1d14;font:inherit}.b1f-days button small{display:block;font-size:11px;color:#7a6556}.b1f-days button b{font-size:18px}.b1f-days button.on{background:#e8694a;border-color:#e8694a;color:#fff}.b1f-days button.on small{color:#fff}
-.b1f-times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.b1f-times button{border:1px solid #d9c5ae;background:#fbf6ee;border-radius:12px;padding:9px 0;cursor:pointer;font:inherit;color:#2b1d14}.b1f-times button small{display:block;font-size:10.5px;color:#7a6556}.b1f-times button.on{background:#e8694a;border-color:#e8694a;color:#fff}.b1f-times button.on small{color:#fff}.b1f-times button:disabled{opacity:.4;cursor:default;text-decoration:line-through}
-.b1f-f input,.b1f-f select,.b1f-f textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #d9c5ae;border-radius:12px;padding:11px 12px;background:#fffdf8;color:#2b1d14}.b1f-f textarea{min-height:70px;resize:vertical}
-.b1f-price{border:1px solid #d9c5ae;border-radius:16px;padding:12px 14px;background:#fbf6ee;margin:16px 0 0}.b1f-price div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #e0cfbb;font-size:14px}.b1f-price div:last-child{border:0}.b1f-price b{color:#b5532f;white-space:nowrap}
 .b1f-ok{max-width:420px;margin:18px auto 0;background:#fffdf8;border:1px solid #d9c5ae;border-radius:20px;padding:18px}.b1f-ok dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}.b1f-ok dt{color:#7a6556;font-size:13px;padding-top:2px}.b1f-ok dd{margin:0;color:#2b1d14}
-.mb-row.soldout{opacity:.45;cursor:default}.mb-row.soldout em{font-size:13px;font-weight:400;color:#7a6a5a}
-.mb-row img{width:52px;height:52px;object-fit:cover;object-position:50% 30%;border-radius:12px;flex:none}
-.mb-t{flex:1;min-width:0}.mb-t b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;color:#2b1d14}.mb-t b small{font-family:var(--sans);font-size:13px;color:#e8694a}.mb-t span{font-size:12px;color:#6b5848}
-.mb-row em{font-style:normal;font-weight:700;color:#b5532f;font-size:16px;flex:none}
-.mb-circle{width:34px;height:34px;border-radius:50%;border:1.5px solid #6b4f3d;background:none;font-size:20px;line-height:1;color:#4a3a2e;cursor:pointer;flex:none}
-.mb-card{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;border:1px solid #e3a689;border-radius:18px;padding:18px;margin:10px 0 12px;background:#fbf6ee}
-@media(max-width:600px){.mb-card{grid-template-columns:1fr}}
-.mb-art{display:flex;align-items:center;justify-content:center;position:relative;min-height:220px;overflow:hidden}.mb-art:before{display:none}.mb-hero{display:block;width:100%;max-width:560px;height:auto;border-radius:18px;margin:14px auto 6px}.mb-art img{position:relative;width:100%;max-width:none;border-radius:16px}
-.mb-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #cdbba6;padding-bottom:6px}.mb-h b{font-family:var(--serif);font-size:28px;font-weight:600}.mb-h em{font-style:normal;font-weight:700;color:#b5532f;font-size:18px}
-.mb-sub{font-weight:700;color:#8a4b30;font-size:14px;margin:8px 0 2px}.mb-info p{margin:0 0 10px;color:#4a3a2e;font-size:14px}
-.mb-lbl{font-size:12px;color:#6b5848;margin:6px 0 4px}
-.mb-chips{display:flex;gap:6px;flex-wrap:wrap}.mb-chip{border:1px solid #cdb39a;background:#fff;border-radius:999px;padding:4px 14px;font-size:14px;cursor:pointer}.mb-chip.on{background:#e8694a;border-color:#e8694a;color:#fff}
-.mb-step{display:inline-flex;align-items:center;gap:18px;border:1.5px solid #b5532f;border-radius:999px;padding:4px;margin-top:12px}
-.mb-step button{width:36px;height:36px;border-radius:50%;border:1.5px solid #b5532f;background:#fff;color:#b5532f;font-size:20px;cursor:pointer}.mb-step button:disabled{opacity:.35}.mb-step span{min-width:18px;text-align:center;font-weight:700}
 .mb-form{border:1px solid #cdbba6;border-radius:18px;padding:12px 16px 16px;margin:26px 0 0;background:#fbf6ee}
 .mb-form legend{font-family:var(--serif);font-size:22px;font-weight:600;padding:0 8px;color:#2b1d14}
-.mb-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.mb-2{grid-template-columns:1fr}}
 .mb-form label{font-weight:700;color:#2b1d14;font-size:13px}.mb-form input,.mb-form select{border-color:#cdb39a;background:#fffdf8}
-.mb-bar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin:18px 0 0;background:#2f2622;color:#fff;border-radius:16px;padding:12px 12px 12px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:15}
-.mb-bar small{display:block;font-size:12px;opacity:.85}.mb-bar b{font-size:22px;font-weight:700}
-.mb-bar button{border:0;background:#e8694a;color:#fff;font-weight:700;font-size:16px;border-radius:999px;padding:12px 22px;cursor:pointer}
-.mb-sheet{position:fixed;inset:0;background:rgba(30,20,15,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.mb-pane{background:#f8f2e8;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
-.mb-sum div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #d9c5ae;font-size:15px}.mb-sum .tot{border-bottom:0;font-weight:700;font-size:17px}
-.mb-pay{display:flex;gap:10px;align-items:flex-start;border:1px solid #d9c5ae;border-radius:14px;padding:10px 12px;margin:6px 0;background:#fbf6ee;color:#2b1d14;font-size:15px}.mb-pay input{width:18px;margin:3px 0 0;accent-color:#e8694a}.mb-pay small{display:block;color:#7a6556;font-size:12px}
 
 
+.xc .mp{display:inline-block;margin:-4px 0 12px;font-size:14px;color:#a2643f;text-decoration:none}.xc .mp b{font-family:var(--latin);font-size:20px;font-weight:600}
+.pkb{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#fff8ef;border:1px solid #ecd3bd}.pkb small{display:block;font-size:12px;color:#a2643f}.pkb b{font-family:var(--serif);font-size:17px}.pkb .pp{float:right;font-family:var(--latin);font-size:20px;font-weight:600}
+.pkb p{margin:4px 0 8px;font-size:13.5px;color:var(--muted)}.pkb a{font-size:14.5px;font-weight:700;color:#a2643f}
+/* 共享空間 */
+.sp{max-width:640px}.sp-hero{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin:0 0 14px}
+.sp-ph{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 4px;scroll-snap-type:x proximity;scrollbar-width:none}.sp-ph::-webkit-scrollbar{display:none}
+.sp-ph img{flex:none;height:210px;width:auto;border-radius:16px;scroll-snap-align:center}
+.sp-pr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.sp-pr b{font-family:var(--latin);font-size:20px;font-weight:600;white-space:nowrap}
+.sp .xc .tg{margin:0 0 14px}.sp .xc .btn{margin-top:14px}
 /* 島上服務：左右滑分類卡＋療程卡 */
 .sv-intro{color:var(--muted);font-size:14px;margin:0 0 12px}
 .sv-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}.sv-tabs::-webkit-scrollbar{display:none}
@@ -265,7 +225,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 <main id="app"><div class="loading">上島中…</div></main>
 <footer class="foot">
   <span>PAUSE SPACE 空白空拍<br><a class="addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E7%91%9E%E5%AE%89%E8%A1%97180%E5%B7%B73%E8%99%9F">台北市大安區瑞安街 180 巷 3 號</a></span>
-  <a class="btn sm ghost" href="#/rent">租借空間（共享空間・療程室）</a>
+  <a class="btn sm ghost" href="#/space">共享空間・場地租借</a>
   <a class="btn sm" href="https://line.me/R/ti/p/@010ievox">回到官方 LINE</a>
   <button type="button" class="fb-open" id="fbOpen">網站用起來有問題？告訴島主</button>
 </footer>
@@ -279,9 +239,9 @@ var IMG = {
   mens: 'L:kv/mens.jpg', perk: 'L:kv/perk.jpg', oil: 'L:kv/oil.jpg', indiba: 'L:kv/indiba.jpg', sumei: 'L:kv/sumei.jpg',
   face: 'L:kv/courses.jpg', photo: 'L:kv/courses.jpg', body: 'L:kv/courses.jpg', heal: 'L:kv/courses.jpg', moon: 'L:kv/events.jpg',
   hero_services: 'L:kv/page_services.jpg', hero_events: 'L:kv/page_events.jpg', hero_gifts: 'L:kv/page_gifts.jpg', hero_member: 'L:kv/page_member.jpg',
-  coupe: 'L:bar/coupe.jpg', dalgona: 'L:bar/dalgona.jpg', coffee: 'L:bar/coffee.jpg', leaf: 'L:bar/leaf.jpg', sorghum: 'L:bar/sorghum.jpg', whisky: 'L:bar/whisky.jpg', icecream: 'L:bar/icecream.jpg', barcover: 'L:bar/mb_cover.jpg', bar_coupe: 'L:bar/mb_coupe.jpg', bar_fizz: 'L:bar/mb_fizz.jpg', bar_highball: 'L:bar/mb_highball.jpg', bar_rocks: 'L:bar/mb_rocks.jpg', 'bar_milk-tea': 'L:bar/mb_milktea.jpg', bar_coffee: 'L:bar/mb_coffee.jpg', bar_tea: 'L:bar/mb_tea.jpg', bar_icecream: 'L:bar/mb_icecream.jpg', bar_wings: 'L:bar/mb_wings.jpg', series_beauty: '', series_reset: '', series_soul: '', series_metime: '', series_pick: ''
+  series_beauty: '', series_reset: '', series_soul: '', series_metime: '', series_pick: ''
 };
-function img(k) { var v = IMG[k] || ''; return /^https?:/.test(v) ? v : (v.indexOf('L:kv/') === 0 || v.indexOf('L:bar/mb_') === 0) ? v.slice(2) + KV_V : v.indexOf('L:') === 0 ? v.slice(2) : (v ? v : ''); }
+function img(k) { var v = IMG[k] || ''; return /^https?:/.test(v) ? v : (v.indexOf('L:kv/') === 0) ? v.slice(2) + KV_V : v.indexOf('L:') === 0 ? v.slice(2) : (v ? v : ''); }
 
 /* ---------- 內容（GPT 網站搬過來的文字） ---------- */
 var CAT_CHIPS = {beauty: ['身體疲憊', '肌膚狀態', '想變好看'], reset: ['情緒堆積', '承接他人', '說不出口'], soul: ['人生迷路', '內在空白', '反覆卡關'], metime: ['身體疲憊', '需要暫停', '想獨處'], pick: ['不懂保養', '懶得研究', '需要方法']};
@@ -319,34 +279,6 @@ var GIFTS = [
   {id: 'sumei', img: 'sumei', poster: 'kv/gift_sumei.jpg', price: '肌膚檢測 NT$200・護膚體驗 NT$399', fit: ['每天都在保養，卻不確定適不適合', '想認識自己的肌膚', '想先輕鬆體驗護膚'], tag: '肌膚公益體驗・開放預約', title: 'Su 美・島計畫', sub: '每天都在保養，您真的了解自己的皮膚嗎？從一次肌膚檢測或護膚體驗開始，認識自己的肌膚，把適合的照顧帶回生活。', body: '<p><b>肌膚檢測｜NT$200</b><br>了解您目前的膚況與保養習慣，帶走您的肌膚檢測單。</p><p><b>護膚體驗｜NT$399</b><br>肌膚檢測 → SPA 護膚體驗 → 整理適合您的保養建議。</p><p class="note">加入官方 LINE，了解活動、預約體驗。</p>', svc: 'sumei'},
   {id: 'mens', img: 'perk', price: '學員價 NT$1,000', len: '90 分鐘', who: '上過島主課程的學員', fit: ['剛上完島主的課', '想把課堂學的真的做在自己身上'], cta: ['看島主的課程', '#/events'], tag: '島主課程學員限定', title: '課後福利｜岩盤浴＋皮膚管理', sub: '上過島主任何一堂課的專屬福利：岩盤浴加 NT$100，就能多做一次皮膚管理。', body: '<p><b>岩盤浴＋皮膚管理｜90 分鐘｜學員價 NT$1,000</b></p><ul class="steps"><li>上完課，官方 LINE 會傳給您專屬預約連結</li><li>點連結選時間</li><li>來島上：先泡岩盤浴，再做皮膚管理</li></ul><p class="note">限上過島主課程的學員，一人一次。還沒加官方 LINE 的話，記得先加，才收得到連結。</p>', svc: 'mens'}
 ];
-var BAR = {
-  cats: [{n: '醒', d: '無酒特調', p: 250}, {n: '醺', d: '微醺亂調', p: 300, from: true}, {n: '醉', d: '杜康純飲', p: 400}, {n: '吃', d: '私廚秘製', p: 100, unit: '份'}],
-  art: {wine: 'rocks', sake: 'tea'},
-  items: [
-    {id: 'morning-citrus', name: '清橙泡', subtitle: '紅橙・柳橙・南非國寶茶・康普茶', category: '醒', price: 250, illustration: 'fizz', description: '明亮柑橘在細緻氣泡裡展開，酸甜清爽，尾韻帶著淡淡茶香。'},
-    {id: 'peachy-fizz', name: '桃桃氣', subtitle: '針葉櫻桃・葡萄・康普茶', category: '醒', price: 250, illustration: 'fizz', description: '莓果般的酸香在氣泡中輕輕綻放，清新、圓潤又帶一點俏皮。'},
-    {id: 'dingbu-milk-tea', name: '丁布奶茶', subtitle: '奶茶・椪糖', category: '醒', price: 250, illustration: 'milk-tea', choices: ['冰', '熱'], choiceLabel: '溫度', description: '滑順奶茶配上一小片焦香椪糖，熟悉的味道多了一點脆甜。'},
-    {id: 'fresh-coffee', name: '現磨咖啡', subtitle: '現點現磨・沐漢風味', category: '醒', price: 250, illustration: 'coffee', choices: ['冰', '熱'], choiceLabel: '溫度', description: '現點現磨，保留咖啡豆乾淨的香氣與溫柔厚度。'},
-    {id: 'mint-iced-tea', name: '薄荷冰茶', subtitle: '薄荷新葉・紅橙・冰茶', category: '醒', price: 250, illustration: 'tea', description: '新鮮薄荷與紅橙交錯，冰涼清透，適合慢慢喝。'},
-    {id: 'sweet-orange-tea', name: '甜橙果茶', subtitle: '甜橙・南非國寶茶・柚子', category: '醒', price: 250, illustration: 'tea', choices: ['冰', '熱'], choiceLabel: '溫度', description: '甜橙與柚子的果香包住溫柔國寶茶，清甜而不膩。'},
-    {id: 'tea-champagne', name: '茶香檳', subtitle: '台灣高山茶・自然發酵・桂花', category: '醒', price: 250, illustration: 'coupe', description: '高山茶自然發酵後浮起細緻氣泡，桂花留下輕盈香氣。'},
-    {id: 'harvest-festival', name: '豐年祭', subtitle: '小米酒・韓國米酒・康普茶・藍莓', category: '醺', price: 300, illustration: 'coupe', description: '穀物的圓潤與藍莓果香相遇，是帶著氣泡感的微醺祝酒。'},
-    {id: 'mei-gao-mei', name: '美高梅', subtitle: '高粱酒・梅酒・南非國寶茶', category: '醺', price: 300, illustration: 'highball', description: '高粱的俐落被梅香與國寶茶接住，酒感清楚，尾韻柔和。'},
-    {id: 'blue-peach-hiss', name: '藍桃一嘶', subtitle: '藍莓・針葉櫻桃・琴酒・康普茶・胡椒', category: '醺', price: 300, illustration: 'fizz', description: '藍莓與針葉櫻桃的酸香先到，琴酒與一點胡椒讓尾韻醒來。'},
-    {id: 'taurus', name: '金牛座', subtitle: '蘭姆酒・琴酒・南非國寶茶', category: '醺', price: 300, illustration: 'rocks', description: '雙基酒帶出紮實酒感，國寶茶讓尾韻慢慢拉長。'},
-    {id: 'islander-special', name: '島主特調', subtitle: '即興配方・依今天的您調一杯', category: '醺', price: 380, illustration: 'coupe', description: '說說您喜歡的方向，島主用當日材料即興完成一杯。'},
-    {id: 'whisky', name: '威士忌', subtitle: 'Straight Pour', category: '醉', price: 400, illustration: 'rocks', description: '單杯純飲。當日酒款請向島主確認。'},
-    {id: 'red-wine', name: '紅酒', subtitle: 'Red Wine', category: '醉', price: 400, illustration: 'wine', description: '單杯純飲。當日酒款請向島主確認。'},
-    {id: 'sake', name: '清酒', subtitle: 'Sake', category: '醉', price: 400, illustration: 'sake', choices: ['冷', '熱'], choiceLabel: '飲用方式', description: '單杯純飲，可依當日酒款選擇冷飲或溫飲。'},
-    {id: 'gin', name: '琴酒', subtitle: 'Gin', category: '醉', price: 400, illustration: 'rocks', description: '單杯純飲。當日酒款請向島主確認。'},
-    {id: 'mulled-wine', name: '熱紅酒', subtitle: 'Mulled Wine', category: '醉', price: 400, illustration: 'wine', description: '紅酒與溫暖香料慢慢煮開香氣，適合想慢慢坐久一點的人。'},
-    {id: 'fitness-icecream', name: '健身冰淇淋', subtitle: 'BodyKey 高蛋白冰淇淋', category: '吃', price: 100, illustration: 'icecream', choices: ['莓果', '咖啡', '香蕉', '奶茶', '巧克力'], choiceLabel: '口味', description: '一份剛剛好的高蛋白冰淇淋，替今天補上一口甜。'},
-    {id: 'peppercorn-wings', name: '青花驕雞翅', subtitle: 'Green Peppercorn Chicken Wings', category: '吃', price: 100, illustration: 'wings', description: '微麻帶香的雞翅，適合配著手上的酒慢慢吃。'}
-  ],
-  seats: ['戶外桌 1', '戶外桌 2', '窗邊座位 1', '窗邊座位 2', '吧台座位 1', '吧台座位 2', '月亮茶几區', '長桌 1', '長桌 2', '長桌 3', '長桌 4', '長桌 5', '長桌 6', '牆邊桌 1', '牆邊桌 2', '牆邊桌 3', '沙發區'],
-  pays: [['LINE Pay（現場付款）', '送出後在現場用 LINE Pay 付款'], ['現場付款', '送出後在店內付款'], ['銀行轉帳', '送出後向現場取得轉帳資訊']]
-};
-
 /* ---------- 共用 ---------- */
 var BOOTFAIL = false, B = null, ST = {}, $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
@@ -364,9 +296,12 @@ function lineBind(phone, title, sub, bound) {
 }
 function svc(k) { return B && B.services.filter(function (s) { return s.key === k; })[0]; }
 function cat(k) { return B && B.categories.filter(function (c) { return c.key === k; })[0]; }
+// 儲值會員 8 折；「遇島有禮」福利不適用
+function memberPrice(s) { return s.online && s.price && !s.priceNote && s.cat !== 'benefit' ? Math.round(s.price * 0.8) : 0; }
+function memberLine(s) { var m = memberPrice(s); return m ? '<a class="mp" href="#/member">會員價 <b>' + money(m) + '</b></a>' : ''; }
 function priceText(s) { return !s.online ? '請先詢問' : s.priceNote ? esc(s.priceNote) : s.price ? money(s.price) : '免費'; }
 
-var NAV = [['services', '島上服務'], ['bar', 'Moon Bar'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '遇島有禮'], ['member', '駐島會員']];
+var NAV = [['services', '島上服務'], ['space', '共享空間'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '遇島有禮'], ['member', '駐島會員']];
 function renderNav(active) {
   $('nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '"' + (n[0] === active ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('');
   var on = $('nav').querySelector('.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest'});
@@ -374,7 +309,7 @@ function renderNav(active) {
 function page(active, sub, html) {
   document.body.classList.remove('mbmode'); renderNav(active); $('topSub').textContent = sub; $('app').innerHTML = html; window.scrollTo(0, 0);
 }
-function needBoot() { document.body.classList.remove('mbmode'); var r0 = (location.hash || '#/').slice(2).split('/')[0] || 'services'; renderNav(r0 === 'book' || r0 === 'time' || r0 === 'report' ? 'services' : r0 === 'benefits' ? 'gifts' : r0); $('app').innerHTML = typeof BOOTFAIL !== 'undefined' && BOOTFAIL ? '<div class="loading">暫時讀不到預約資料。<br><a href="javascript:location.reload()">重新整理</a>，或直接 <a href="https://line.me/R/ti/p/' + LINE_ID + '">LINE 島主</a>。</div>' : '<div class="loading">上島中…</div>'; }
+function needBoot() { document.body.classList.remove('mbmode'); var r0 = (location.hash || '#/').slice(2).split('/')[0] || 'services'; renderNav(r0 === 'book' || r0 === 'time' || r0 === 'report' ? 'services' : r0 === 'benefits' ? 'gifts' : /^(rent|bar|bar1f)$/.test(r0) ? 'space' : r0); $('app').innerHTML = typeof BOOTFAIL !== 'undefined' && BOOTFAIL ? '<div class="loading">暫時讀不到預約資料。<br><a href="javascript:location.reload()">重新整理</a>，或直接 <a href="https://line.me/R/ti/p/' + LINE_ID + '">LINE 島主</a>。</div>' : '<div class="loading">上島中…</div>'; }
 
 /* ---------- 島上服務（左右滑分類卡＋療程卡） ---------- */
 var SV_ORDER = ['beauty', 'reset', 'soul', 'metime', 'pick'];
@@ -405,6 +340,15 @@ var SV_COPY = {
 };
 var SV = {i: 0};
 var SV_REC = {stoneface: '初次上島推薦・膚體一起照顧', reset90: 'RESET 入門', subcon: '想往內走得更深', stone60: '一個人的安靜時間'};
+// 套票放在對應的療程卡裡（金額與內容要和後端 PKG_PLANS 一致）
+var SV_PKG = {
+  stone60: {id: 'rock10', name: '岩盤浴 10 次套票', price: 9000, desc: '效期 6 個月，可以和家人朋友共用。'},
+  enzyme: {id: 'enzyme8', name: '酵素煥膚 8 次套票', price: 18800, desc: '平均一次 NT$2,350，效期 6 個月。'}
+};
+function pkgBox(k) {
+  var p = SV_PKG[k]; if (!p) return '';
+  return '<div class="pkb"><small>套票</small><b>' + p.name + '</b><span class="pp">' + money(p.price) + '</span><p>' + p.desc + '</p><a href="#/pkg/' + p.id + '">買這個套票 →</a></div>';
+}
 function svCard(s, ix) {
   var c = SV_COPY[s.key] || {what: s.desc, incl: '', fit: []};
   var href = s.online ? '#/book/' + s.key : lineMsg('我想詢問「' + s.name + '」');
@@ -413,11 +357,11 @@ function svCard(s, ix) {
   return '<div class="xc svx"><div class="svh"><span class="ic">✦</span><b>療程 ' + no + '</b>／共 ' + SV.n + ' 項</div>' +
     (SV_REC[s.key] ? '<div class="rec">' + SV_REC[s.key] + '</div>' : '') +
     '<h3>' + esc(s.name) + '</h3><div class="mn">' + (s.min ? s.min + ' 分鐘' : '時間依現場評估') + '</div>' +
-    '<div class="pr">' + priceText(s) + '</div>' +
+    '<div class="pr">' + priceText(s) + '</div>' + memberLine(s) +
     (c.fit.length ? '<div class="lb">適合您，如果您……</div><div class="tg">' + c.fit.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
     '<p class="ds">' + esc(c.what) + '</p>' +
     '<details><summary>服務流程與預約提醒</summary>' + (c.incl ? '<div class="fl">' + esc(c.incl) + '</div>' : '') + '<ul>' + remind + '</ul></details>' +
-    '<a class="go' + (s.online ? '' : ' line') + '" href="' + href + '">' + (s.online ? '提出預約申請' : 'LINE 詢問') + '<i>↗</i></a></div>';
+    '<a class="go' + (s.online ? '' : ' line') + '" href="' + href + '">' + (s.online ? '提出預約申請' : 'LINE 詢問') + '<i>↗</i></a>' + pkgBox(s.key) + '</div>';
 }
 function svList(ret) {
   var k = SV_ORDER[SV.i], m = SV_CAT[k];
@@ -426,7 +370,7 @@ function svList(ret) {
   var extra = k === 'pick' ? '<div class="xc svx"><div class="svh"><span class="ic">✦</span><b>療程 ' + ((list.length + 1) < 10 ? '0' : '') + (list.length + 1) + '</b>／共 ' + SV.n + ' 項</div><div class="rec">限熟客</div><h3>季度保養｜熟客選配</h3><div class="mn">時間依現場評估</div><div class="pr">依商品報價</div><div class="lb">適合您，如果您……</div><div class="tg"><span>換季不知道怎麼換</span><span>想精簡保養品</span><span>需要有人協助搭配</span></div><p class="ds">由島主依當季膚況，整理真正需要的保養組合。</p><details><summary>服務流程與預約提醒</summary><div class="fl">現場膚況諮詢 → 檢視既有保養品 → 選配建議與代購</div><ul><li>選配商品不享會員 8 折，價格依實際選配。</li></ul></details><a class="go line" href="' + lineMsg('我想詢問「季度保養｜熟客選配」') + '">LINE 詢問<i>↗</i></a></div>' : '';
   var dn = $('svDown'); if (dn) dn.innerHTML = '往下看「' + m.zh + '・' + m.en + '」的 ' + SV.n + ' 項療程<i>↓</i>';
   var html = list.map(svCard).join('') + extra + '<div class="sv-end">— 以上是「' + m.zh + '・' + m.en + '」全部 ' + SV.n + ' 項 —</div>' +
-    '<p class="note" style="margin:14px 2px 0">價格為原價，儲值會員依會員方案折抵。已經預約了？<a href="#/report">回報匯款 →</a><br>想租場地辦活動，或帶自己的客人來做療程？<a href="https://script.google.com/macros/s/AKfycbyvrueVSHIvLrRh_g-guanQgFqs_i6ih_El0nZsVu4iSXyQfT628P3nWqzcI18Vv0MZ/exec?rent">空間租借 →</a></p>';
+    '<p class="note" style="margin:14px 2px 0">會員價是儲值會員的 8 折價，<a href="#/member">看儲值方案 →</a><br>已經預約了？<a href="#/report">回報匯款 →</a><br>想租場地辦活動，或帶自己的客人來做療程？<a href="#/space">共享空間 →</a></p>';
   if (ret) return html;
   $('svList').innerHTML = html;
   var bb = $('svBar'); if (bb) bb.querySelector('span').textContent = m.zh + '・' + m.en + '　送出後由島主確認';
@@ -442,7 +386,7 @@ function vServices(k0) {
   page('services', 'ISLAND SERVICE',
     '<div class="eyebrow">Island Services / Pause Space</div><h1>島上服務</h1>' +
     '<p class="sv-intro">五種照顧，從外到內：<b>身</b>是肌膚與身體照護、<b>心</b>是岩盤浴與身心放鬆、<b>靈</b>是潛意識探索與占讀；只想休息選<b>獨處</b>（岩盤浴、花草精靈浴），日常保養交給<b>島主選配</b>。點一項，展開看療程。</p>' +
-    mlList(rows) + '<p style="margin:14px 0 4px;display:flex;gap:8px"><a class="btn" href="#/pkg">🎫 買套票</a><a class="btn coral" href="#/member">🌙 會員陪跑</a></p><div class="sv-bar" id="svBar"><span>送出後由島主確認</span><a href="#/time">先挑時段<i>↗</i></a></div>');
+    mlList(rows) + '<div class="sv-bar" id="svBar"><span>送出後由島主確認</span><a href="#/time">先挑時段<i>↗</i></a></div>');
   if (k0) { var r = document.querySelector('.ml-row.open'); if (r) setTimeout(function () { window.scrollTo({top: r.getBoundingClientRect().top + window.scrollY - 70}); }, 50); }
 }
 function vCategory(k) { return vServices(k); }
@@ -468,7 +412,7 @@ function vBook(key) {
   var back = s.cat === 'benefit' ? '#/gifts' : '#/services/' + s.cat;
   page(s.cat === 'benefit' ? 'gifts' : 'services', 'BOOKING',
     '<a class="back" href="' + back + '">← 回上一頁</a>' +
-    '<div class="panel"><h3>' + esc(s.name) + '</h3><div class="note">' + (s.min ? s.min + ' 分・' : '') + priceText(s) + '</div></div>' +
+    '<div class="panel"><h3>' + esc(s.name) + '</h3><div class="note">' + (s.min ? s.min + ' 分・' : '') + priceText(s) + (memberPrice(s) ? '・會員價 ' + money(memberPrice(s)) : '') + '</div></div>' +
     '<h2>選日期</h2><div class="dates" id="dates"></div><h2>選開始時間</h2><div id="times"></div>' +
     '<div id="formBox" hidden></div>');
   drawDates(); loadTimes();
@@ -483,7 +427,7 @@ function drawDates() {
   $('dates').innerHTML = ds.map(function (d) { return '<button type="button" class="dt' + (d.date === ST.date ? ' on' : '') + '" data-d="' + d.date + '">週' + d.dow + '<b>' + d.label.split('/')[1] + '</b>' + d.label.split('/')[0] + '月</button>'; }).join('');
   var on = $('dates').querySelector('.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest'});
 }
-var SVC_FROM = '12:00'; // 島主療程最早 12:00 開始（空間租借、Moon Bar 不受影響）
+var SVC_FROM = '12:00'; // 島主療程最早 12:00 開始（空間租借不受影響）
 function loadTimes() {
   $('times').innerHTML = '<p class="note">讀取可預約時間…</p>';
   var want = ST.date;
@@ -504,7 +448,7 @@ function drawForm() {
     '<label for="fType">您是</label><select id="fType"><option value="new">第一次上島</option><option value="back">回訪客人</option><option value="member">儲值會員</option>' + (s.key === 'stone60' ? '<option value="pass"' + (window.PREPASS ? ' selected' : '') + '>岩盤浴套票</option>' : '') + '</select>' +
 
     '<label for="fNote">想讓島主先知道的事（身體狀況、近期醫美、懷孕等）</label><textarea id="fNote"></textarea>' +
-    '<div style="margin-top:14px">' + (dep ? '<div class="sum"><span>療程原價</span><b>' + priceText(s) + '</b></div><div class="sum"><span>' + (s.depAmt && s.depAmt >= s.price ? '預約時全額預付' : '預約訂金（當天折抵療程費）') + '</span><b>' + money(s.depAmt || B.deposit) + '</b></div>' : '<div class="sum"><span>費用</span><b>' + priceText(s) + '</b></div>') + '</div>' +
+    '<div style="margin-top:14px">' + (dep ? '<div class="sum"><span>療程原價</span><b>' + priceText(s) + '</b></div>' + (memberPrice(s) ? '<div class="sum"><span>儲值會員價</span><b>' + money(memberPrice(s)) + '</b></div>' : '') + '<div class="sum"><span>' + (s.depAmt && s.depAmt >= s.price ? '預約時全額預付' : '預約訂金（當天折抵療程費）') + '</span><b>' + money(s.depAmt || B.deposit) + '</b></div>' : '<div class="sum"><span>費用</span><b>' + priceText(s) + '</b></div>') + '</div>' +
     '<p class="note">按下確認後是「送出預約申請」，島主核對' + (dep ? '訂金與' : '') + '時段後，預約才正式成立。</p>' +
     '<p class="err" id="fErr" hidden></p><button class="btn coral" id="fSend" type="button">確認送出預約申請</button></div>';
   box.scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -541,45 +485,66 @@ function vTime() {
 function drawFit(fit) {
   var list = B.services.filter(function (s) { return s.online && s.cat !== 'benefit' && s.min <= fit; });
   $('fitBox').innerHTML = '<h2>這段時間可以做</h2><div class="list">' + (list.map(function (s) {
-    return '<button type="button" class="svc" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;cursor:pointer" data-pick="' + s.key + '"><div><div class="n">' + esc(s.name) + '</div><div class="d">' + esc(s.desc) + '</div></div><div class="r"><div class="p">' + priceText(s) + '</div><div class="m">' + s.min + ' 分</div></div></button>';
+    return '<button type="button" class="svc" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;cursor:pointer" data-pick="' + s.key + '"><div><div class="n">' + esc(s.name) + '</div><div class="d">' + esc(s.desc) + '</div></div><div class="r"><div class="p">' + priceText(s) + '</div>' + (memberPrice(s) ? '<div class="m">會員 ' + money(memberPrice(s)) + '</div>' : '') + '<div class="m">' + s.min + ' 分</div></div></button>';
   }).join('') || '<div class="svc"><div class="d">這段空檔太短，換一個時間看看。</div></div>') + '</div>';
   $('fitBox').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 // 📍 Google 地圖「預約」按鈕進來的分流頁：先分清楚是來做療程，還是來租共享空間
-var RENT_URL = '#/rent';
 function vStart() {
   var card = function (href, ext, em, t, d, cta) { return '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' style="display:block;text-decoration:none;color:inherit;background:#fffdf8;border:1px solid #e3dccd;border-radius:18px;padding:18px 18px 16px;margin:0 0 14px"><div style="font-size:30px;line-height:1">' + em + '</div><h2 style="margin:8px 0 4px;font-size:22px">' + t + '</h2><p style="margin:0 0 12px;color:#7a7468">' + d + '</p><span class="btn coral" style="display:inline-block">' + cta + '</span></a>'; };
   page('services', 'WELCOME', '<div class="eyebrow">Welcome / 歡迎上島</div><h1>您想預約哪一種？</h1><p class="note" style="margin:-4px 0 16px">點一下，直接進到對的預約頁</p>' +
     card('#/time', false, '🌿', '療程預約', '岩盤浴、護膚、煥膚、INDIBA、Reset 身心整合、潛意識探索、薩滿占讀…<br>給來島上放鬆、被照顧的您。', '預約療程') +
-    card('#/rent', false, '🏠', '共享空間・場地租借', '老師、治療師帶自己的客人來使用療程室；或租場地辦課程、工作坊、小活動。', '預約空間') +
-    card('#/bar1f', false, '🍵', '預約喝茶', '一樓沐吧，選好日期和時間，幫您把位子留著。', '預約喝茶') +
+    card('#/space', false, '🏠', '共享空間・場地租借', '老師、治療師帶自己的客人來使用療程室；或租場地辦課程、工作坊、小活動。', '看空間與價格') +
     '<p class="note">不確定要選哪個？<a href="' + lineMsg('我想問預約') + '">LINE 問島主</a></p>');
 }
-// 🏠 空間預約：獨立頁面（價格與空間資訊）；實際送出申請仍走島主自己的申請表
-function vRent() {
-  page('services', 'SPACE', '<a class="back" href="#/start">← 回到預約分流</a><div class="eyebrow">Space / 共享空間</div><h1>空間預約</h1>' +
-    '<p class="note" style="margin:-4px 0 14px">老師、治療師帶自己的客人來使用，或租場地辦課程、工作坊、小活動。</p>' +
-    '<div class="list"><div class="sv-end" style="text-align:left"><b>1F 交誼廳</b>　NT$1,500／時（週一至週四）・NT$3,000／時（週五至週日）・整日 NT$20,000</div>' +
-    '<div class="sv-end" style="text-align:left"><b>2F 單人房</b>　NT$400／時（3 小時以上整段 8 折）・月租 NT$5,000</div>' +
-    '<div class="sv-end" style="text-align:left"><b>2F 雙人房</b>　NT$700／時（3 小時以上整段 8 折）・最多 6 人</div></div>' +
-    '<p class="note">地址：台北市大安區瑞安街 180 巷 3 號。全程請輕聲細語，謝謝您。</p>' +
-    '<p style="margin:14px 0 4px"><a class="btn coral" target="_blank" rel="noopener" href="' + EXEC + '?rent">填寫租借申請</a></p>');
+// 🏠 共享空間：完整介紹頁。價格、設備、規範要和後端 ROOMS／RENT／RENT_RULES 一致；實際選時段走租借申請頁
+var SP_MAP = 'https://www.google.com/maps/search/?api=1&query=Pause+Space+%E7%A9%BA%E7%99%BD%E7%A9%BA%E6%8B%8D&query_place_id=ChIJLcl6cRarQjQRitH7hqraTug';
+var SP_ROOMS = [
+  {no: '1F', name: '一樓共享空間', cap: '最多 20 人', desc: '一張長桌、二十個座位，還有吧台和投影，適合把一群人聚在一起。',
+    uses: ['工作坊', '講座・分享會', '讀書會', '小型聚會', '品牌活動', '拍攝'],
+    equip: 'Wi-Fi、冷氣、投影機、音響、長桌、茶几、牆邊桌、椅子 20 張、沙發區、窗邊座位、吧台、飲水機、冰箱',
+    price: [['包場・週一至週四', 'NT$1,500／時'], ['包場・週五至週日', 'NT$3,000／時'], ['整天包場 09:00–22:00', 'NT$20,000'], ['10 人以上入場方案', '每人 NT$200／時']],
+    ask: ['10 人以上入場方案，LINE 詢問', '我想詢問一樓共享空間「10 人以上入場方案」']},
+  {no: '2F', name: '單人療程室', cap: '最多 2 人', desc: '安靜的獨立療程室，美容師、按摩師、療癒師帶著客人來就能開工。',
+    uses: ['按摩', '美容保養', '個案療癒', '一對一諮詢'],
+    equip: 'Wi-Fi、冷氣、標準按摩床、浴巾、臉巾、身體巾、毛巾加熱箱、浴缸、獨立廁所',
+    price: [['單次租借', 'NT$400／時'], ['月租', 'NT$5,000']], ask: ['月租請 LINE 詢問', '我想詢問單人療程室月租']},
+  {no: '2F', name: '雙人療程室', cap: '最多 6 人', desc: '一張美容床加一張按摩床，兩位師傅同時工作，或兩位客人一起放鬆。',
+    uses: ['雙人療程', '美容＋按摩同時進行', '兩位師傅共用', '個案療癒'],
+    equip: 'Wi-Fi、冷氣、美容床、標準按摩床、浴巾、臉巾、身體巾、毛巾加熱箱、浴缸、獨立廁所',
+    price: [['單次租借', 'NT$700／時']]}
+];
+function vSpace() {
+  var ph = function (l) { return '<div class="sp-ph">' + l.map(function (x) { return '<img src="kv/space/' + x[0] + '.jpg' + KV_V + '" alt="' + x[1] + '">'; }).join('') + '</div>'; };
+  var room = function (r) {
+    return '<div class="xc"><div class="no">' + r.no + '</div><h3>' + r.name + '</h3><div class="mn">' + r.cap + '</div><p class="ds" style="margin-top:8px">' + r.desc + '</p>' +
+      '<div class="tg">' + r.uses.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
+      r.price.map(function (x) { return '<div class="sp-pr"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') +
+      '<details style="margin:0"><summary>設備（費用已包含）</summary><div class="fl">' + r.equip + '</div></details>' +
+      (r.ask ? '<p class="note" style="margin:12px 0 0"><a href="' + lineMsg(r.ask[1]) + '">' + r.ask[0] + ' →</a></p>' : '') + '</div>';
+  };
+  var apply = '<a class="btn coral" target="_blank" rel="noopener" href="' + EXEC + '?rent">選日期、時段，填寫租借申請</a>';
+  page('space', 'SHARED SPACE', '<div class="sp"><div class="eyebrow">Shared Space / 共享空間</div><h1>把島借給您</h1>' +
+    '<p class="lead">一樓辦課程、工作坊、小聚會；二樓療程室，讓老師和治療師帶自己的客人來使用。</p>' +
+    '<img class="sp-hero" src="kv/space/table.jpg' + KV_V + '" alt="一樓長桌與橘色牆面">' + apply +
+    '<h2>一樓</h2>' + ph([['sofa', '一樓橘色牆面沙發區'], ['lounge', '一樓茶几與坐墊區'], ['door', 'PAUSE SPACE 門口']]) + room(SP_ROOMS[0]) +
+    '<h2>二樓療程室</h2>' + ph([['room', '二樓療程室'], ['towel', '按摩床與毛巾'], ['bath', '浴缸旁的木盆與沐浴用品']]) + room(SP_ROOMS[1]) + room(SP_ROOMS[2]) +
+    '<h2>怎麼租</h2><div class="panel"><ul class="steps" style="margin-top:0"><li>選空間、日期和時段，填好資料送出</li><li>12 小時內匯訂金 NT$400，並回報帳號末五碼；整天包場的訂金是一半</li><li>島主核對後，用官方 LINE 通知您租借成立</li></ul>' +
+    '<p style="margin:8px 0 0"><b>按小時租滿 3 小時，整筆 8 折。</b><br><span class="note">開放時間 09:00–22:00，可以預約 30 天內的時段。</span></p></div>' +
+    '<h2>使用規範</h2><div class="panel"><ul class="steps" style="margin:0"><li>全館禁菸，全程請輕聲細語</li><li>可以帶輕食飲料，離場前把垃圾帶走；不能明火烹煮</li><li>寵物請先詢問</li><li>超時每 30 分鐘，加收半小時的費用</li><li>離場前桌椅歸位；二樓用過的毛巾放進回收籃</li><li>72 小時前取消，全額退訂金；72 小時內不退訂金，可以改期一次</li></ul></div>' +
+    '<h2>怎麼來</h2><div class="panel"><a target="_blank" rel="noopener" href="' + SP_MAP + '"><b>台北市大安區瑞安街 180 巷 3 號</b></a><ul class="steps" style="margin-bottom:0"><li>捷運科技大樓站步行約 6 分鐘、大安站約 8 分鐘</li><li>停車：Times 瑞安街第二停車場（步行 2 分鐘）、大安高工地下停車場（步行約 6 分鐘）</li></ul></div>' +
+    apply + '<a class="btn ghost" style="margin-top:8px" href="' + lineMsg('我想詢問共享空間租借') + '">先 LINE 問島主</a></div>');
 }
 // 🎫 買套票：選方案 → 填資料 → 匯款資訊 → 回報末五碼（島主確認後開通，LINE 通知）
 function pkName(n) { return /煥膚/.test(n) ? '完全煥膚（煥膚 8 次，一個月內完成）' : n; }
 var PK = {plan: '', order: null};
 function vPkg(a) {
   if (a) PK.plan = a;
-  var MEM = !!PK.mem;
-  page('services', MEM ? 'MEMBERSHIP' : 'PACKAGES', '<a class="back" href="#/services">← 島上服務</a>' + (MEM ?
-    '<div class="eyebrow">Membership / 會員陪跑</div><h1>不用一個人撐</h1><div class="panel"><p>卡住的地方，先看見，再讓它流動。<br>每個月固定回島上一次：用占讀看見卡在哪裡，用療程讓身體重新流動；中間有什麼事，直接 LINE 島主，看到就回。</p>' +
-    '<p><b>適合你，如果：</b><br>・最近常覺得累、內耗，卻說不出原因<br>・試過很多方法，想要有人固定陪你走一段<br>・想照顧自己，但總是排不出時間</p>' +
-    '<p class="note">一期三個月一次付清；每月的次數當月使用，不累積。預約時告訴島主你是會員就好。</p></div>'
-    : '<div class="eyebrow">Packages / 套票</div><h1>買套票</h1>') + '<div id="pkBox"><p class="note">讀取中…</p></div>');
+  page('services', 'PACKAGES', '<a class="back" href="#/services">← 島上服務</a><div class="eyebrow">Packages / 套票</div><h1>買套票</h1><div id="pkBox"><p class="note">讀取中…</p></div>');
   api('pkgPlans', []).then(function (r) {
     var b = $('pkBox'); if (!b) return;
     if (PK.order) return pkDone(r);
-    r.plans = r.plans.filter(function (x) { return !!x.member === MEM; });
+    r.plans = r.plans.filter(function (x) { return !x.member && (!a || x.id === a); }); // 從療程卡點進來，只看那一個套票
     if (!r.plans.length) { b.innerHTML = '<p class="note">目前請直接 LINE 島主。</p>'; return; }
     if (!PK.plan || !r.plans.some(function (x) { return x.id === PK.plan; })) PK.plan = r.plans[0].id;
     b.innerHTML = '<div class="panel">' + r.plans.map(function (x) { return '<label class="jn-o"><input type="radio" name="pkP" value="' + x.id + '"' + (x.id === PK.plan ? ' checked' : '') + '><span><b>' + esc(pkName(x.name)) + '｜NT$' + x.price.toLocaleString() + '</b><br><small>' + esc(x.desc) + '</small></span></label>'; }).join('') +
@@ -669,153 +634,22 @@ function chMove(b) {
   }).catch(function () { b.disabled = false; b.textContent = '確定改到這個時間'; e.hidden = false; e.textContent = '送出失敗，請再試一次；一直失敗請直接 LINE 島主。'; });
 }
 
-/* ---------- Moon Bar ---------- */
-var CART = {}, BARCAT = '醒', MB = {open: 'morning-citrus', choice: {}, spa: false, name: '', seat: '', y: 0};
-var BAR_PHOTO = ["morning-citrus", "sweet-orange-tea", "mei-gao-mei", "mulled-wine", "taurus", "blue-peach-hiss", "harvest-festival", "peachy-fizz", "mint-iced-tea", "tea-champagne", "dingbu-milk-tea", "fitness-icecream", "peppercorn-wings"];
-function itemArt(i) { return BAR_PHOTO.indexOf(i.id) >= 0 ? 'bar/p_' + i.id + '.jpg' + KV_V : barArt(i.illustration); }
-function barArt(k) { var x = BAR.art[k] || k; return IMG['bar_' + x] ? img('bar_' + x) : ('bar/mb_cover.jpg' + KV_V); }
-function bItem(id) { return BAR.items.filter(function (x) { return x.id === id; })[0]; }
-function bKey(i) { return i.id + (i.choices ? '|' + (MB.choice[i.id] || i.choices[0]) : ''); }
-function bQty(i) { var n = 0; Object.keys(CART).forEach(function (k) { if (k.split('|')[0] === i.id) n += CART[k]; }); return n; }
-function cartLines() {
-  return Object.keys(CART).filter(function (k) { return CART[k] > 0; }).map(function (k) {
-    var p = k.split('|'), i = bItem(p[0]);
-    return {id: i.id, name: i.name + (p[1] ? '（' + p[1] + '）' : ''), qty: CART[k], price: i.price};
-  });
-}
-function barTotal() {
-  var l = cartLines(), n = 0, t = 0; l.forEach(function (x) { n += x.qty; t += x.qty * x.price; });
-  return {n: n, t: n ? t : (MB.spa ? 0 : 200), label: n ? '已點 ' + n + ' 份' : (MB.spa ? 'SPA 來客・免入場費' : '純入場')};
-}
-var BAROFF = [], BAROFF_T = 0;
-function barOffSync() {
-  if (Date.now() - BAROFF_T < 30000) return; BAROFF_T = Date.now();
-  api('barOffGet', []).then(function (l) {
-    l = l || []; var ch = JSON.stringify(l) !== JSON.stringify(BAROFF); BAROFF = l;
-    Object.keys(CART).forEach(function (k) { if (BAROFF.indexOf(k.split('|')[0]) >= 0) delete CART[k]; });
-    if (ch && /^#\/bar/.test(location.hash) && !$('mbSheet')) { mbKeep(); vBar(); }
-  }).catch(function () {});
-}
-function vBar() {
-  barOffSync(); document.body.classList.add('mbmode'); renderNav('bar'); $('topSub').textContent = 'MOON BAR 沐吧';
-  var c = BAR.cats.filter(function (x) { return x.n === BARCAT; })[0];
-  var rows = BAR.items.filter(function (i) { return i.category === BARCAT; }).map(function (i) {
-    if (BAROFF.indexOf(i.id) >= 0) return ''; // 島主下架的品項：客人完全看不到
-    var open = MB.open === i.id, q = bQty(i), k = bKey(i);
-    var h = '<div class="mb-row' + (open ? ' open' : '') + '" data-mbopen="' + i.id + '"><img src="' + itemArt(i) + '" alt="" loading="lazy">' +
-      '<div class="mb-t"><b>' + esc(i.name) + (q ? ' <small>×' + q + '</small>' : '') + '</b><span>' + esc(i.subtitle) + '</span></div><em>' + money(i.price) + '</em>' +
-      '<button type="button" class="mb-circle" data-mbtoggle="' + i.id + '" aria-label="展開">' + (open ? '−' : '+') + '</button></div>';
-    if (open) {
-      h += '<div class="mb-card"><div class="mb-art"><img src="' + itemArt(i) + '" alt=""></div><div class="mb-info">' +
-        '<div class="mb-h"><b>' + esc(i.name) + '</b><em>' + money(i.price) + '</em></div><div class="mb-sub">' + esc(i.subtitle) + '</div><p>' + esc(i.description) + '</p>' +
-        (i.choices ? '<div class="mb-lbl">' + esc(i.choiceLabel) + '</div><div class="mb-chips">' + i.choices.map(function (o) { return '<button type="button" class="mb-chip' + ((MB.choice[i.id] || i.choices[0]) === o ? ' on' : '') + '" data-mbc="' + i.id + '" data-v="' + o + '">' + o + '</button>'; }).join('') + '</div>' : '') +
-        '<div class="mb-step"><button type="button" data-mbq="' + i.id + '" data-d="-1"' + ((CART[k] || 0) ? '' : ' disabled') + '>−</button><span>' + (CART[k] || 0) + '</span><button type="button" data-mbq="' + i.id + '" data-d="1">+</button></div>' +
-        (q && i.choices ? '<div class="mb-lbl" style="margin-top:8px">已點：' + cartLines().filter(function (x) { return x.id === i.id; }).map(function (x) { return esc(x.name) + ' ×' + x.qty; }).join('、') + '</div>' : '') +
-        '</div></div>';
-    }
-    return h;
-  }).join('');
-  var tot = barTotal();
-  $('app').innerHTML = '<div class="mb">' +
-    '<div class="mb-top"><div class="mb-logo">Moon Bar <small>沐吧</small></div><span>PAUSE SPACE</span></div><img class="mb-hero" src="' + img('barcover') + '" alt=""><div class="mb-moon"><i></i><span>◐ • ◑</span><i></i></div>' +
-    '<div class="mb-eyebrow">月・食祭隨筆 ・ LUNAR FEAST NOTES</div><h1 class="mb-h1">今天，想喝點什麼？</h1>' +
-    '<p class="mb-lead">選一杯飲品就包含入場費；也可以只付場地費。不限時間、不收服務費，想續杯就繼續點。</p>' +
-    '<div class="b1f-two"><button type="button" id="b1Now"><small>人已經在島上</small><b>現在登島</b><span>直接點餐 ↓</span></button><a data-b1f href="#/bar1f"><small>還沒出發</small><b>預約登島</b><span>先把 1F 位子留好 →</span></a></div>' +
-    '<div class="mb-rules"><div><b>純入場 NT$200</b><span>今天只付場地費也可以</span></div><div><b>點一杯即含入場</b><span>續點依菜單價格計費</span></div></div>' +
-    '<div class="mb-notes"><p>註記：遇見島主，可以點一杯換一題。</p><p>傳聞：點滿兩杯，可解鎖闆娘可喬的奧修占卜。</p></div>' +
-    '<div class="mb-tabs" id="mbTabs">' + BAR.cats.map(function (x) { return '<button type="button" class="' + (x.n === BARCAT ? 'on' : '') + '" data-mbcat="' + x.n + '"><b>' + x.n + '</b><span>' + x.d + '</span></button>'; }).join('') + '</div>' +
-    '<div class="mb-cat"><b>' + c.n + '</b><span>' + c.d + '</span><em>' + money(c.p) + (c.from ? ' 起' : '') + ' / ' + (c.unit || '杯') + '</em></div>' + rows +
-    '<fieldset class="mb-form"><legend>點單資料</legend><div class="mb-2"><div><label for="mbName">點單姓名</label><input id="mbName" placeholder="例如：小喬" value="' + esc(MB.name) + '"></div>' +
-    '<div><label for="mbSeat">座位</label><select id="mbSeat"><option value="">請選擇座位</option>' + BAR.seats.map(function (x) { return '<option' + (x === MB.seat ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div></div><p class="err" id="mbErr" hidden></p></fieldset>' +
-    '</div><div class="mb-bar"><div><small>' + tot.label + '</small><b>' + money(tot.t) + '</b></div><button type="button" id="mbGo">確認訂單 →</button></div>';
-  window.scrollTo(0, MB.y || 0); MB.y = 0;
-}
-function mbKeep() { if ($('mbName')) { MB.name = $('mbName').value; MB.seat = $('mbSeat').value; } MB.y = window.scrollY; }
-function mbConfirm() {
-  mbKeep();
-  var e = $('mbErr');
-  if (!MB.name.trim()) { e.hidden = false; e.textContent = '請填寫點單姓名。'; $('mbName').focus(); return; }
-  if (!MB.seat) { e.hidden = false; e.textContent = '請選擇座位。'; $('mbSeat').focus(); return; }
-  e.hidden = true;
-  var l = cartLines(), tot = barTotal();
-  var sheet = document.createElement('div'); sheet.className = 'mb-sheet'; sheet.id = 'mbSheet';
-  sheet.innerHTML = '<div class="mb-pane"><h3>確認訂單</h3><div class="mb-sum">' + (l.length ? l.map(function (x) { return '<div><span>' + esc(x.name) + ' × ' + x.qty + '</span><b>' + money(x.qty * x.price) + '</b></div>'; }).join('') : '<div><span>' + tot.label + '</span><b>' + money(tot.t) + '</b></div>') +
-    '<div class="tot"><span>合計</span><b>' + money(tot.t) + '</b></div></div><p class="note">' + esc(MB.name) + '・' + esc(MB.seat) + (MB.spa ? '・SPA 來客' : '') + '</p>' +
-    '<div class="mb-lbl">付款方式</div>' + BAR.pays.map(function (p, ix) { return '<label class="mb-pay"><input type="radio" name="mbPay" value="' + p[0] + '"' + (ix ? '' : ' checked') + '><span><b>' + p[0] + '</b><small>' + p[1] + '</small></span></label>'; }).join('') +
-    '<p class="err" id="mbErr2" hidden></p><button type="button" class="btn coral" id="mbSend">送出訂單</button><button type="button" class="btn ghost" id="mbBack" style="margin-top:8px">再看看</button></div>';
-  document.body.appendChild(sheet);
-}
-function mbSend(b) {
-  var e = $('mbErr2'), pay = document.querySelector('input[name=mbPay]:checked').value, tot = barTotal();
-  var items = cartLines(); if (!items.length) items = MB.spa ? [{name: 'SPA 來客入場', qty: 1, price: 0}] : [{name: '純入場', qty: 1, price: 200}];
-  b.disabled = true; b.textContent = '送出中…';
-  api('barOrder', [{name: MB.name.trim(), seat: MB.seat, pay: pay, note: MB.spa ? '今日 SPA 來客' : '', items: items}]).then(function (r) {
-    if (r && r.ok === false) throw new Error(r.error || '');
-    CART = {}; var spa = MB.spa; MB.spa = false; var sh = $('mbSheet'); if (sh) sh.remove();
-    $('app').innerHTML = '<div class="mb"><div class="mb-top"><div class="mb-logo">Moon Bar <small>沐吧</small></div><span>PAUSE SPACE</span></div>' +
-      '<div class="mb-eyebrow" style="margin-top:30px">ORDER RECEIVED</div><h1 class="mb-h1">點單收到了</h1><p class="mb-lead">吧台已經收到您的單，稍等一下就為您送上。<br>' + esc(MB.seat) + '・' + esc(pay) + '・' + money(tot.t) + '</p>' +
-      '<button type="button" class="btn coral" data-mbcat="醒" style="max-width:320px;margin:20px auto">再點一杯</button></div>';
-    window.scrollTo(0, 0);
-  }).catch(function (er) { b.disabled = false; b.textContent = '送出訂單'; e.hidden = false; var so = er && er.message && /售完/.test(er.message); if (so) BAROFF_T = 0; e.textContent = so ? er.message : '送出失敗，請再按一次，或直接告訴吧台。'; });
-}
-
-
-/* ---------- 1F 沐吧訂位 ---------- */
-var B1 = {date: '', time: '', end: '', n: '2', name: '', phone: '', note: '', info: null};
+/* ---------- 1F 訂位確認卡（給已經訂位的客人） ---------- */
 var WK = ['日', '一', '二', '三', '四', '五', '六'];
-function b1Days() { var out = [], t = new Date(Date.now() + 8 * 36e5); for (var i = 0; i < 21; i++) { var d = new Date(t.getTime() + i * 864e5); out.push(d.toISOString().slice(0, 10)); } return out; }
-function b1Keep() { if ($('b1Name')) { B1.n = $('b1N').value; B1.name = $('b1Name').value; B1.phone = $('b1Phone').value; B1.note = $('b1Note').value; } }
-function b1Head(sub) { return '<div class="mb-top"><div class="mb-logo">Moon Bar <small>沐吧</small></div><span>PAUSE SPACE</span></div><div class="mb-moon"><i></i><span>◐ • ◑</span><i></i></div><div class="mb-eyebrow">' + sub + '</div>'; }
-function vB1f() {
-  document.body.classList.add('mbmode'); renderNav('bar'); $('topSub').textContent = 'MOON BAR 預約登島';
-  if (!B1.date) B1.date = b1Days()[0];
-  var info = B1.info && B1.info.date === B1.date ? B1.info : null;
-  var times = !info ? '<p class="note">讀取空位中…</p>' : '<div class="b1f-times">' + info.slots.map(function (x) { var dis = !x.left; return '<button type="button" data-b1t="' + x.t + '"' + (dis ? ' disabled' : '') + ' class="' + (B1.time === x.t ? 'on' : '') + '">' + x.t + '<small>' + (x.why || ('剩 ' + x.left + ' 位')) + '</small></button>'; }).join('') + '</div>';
-  var ends = [], left = 20;
-  if (info && B1.time) {
-    var si = -1; info.slots.forEach(function (x, k) { if (x.t === B1.time) si = k; });
-    var ml = 99, add30 = function (t) { var m = +t.slice(0, 2) * 60 + +t.slice(3) + 30; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
-    for (var j = si; j >= 0 && j < info.slots.length; j++) { if (!info.slots[j].left) break; ml = Math.min(ml, info.slots[j].left); ends.push({t: add30(info.slots[j].t), left: ml}); }
-    if (!ends.some(function (x) { return x.t === B1.end; })) B1.end = '';
-    var ce = ends.filter(function (x) { return x.t === B1.end; })[0]; left = ce ? ce.left : (ends[0] ? ends[0].left : 0);
-  }
-  var endsHtml = !B1.time || !info ? '' : '<div class="b1f-sec"><span class="b1f-lbl">預計離開時間</span><div class="b1f-times">' + ends.map(function (x) { return '<button type="button" data-b1e="' + x.t + '" class="' + (B1.end === x.t ? 'on' : '') + '">' + x.t + '<small>' + (x.t === add30(info.slots[info.slots.length - 1].t) ? '待到打烊' : '剩 ' + x.left + ' 位') + '</small></button>'; }).join('') + '</div></div>';
-  var opts = ''; for (var i = 1; i <= Math.max(1, left); i++) opts += '<option' + (String(i) === String(B1.n) ? ' selected' : '') + '>' + i + '</option>';
-  $('app').innerHTML = '<div class="mb">' + b1Head('RESERVE YOUR VISIT') + '<h1 class="mb-h1">預約登島</h1><p class="mb-lead">選好日期和時間，幫您把一樓的位子留著。<br>整層包場、空間租借請走 <a href="#/rent" style="color:#b5532f">空間租借頁</a>。</p>' +
-    '<div class="b1f-sec"><span class="b1f-lbl">日期</span><div class="b1f-days">' + b1Days().map(function (d) { var x = new Date(d + 'T12:00:00'); return '<button type="button" data-b1d="' + d + '" class="' + (d === B1.date ? 'on' : '') + '"><small>' + (x.getMonth() + 1) + '月・週' + WK[x.getDay()] + '</small><b>' + x.getDate() + '</b></button>'; }).join('') + '</div></div>' +
-    '<div class="b1f-sec"><span class="b1f-lbl">到達時間（30 分鐘一格）</span>' + times + '</div>' + endsHtml +
-    '<div class="b1f-sec b1f-f"><label for="b1N">人數</label><select id="b1N">' + opts + '</select></div>' +
-    '<div class="b1f-sec b1f-f"><label for="b1Name">姓名</label><input id="b1Name" autocomplete="name" placeholder="訂位人姓名" value="' + esc(B1.name) + '"></div>' +
-    '<div class="b1f-sec b1f-f"><label for="b1Phone">手機</label><input id="b1Phone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx" value="' + esc(B1.phone) + '"></div>' +
-    '<div class="b1f-sec b1f-f"><label for="b1Note">今天來島上做什麼？（選填）</label><textarea id="b1Note" placeholder="例如：來拍短影音、參加自媒體交流會、來上課、和朋友聚聚">' + esc(B1.note) + '</textarea></div>' +
-    '<p class="err" id="b1Err" hidden></p><button type="button" class="btn coral" id="b1Send" style="margin-top:16px">送出預約</button>' +
-    '<a class="btn ghost" href="#/bar" style="margin-top:8px">回沐吧菜單</a></div>';
-  if (!info) api('bar1fInfo', [B1.date]).then(function (r) { B1.info = r; if (B1.time && !(r.slots.filter(function (x) { return x.t === B1.time; })[0] || {}).left) B1.time = ''; if (/^#\/bar1f$/.test(location.hash)) { b1Keep(); vB1f(); } }).catch(function () { var e = $('b1Err'); if (e) { e.hidden = false; e.textContent = '暫時讀不到空位，請重新整理。'; } });
-}
-function b1Send(b) {
-  b1Keep(); var e = $('b1Err'), msg = '';
-  if (!B1.time) msg = '請選擇到達時間。'; else if (!B1.end) msg = '請選擇預計離開時間。'; else if (!B1.name.trim()) msg = '請填寫姓名。'; else if (!/^09\d{8}$/.test(B1.phone.replace(/[\s-]/g, ''))) msg = '請填寫正確的手機號碼（09 開頭 10 碼）。';
-  if (msg) { e.hidden = false; e.textContent = msg; return; }
-  e.hidden = true; b.disabled = true; b.textContent = '送出中…';
-  api('bar1fBook', [{date: B1.date, time: B1.time, end: B1.end, n: Number(B1.n), name: B1.name.trim(), phone: B1.phone.replace(/[\s-]/g, ''), note: B1.note.trim()}]).then(function (r) {
-    B1.lastPhone = B1.phone.replace(/[\s-]/g, ''); B1.info = null; var nm = B1.name.trim(), n = B1.n, d = B1.date, t = B1.time; B1.time = ''; B1.end = ''; B1.note = '';
-    location.hash = '#/bar1f/c/' + r.id + '/new';
-  }).catch(function (er) { b.disabled = false; b.textContent = '送出預約'; e.hidden = false; e.textContent = er.message || '送出失敗，請再試一次。'; B1.info = null; api('bar1fInfo', [B1.date]).then(function (r) { B1.info = r; }); });
-}
-function vB1Card(id, fresh) {
-  document.body.classList.add('mbmode'); renderNav('bar'); $('topSub').textContent = 'MOON BAR 預約登島';
+function b1Head(sub) { return '<div class="mb-top"><div class="mb-logo">共享空間</div><span>PAUSE SPACE</span></div><div class="mb-moon"><i></i><span>◐ • ◑</span><i></i></div><div class="mb-eyebrow">' + sub + '</div>'; }
+function vB1Card(id) {
+  document.body.classList.add('mbmode'); renderNav('space'); $('topSub').textContent = 'RESERVATION';
   $('app').innerHTML = '<div class="mb"><div class="loading">讀取訂位中…</div></div>';
   api('bar1fGet', [id]).then(function (c) {
-    if (!c || !c.ok) { $('app').innerHTML = '<div class="mb"><div class="loading">找不到這筆訂位，可能已取消。<br><a href="#/bar1f">重新訂位</a></div></div>'; return; }
+    if (!c || !c.ok) { $('app').innerHTML = '<div class="mb"><div class="loading">找不到這筆訂位，可能已取消。<br><a href="#/space">看看共享空間</a></div></div>'; return; }
     var x = new Date(c.date + 'T12:00:00'), when = (x.getMonth() + 1) + '/' + x.getDate() + '（' + WK[x.getDay()] + '）' + c.time + (c.end ? '–' + c.end : '');
     var url = location.href.split('#')[0] + '#/bar1f/c/' + id;
-    var txt = '【Moon Bar 預約登島】' + when + '・' + c.n + ' 位・' + c.name + '\n地址：' + c.address + (c.phone ? '\n電話：' + c.phone : '') + '\n確認卡：' + url;
-    $('app').innerHTML = '<div class="mb">' + b1Head(fresh ? 'RESERVED' : 'YOUR RESERVATION') + '<h1 class="mb-h1">' + (fresh ? '預約送出了' : '您的預約') + '</h1><p class="mb-lead">' + (c.status === '已確認' ? '島主已經幫您安排好座位，到了直接跟吧台說名字就好。' : '島主確認後會幫您安排座位，<br>隨時打開這張確認卡就能看到最新狀態。') + '</p>' +
+    var txt = '【PAUSE SPACE 一樓訂位】' + when + '・' + c.n + ' 位・' + c.name + '\n地址：' + c.address + (c.phone ? '\n電話：' + c.phone : '') + '\n確認卡：' + url;
+    $('app').innerHTML = '<div class="mb">' + b1Head('YOUR RESERVATION') + '<h1 class="mb-h1">' + '您的預約' + '</h1><p class="mb-lead">' + (c.status === '已確認' ? '島主已經幫您安排好座位，到了直接說名字就好。' : '島主確認後會幫您安排座位，<br>隨時打開這張確認卡就能看到最新狀態。') + '</p>' +
       '<div class="b1f-ok"><dl><dt>狀態</dt><dd><b style="color:' + (c.status === '已確認' ? '#2f7d4f' : '#b5532f') + '">' + (c.status === '已確認' ? '✅ 已確認' : '⏳ 等島主確認') + '</b></dd>' + (c.seats && c.seats.length ? '<dt>座位</dt><dd>' + c.seats.map(esc).join('、') + '</dd>' : '') + '<dt>時間</dt><dd><b>' + when + '</b></dd><dt>人數</dt><dd>' + c.n + ' 位</dd><dt>姓名</dt><dd>' + esc(c.name) + '</dd><dt>地點</dt><dd>' + esc(c.address) + '<br><a target="_blank" style="color:#b5532f" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.address) + '">開地圖導航 ↗</a></dd>' + (c.phone ? '<dt>電話</dt><dd><a style="color:#b5532f" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a></dd>' : '') + '</dl></div>' +
-      (fresh && B1.lastPhone ? lineBind(B1.lastPhone, '島主確認後，直接通知我', '按下去會打開官方 LINE，訊息已經幫您填好，按「傳送」就完成。島主一確認座位，您的 LINE 就會收到通知。') : '') +
       '<a class="btn coral" style="margin-top:16px" href="https://line.me/R/share?text=' + encodeURIComponent(txt) + '">把確認卡存到 LINE</a>' +
       '<p class="note" style="text-align:center">要改時間或取消，直接 <a href="https://line.me/R/ti/p/' + LINE_ID + '" style="color:#b5532f">LINE 島主</a>。</p>' +
-      '<a class="btn ghost" href="#/bar" style="margin-top:8px">看沐吧菜單</a></div>';
+      '<a class="btn ghost" href="#/space" style="margin-top:8px">看看共享空間</a></div>';
     window.scrollTo(0, 0);
   }).catch(function () { $('app').innerHTML = '<div class="mb"><div class="loading">暫時打不開，<a href="javascript:location.reload()">重新整理</a>。</div></div>'; });
 }
@@ -869,7 +703,7 @@ function evKey(x) {
   return x.tag === '籌備中' ? '3' : '2';
 }
 function evHref(x) { return x.id === 'oil' ? '#/join/oil' : '#/events/' + x.id; }
-/* ---------- 清單＋展開（跟 Moon Bar 同一套）：小方圖是主視覺的關鍵圖案，展開後大圖一律 5:4 橫式；海報用 POS 對準主角 ---------- */
+/* ---------- 清單＋展開：小方圖是主視覺的關鍵圖案，展開後大圖一律 5:4 橫式；海報用 POS 對準主角 ---------- */
 var TH = {love1206: 'ev_love1206', oil: 'ev_oil', moon: 'events', mens: 'ev_mens', g_oil: 'oil', g_indiba: 'indiba', g_sumei: 'gift_sumei', g_mens: 'perk'};
 var POS = {love1206: '50% 30%', oil: '50% 55%', mens: '50% 28%', g_sumei: '50% 45%'};
 function thumb(k, big) { return TH[k] ? 'kv/th_' + TH[k] + '.jpg' + KV_V : big; }
@@ -1161,14 +995,12 @@ function vCard(t) {
 function route() {
   var h = (location.hash || '#/').slice(2).split('/');
   var r = h[0] || 'services', a = h[1];
-  if (r === 'bar') return vBar();
-  if (r === 'bar1f') return a === 'c' ? vB1Card(h[2], h[3] === 'new') : vB1f();
+  if (r === 'bar1f') return a === 'c' ? vB1Card(h[2]) : vSpace(); // 已經訂位的客人，確認卡仍可打開
   if (r === 'card') return vCard(a);
   if (r === 'join') return vJoin(a);
-  if (r === 'pkg') { PK.mem = false; return vPkg(a); }
-  if (r === 'member') { PK.mem = true; return vPkg(a); }
+  if (r === 'pkg') return vPkg(a);
   if (r === 'start') return vStart();
-  if (r === 'rent') return vRent();
+  if (r === 'space' || r === 'rent' || r === 'bar') return vSpace(); // 舊的沐吧、租借連結都帶到共享空間
   if (r === 'events') return a ? vEvent(a) : vEvents();
   if (!B) { needBoot(); return; }
   if (r === 'services') return a ? vCategory(a) : vServices();
@@ -1181,9 +1013,7 @@ function route() {
   if (r === 'member') return vMember();
   vServices();
 }
-document.addEventListener('change', function (ev) { if (ev.target.id === 'mbSpa') { mbKeep(); MB.spa = ev.target.checked; vBar(); } });
 document.addEventListener('click', function (ev) {
-  var row = ev.target.closest('.mb-row'); if (row && !row.classList.contains('soldout') && !ev.target.closest('button')) { mbKeep(); MB.open = MB.open === row.dataset.mbopen ? '' : row.dataset.mbopen; return vBar(); }
   var t = ev.target.closest('button'); if (!t) return;
   if (t.dataset.d && t.classList.contains('dt')) { ST.date = t.dataset.d; ST.start = null; drawDates(); loadTimes(); if ($('formBox')) $('formBox').hidden = true; if ($('chBox')) $('chBox').innerHTML = ''; if ($('fitBox')) $('fitBox').innerHTML = ''; return; }
   if (t.dataset.t) {
@@ -1199,21 +1029,9 @@ document.addEventListener('click', function (ev) {
   if (t.id === 'rSend') return report($('rCode').value.trim().toUpperCase(), $('rPhone').value.trim(), $('rLast5').value.trim(), $('rErr'), t, function () { $('rOk').hidden = false; });
   if (t.dataset.jn) return joinSend(t);
   if (t.dataset.evf) { EV.f = t.dataset.evf; return vEvents(); }
-  if (t.dataset.mbcat) { mbKeep(); BARCAT = t.dataset.mbcat; MB.open = BAR.items.filter(function (x) { return x.category === BARCAT; })[0].id; MB.y = 0; vBar(); var tb = $('mbTabs'); if (tb) tb.scrollIntoView({block: 'start'}); return; }
-  if (t.dataset.mbtoggle) { mbKeep(); MB.open = MB.open === t.dataset.mbtoggle ? '' : t.dataset.mbtoggle; return vBar(); }
-  if (t.dataset.mbc) { mbKeep(); MB.choice[t.dataset.mbc] = t.dataset.v; return vBar(); }
-  if (t.dataset.mbq) { mbKeep(); var bi = bItem(t.dataset.mbq), bk = bKey(bi); CART[bk] = Math.max(0, (CART[bk] || 0) + Number(t.dataset.d)); return vBar(); }
   if (t.id === 'fbOpen') return fbShow();
   if (t.id === 'fbSend') return fbSend(t);
   if (t.id === 'fbClose') { var fs = $('fbSheet'); if (fs) fs.remove(); return; }
-  if (t.id === 'mbGo') return mbConfirm();
-  if (t.dataset.b1d) { b1Keep(); B1.date = t.dataset.b1d; B1.time = ''; B1.end = ''; return vB1f(); }
-  if (t.dataset.b1t) { b1Keep(); B1.time = t.dataset.b1t; B1.end = ''; return vB1f(); }
-  if (t.dataset.b1e) { b1Keep(); B1.end = t.dataset.b1e; return vB1f(); }
-  if (t.id === 'b1Send') return b1Send(t);
-  if (t.id === 'b1Now') { var tb2 = $('mbTabs'); if (tb2) tb2.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
-  if (t.id === 'mbBack') { var sh = $('mbSheet'); if (sh) sh.remove(); return; }
-  if (t.id === 'mbSend') return mbSend(t);
   if (t.id === 'mlSend') return member('memberLogin', {phone: $('mlPhone').value, birthday: $('mlBirth').value}, $('mlErr'), t);
   if (t.id === 'mjSend') return member('memberJoin', {name: $('mjName').value, phone: $('mjPhone').value, birthday: $('mjBirth').value}, $('mjErr'), t);
   if (t.id === 'mOut') { ME = null; return vMember(); }
