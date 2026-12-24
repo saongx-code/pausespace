@@ -775,7 +775,23 @@ document.addEventListener('click', function (ev) {
   [].forEach.call(row.parentNode.querySelectorAll('.ml-row.open'), function (o) { o.classList.remove('open'); o.querySelector('.ml-pm').textContent = '+'; });
   if (!was) { row.classList.add('open'); row.querySelector('.ml-pm').textContent = '−'; setTimeout(function () { window.scrollTo({top: row.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth'}); }, 30); }
 });
+// 🎪 行事曆自動上架的嶼祭活動（後端「嶼祭活動」表）：第一次進嶼祭頁時抓一次，併進 EVENTS
+var FX = null;
+function fxLoad(then) {
+  if (FX) return then && then();
+  FX = [];
+  api('festList', []).then(function (r) {
+    (r || []).forEach(function (f) {
+      if (EVENTS.some(function (x) { return x.id === f.id; })) return;
+      EVENTS.push({id: f.id, dates: [f.date], img: 'moon', kind: '嶼祭', tag: '報名中', title: f.title, sub: f.body ? f.body.slice(0, 60) : '島上的慶典，一起來過節。', when: f.when, price: f.price || '請洽島主', place: f.place,
+        body: '<p>' + esc(f.body || '詳細內容島主正在準備中，想先保留位子歡迎直接 LINE 報名。').replace(/\n/g, '<br>') + '</p>', cta: ['LINE 報名「' + f.title + '」', ''], href: lineMsg('我要報名「' + f.title + '」' + f.when)});
+      FX.push(f.id);
+    });
+    if (FX.length && then) then();
+  }).catch(function () {});
+}
 function vEvents() {
+  fxLoad(function () { if (/^#\/(events|festivals|academy)/.test(location.hash)) vEvents(); });
   var list = EVENTS.filter(function (x) { return !x.off && (EV.f === '全部' || x.kind === EV.f); }).map(function (x, i) { return [evKey(x), i, x]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]; }).map(function (a) { return a[2]; });
   page('events', 'ISLAND DAYS', '<div class="eyebrow">Island Days / Pause Space</div><h1>島日嶼祭</h1><p class="lead">島主的課程與島上的祭典。每一堂都有自己的故事，點開簡章看完整內容。</p>' +
     '<div class="sv-tabs ev-tabs">' + ['全部', '嶼祭', '課程'].map(function (t) { return '<button type="button" data-evf="' + t + '" class="' + (t === EV.f ? 'on' : '') + '">' + t + '</button>'; }).join('') + '</div>' +

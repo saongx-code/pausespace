@@ -20,7 +20,7 @@ body{margin:0;background:#f4efe6;color:#2b2a26;font:16px/1.6 -apple-system,"Ping
 <script>
 /* 島主控台外殼：畫面與資料都從 Google（Apps Script）拿，這裡只負責「店面」，讓麥克風能用 */
 var EXEC = 'https://script.google.com/macros/s/AKfycbyvrueVSHIvLrRh_g-guanQgFqs_i6ih_El0nZsVu4iSXyQfT628P3nWqzcI18Vv0MZ/exec';
-var PAGES = {today: '今天', book: '預約核對', cal: '行事曆', desk: '櫃台', island: 'Pause Space', media: '自媒體', money: '帳本', line: '官方 LINE', bar1f: '1F 預約登島', bar: '沐吧訂單', photos: '空間照片', designs: '設計庫', clients: '客人資料'};
+var PAGES = {today: '今天', book: '預約核對', cal: '行事曆', desk: '櫃台', island: 'Pause Space', media: '自媒體', money: '帳本', line: '官方 LINE', bar1f: '1F 預約登島', bar: '沐吧訂單', photos: '空間照片', designs: '設計庫', clients: '客人資料', dept: '部門聯動'};
 
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
