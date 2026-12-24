@@ -220,6 +220,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .sv-why{background:#f7f3ec;border-radius:20px;padding:22px 20px;margin:6px 0 22px;line-height:1.85}.sv-why h2{font-family:var(--serif);font-size:22px;margin:0 0 12px;line-height:1.4}.sv-why h3{font-family:var(--serif);font-size:17px;margin:18px 0 4px;color:var(--deep,#17332f)}.sv-why p{margin:0 0 8px}.sv-poem{font-family:var(--serif);font-size:17px;margin:0 0 6px!important}
 .qz{background:#17332f;color:#f4efe6;border-radius:22px;padding:22px 20px;margin:0 0 8px;min-height:330px}.qz.in{animation:qzIn .45s ease}@keyframes qzIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.qz-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;opacity:.75;margin-bottom:14px}.qz-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(244,239,230,.25);margin-left:6px}.qz-dots i.on{background:#e8b48f}.qz-lead{font-family:var(--serif);font-size:19px;line-height:1.7;margin:0 0 16px}.qz-lead small{display:block;font-size:13px;opacity:.7;font-family:inherit}.qz h3{font-family:var(--serif);font-size:20px;margin:0 0 14px;line-height:1.5}.qz button{display:block;width:100%;text-align:left;background:rgba(244,239,230,.08);color:inherit;border:1px solid rgba(244,239,230,.22);border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:16px;cursor:pointer}.qz button:active{background:rgba(232,180,143,.3)}.qz-res small{font-family:var(--serif);font-size:44px;color:#e8b48f;display:block;line-height:1}.qz-res p{line-height:1.85;opacity:.92}.qz-res .btn{display:block;text-align:center;margin:16px 0 6px;background:#e8b48f;color:#17332f}.qz-end{font-family:var(--serif);font-size:15px;opacity:.8;text-align:center}.qz .qz-again{text-align:center;background:none;border:0;text-decoration:underline;opacity:.7;font-size:14px}
 .tier{display:grid;gap:10px;margin:4px 0 14px}.tr{border-radius:18px;padding:16px 18px;line-height:1.7}.tr small{font-family:var(--serif);font-size:13px;letter-spacing:.15em;opacity:.7;display:block}.tr b{font-size:18px;display:block;margin:2px 0 4px}.tr p{margin:0 0 6px;font-size:15px}.tr a{font-size:14px;color:inherit}.t0{background:#f1eee8;color:#5d5a53}.t1{background:#e7efe9;color:#17332f}.t2{background:#17332f;color:#f4efe6}.t2 a{color:#e8b48f}.myrec{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:#fbefe6;border-radius:16px;padding:14px 18px;text-decoration:none;color:#5b3a24}.myrec b{font-size:17px}.myrec span{font-size:13px;flex:1 1 100%;opacity:.8}.myrec i{position:absolute;right:28px}
+.sp-top{position:relative;border-radius:22px;overflow:hidden;margin:0 0 14px}.sp-top img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.sp-top>div{position:absolute;inset:auto 0 0 0;padding:22px 18px 16px;background:linear-gradient(transparent,rgba(23,51,47,.85));color:#f4efe6}.sp-top h1{color:#f4efe6;margin:2px 0}.sp-top p{margin:0;font-size:14px;opacity:.85}.sp-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}.sp-pick a{text-decoration:none;color:inherit;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.sp-pick img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.sp-pick b{display:block;font-size:14px;padding:6px 8px 0}.sp-pick small{display:block;font-size:12px;color:#a2643f;padding:0 8px 8px}.spr{background:#fff;border-radius:22px;overflow:hidden;margin:0 0 18px;border:1px solid var(--line);scroll-margin-top:110px}.spr-g{display:grid;grid-template-columns:2fr 1fr;grid-auto-rows:110px;gap:3px}.spr-g img{width:100%;height:100%;object-fit:cover;display:block}.spr-g img:first-child{grid-row:span 2}.spr-g img:nth-child(n+4){display:none}.spr-b{padding:16px 18px 18px}.spr-b small{font-family:var(--latin);letter-spacing:.15em;color:#a2643f}.spr-b h3{font-family:var(--serif);font-size:21px;margin:2px 0 8px}.spr-c{display:flex;flex-wrap:wrap;gap:6px}.spr-c span{font-size:12.5px;background:#f1eee8;border-radius:999px;padding:4px 10px}.spr-b p{line-height:1.8}.spr-p{background:#f7f3ec;border-radius:14px;padding:4px 14px;margin:10px 0}.spr-p div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}.spr-p div:first-child{border-top:0}.spr-p b{font-family:var(--latin);font-size:18px;white-space:nowrap}.spr-a{font-size:14px;display:inline-block;margin-top:8px}
 </style>
 </head>
 <body>
@@ -305,7 +306,7 @@ function memberPrice(s) { return s.online && s.price && !s.priceNote && s.cat !=
 function memberLine(s) { var m = memberPrice(s); return m ? '<a class="mp" href="#/member"><i>🔑 儲值會員價</i><b>' + money(m) + '</b><span>怎麼成為會員 →</span></a>' : ''; }
 function priceText(s) { return !s.online ? '請先詢問' : s.priceNote ? esc(s.priceNote) : s.price ? money(s.price) : '免費'; }
 
-var NAV = [['services', '預約療癒'], ['space', '共享空間'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '島民福利'], ['member', '駐島會員']];
+var NAV = [['services', '預約療癒'], ['space', '空間租借'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '島民福利'], ['member', '駐島會員']];
 function renderNav(active) {
   $('nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '"' + (n[0] === active ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('');
   var on = $('nav').querySelector('.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest'});
@@ -543,37 +544,37 @@ var SP_ROOMS = [
   {no: '1F', name: '一樓共享空間', cap: '最多 20 人', desc: '一張長桌、二十個座位，還有吧台和投影，適合把一群人聚在一起。',
     uses: ['工作坊', '講座・分享會', '讀書會', '小型聚會', '品牌活動', '拍攝'],
     equip: 'Wi-Fi、冷氣、投影機、音響、長桌、茶几、牆邊桌、椅子 20 張、沙發區、窗邊座位、吧台、飲水機、冰箱',
-    price: [['包場・週一至週四', 'NT$1,500／時'], ['包場・週五至週日', 'NT$3,000／時'], ['整天包場 09:00–22:00', 'NT$20,000'], ['10 人以上入場方案', '每人 NT$200／時']],
-    ask: ['10 人以上入場方案，LINE 詢問', '我想詢問一樓共享空間「10 人以上入場方案」']},
-  {no: '2F', name: '單人療程室', cap: '最多 2 人', desc: '安靜的獨立療程室，美容師、按摩師、療癒師帶著客人來就能開工。',
+    price: [['包場・週一至週四', 'NT$1,500／時'], ['包場・週五至週日', 'NT$3,000／時'], ['平日 5 人以上・按人數', '每人 NT$200／時'], ['假日 10 人以上・按人數', '每人 NT$200／時'], ['整天包場 09:00–22:00', 'NT$20,000']],
+    pics: [['table', '一樓長桌'], ['sofa', '橘色牆面沙發區'], ['lounge', '茶几與坐墊區'], ['door', 'PAUSE SPACE 門口']],
+    ask: ['按人數方案、團體活動，LINE 詢問', '我想詢問一樓空間租借（按人數方案）']},
+  {no: '2F', name: '單人房｜單人療程室', cap: '最多 2 人', pics: [['room', '單人療程室'], ['towel', '按摩床與毛巾']], desc: '安靜的獨立療程室，美容師、按摩師、療癒師帶著客人來就能開工。',
     uses: ['按摩', '美容保養', '個案療癒', '一對一諮詢'],
     equip: 'Wi-Fi、冷氣、標準按摩床、浴巾、臉巾、身體巾、毛巾加熱箱、浴缸、獨立廁所',
     price: [['單次租借', 'NT$400／時'], ['月租', 'NT$5,000']], ask: ['月租請 LINE 詢問', '我想詢問單人療程室月租']},
-  {no: '2F', name: '雙人療程室', cap: '最多 6 人', desc: '一張美容床加一張按摩床，兩位師傅同時工作，或兩位客人一起放鬆。',
+  {no: '2F', name: '雙人房｜雙人療程室', cap: '最多 6 人', pics: [['bath', '浴缸與沐浴用品'], ['towel', '療程床']], desc: '一張美容床加一張按摩床，兩位師傅同時工作，或兩位客人一起放鬆。',
     uses: ['雙人療程', '美容＋按摩同時進行', '兩位師傅共用', '個案療癒'],
     equip: 'Wi-Fi、冷氣、美容床、標準按摩床、浴巾、臉巾、身體巾、毛巾加熱箱、浴缸、獨立廁所',
     price: [['單次租借', 'NT$700／時']]}
 ];
+// 12/24 島主：照片和排版重做（對標 mySpace、ACC 共享空間：大圖＋規格小標籤＋統一裁切的照片格＋一目了然的價目表）
 function vSpace() {
-  var ph = function (l) { return '<div class="sp-ph">' + l.map(function (x) { return '<img src="kv/space/' + x[0] + '.jpg' + KV_V + '" alt="' + x[1] + '">'; }).join('') + '</div>'; };
-  var room = function (r) {
-    return '<div class="xc"><div class="no">' + r.no + '</div><h3>' + r.name + '</h3><div class="mn">' + r.cap + '</div><p class="ds" style="margin-top:8px">' + r.desc + '</p>' +
-      '<div class="tg">' + r.uses.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
-      r.price.map(function (x) { return '<div class="sp-pr"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') +
-      '<details style="margin:0"><summary>設備（費用已包含）</summary><div class="fl">' + r.equip + '</div></details>' +
-      (r.ask ? '<p class="note" style="margin:12px 0 0"><a href="' + lineMsg(r.ask[1]) + '">' + r.ask[0] + ' →</a></p>' : '') + '</div>';
+  var room = function (r, i) {
+    return '<section class="spr" id="sp' + i + '"><div class="spr-g">' + r.pics.map(function (x, j) { return '<img src="kv/space/' + x[0] + '.jpg' + KV_V + '" alt="' + x[1] + '"' + (j ? ' loading="lazy"' : '') + '>'; }).join('') + '</div>' +
+      '<div class="spr-b"><small>' + r.no + '</small><h3>' + r.name + '</h3><div class="spr-c"><span>👥 ' + r.cap + '</span>' + r.uses.slice(0, 4).map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
+      '<p>' + r.desc + '</p><div class="spr-p">' + r.price.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+      '<details><summary>設備（費用已包含）</summary><p class="note">' + r.equip + '</p></details>' +
+      (r.ask ? '<a class="spr-a" href="' + lineMsg(r.ask[1]) + '">' + r.ask[0] + ' →</a>' : '') + '</div></section>';
   };
   var apply = '<a class="btn coral" target="_blank" rel="noopener" href="' + EXEC + '?rent">選日期、時段，填寫租借申請</a>';
-  page('space', 'SHARED SPACE', '<div class="sp"><div class="eyebrow">Shared Space / 共享空間</div><h1>把島借給您</h1>' +
+  page('space', 'SPACE RENTAL', '<div class="sp"><div class="sp-top"><img src="kv/space/table.jpg' + KV_V + '" alt="一樓長桌"><div><div class="eyebrow" style="color:#f4efe6;opacity:.8">Space Rental / 空間租借</div><h1>把島借給您</h1><p>大安區・科技大樓站 6 分鐘</p></div></div>' +
     '<p class="lead">一樓辦課程、工作坊、小聚會；二樓療程室，讓老師和治療師帶自己的客人來使用。</p>' +
-    '<img class="sp-hero" src="kv/space/table.jpg' + KV_V + '" alt="一樓長桌與橘色牆面">' + apply +
-    '<h2>一樓</h2>' + ph([['sofa', '一樓橘色牆面沙發區'], ['lounge', '一樓茶几與坐墊區'], ['door', 'PAUSE SPACE 門口']]) + room(SP_ROOMS[0]) +
-    '<h2>二樓療程室</h2>' + ph([['room', '二樓療程室'], ['towel', '按摩床與毛巾'], ['bath', '浴缸旁的木盆與沐浴用品']]) + room(SP_ROOMS[1]) + room(SP_ROOMS[2]) +
+    '<div class="sp-pick">' + SP_ROOMS.map(function (r, i) { return '<a href="javascript:void 0" onclick="document.getElementById(\'sp' + i + '\').scrollIntoView({behavior:\'smooth\'})"><img src="kv/space/' + r.pics[0][0] + '.jpg' + KV_V + '" alt=""><b>' + r.name.split('｜')[0] + '</b><small>' + r.price[0][1] + ' 起</small></a>'; }).join('') + '</div>' +
+    SP_ROOMS.map(room).join('') + apply +
     '<h2>怎麼租</h2><div class="panel"><ul class="steps" style="margin-top:0"><li>選空間、日期和時段，填好資料送出</li><li>12 小時內匯訂金 NT$400，並回報帳號末五碼；整天包場的訂金是一半</li><li>島主核對後，用官方 LINE 通知您租借成立</li></ul>' +
     '<p style="margin:8px 0 0"><b>按小時租滿 3 小時，整筆 8 折。</b><br><span class="note">開放時間 09:00–22:00，可以預約 30 天內的時段。</span></p></div>' +
     '<h2>使用規範</h2><div class="panel"><ul class="steps" style="margin:0"><li>全館禁菸，全程請輕聲細語</li><li>可以帶輕食飲料，離場前把垃圾帶走；不能明火烹煮</li><li>寵物請先詢問</li><li>超時每 30 分鐘，加收半小時的費用</li><li>離場前桌椅歸位；二樓用過的毛巾放進回收籃</li><li>72 小時前取消，全額退訂金；72 小時內不退訂金，可以改期一次</li></ul></div>' +
     '<h2>怎麼來</h2><div class="panel"><a target="_blank" rel="noopener" href="' + SP_MAP + '"><b>台北市大安區瑞安街 180 巷 3 號</b></a><ul class="steps" style="margin-bottom:0"><li>捷運科技大樓站步行約 6 分鐘、大安站約 8 分鐘</li><li>停車：Times 瑞安街第二停車場（步行 2 分鐘）、大安高工地下停車場（步行約 6 分鐘）</li></ul></div>' +
-    apply + '<a class="btn ghost" style="margin-top:8px" href="' + lineMsg('我想詢問共享空間租借') + '">先 LINE 問島主</a></div>');
+    apply + '<a class="btn ghost" style="margin-top:8px" href="' + lineMsg('我想詢問空間租借') + '">先 LINE 問島主</a></div>');
 }
 // 🎫 買套票：選方案 → 填資料 → 匯款資訊 → 回報末五碼（島主確認後開通，LINE 通知）
 function pkName(n) { return /煥膚/.test(n) ? '完全煥膚（煥膚 8 次，一個月內完成）' : n; }
