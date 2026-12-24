@@ -480,7 +480,9 @@ function loadTimes() {
   var want = ST.date;
   api('getSlots', [want]).then(function (sl) {
     if (ST.date !== want) return;
-    var fit = sl.filter(function (x) { return x.start >= SVC_FROM && (!ST.svc || x.fit >= ST.svc.min); });
+    // 12/24：島主在沐吧櫃台值班的時段，只開放獨處（岩盤浴、花草精靈浴）與靈（占卜、潛意識）
+    var okShift = ST.svc && (ST.svc.cat === 'metime' || ST.svc.cat === 'soul');
+    var fit = sl.filter(function (x) { if (x.start < SVC_FROM) return false; if (!ST.svc) return true; var f = okShift ? x.fit : (x.shift ? 0 : (x.fitAll == null ? x.fit : x.fitAll)); return f >= ST.svc.min; });
     $('times').innerHTML = fit.length ? '<div class="times">' + fit.map(function (x) { return '<button type="button" class="tm' + (x.start === ST.start ? ' on' : '') + '" data-t="' + x.start + '" data-fit="' + x.fit + '">' + x.start + '</button>'; }).join('') + '</div><p class="note" style="margin-top:8px">已扣除療程前後的整理時間。</p>'
       : '<p class="note">這天已經沒有適合的時段，換一天看看。</p>';
   }).catch(function () { $('times').innerHTML = '<p class="err">讀不到時段，請稍後再試，或直接 LINE 島主。</p>'; });
