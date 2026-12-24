@@ -274,7 +274,6 @@ var EVENTS = [
 ];
 var GIFTS = [
   {id: 'liunian', img: 'soul', price: 'NT$600', len: '60 分鐘', who: '歲末限定 12/1–1/30', fit: ['想回頭看看這一年', '想知道下一年該往哪裡去', '年底想送自己一份禮物'], tag: '歲末年終感恩慶・12/1–1/30', title: '歲末年終感恩慶｜讀流年', sub: '一年要結束了，看看走過的這一年，也看看下一年要往哪裡去。', body: '<p><b>讀流年｜60 分鐘｜NT$600</b></p><p>歲末限定，只開放 12/1–1/30 預約。預約時全額預付 NT$600（轉帳）。</p>', svc: 'liunian'},
-  {id: 'online', img: 'soul', price: 'NT$600', len: '3 天內送達', who: '不用到島上，全台都可以', fit: ['住得遠、走不開', '有一件事一直放在心裡', '想先聽聽島主的聲音'], cta: ['線上預約占卜', '#/online'], tag: '新開放・線上', title: '線上占卜｜島主的語音＋占卜卡', sub: '留下你想問的事，島主為你抽牌，錄一段語音像面對面那樣講給你聽，3 天內連同一張占卜卡送到官方 LINE。', body: '<p><b>怎麼進行</b><br>① 在這裡寫下你想問的事，匯款 NT$600<br>② 島主收到後，找一段安靜的時間為你抽牌<br>③ 3 天內，你會在官方 LINE 收到：島主錄給你的語音、一張占卜卡（可以當手機桌布）、重點整理</p><p>聽完想再問，直接回覆 LINE 就好。</p>'},
   {id: 'oil', img: 'oil', price: '免費（現場點一杯飲料）', who: '名額由島主確認', fit: ['想聊聊此刻的自己', '對精油好奇'], tag: '免費體驗招募', title: '100 人精油抓周', sub: '讓直覺帶路，從聞香與選擇裡，聊聊此刻的自己。這不是 SPA 療程，是一場小小的氣味占卜。', body: '<p>體驗免費，現場只需點一杯飲料｜名額由島主確認</p><p>不用先想好答案，帶著此刻的自己來。</p><p class="note">直覺選香 → 感受與分享 → 整理這次的發現</p>', svc: 'oil'},
   {id: 'indiba', img: 'indiba', price: 'NT$999／次（腿部左右各一次，共 2 次）', len: '10 分鐘／次', fit: ['第一次接觸 INDIBA', '肩頸或腰臀緊繃', '想先試試溫熱感'], tag: '體驗', title: 'INDIBA 體驗｜局部放鬆 10 分鐘', sub: '第一次接觸 INDIBA？先用 10 分鐘，在肩頸、腰臀或腿部感受它的溫熱感。喜歡的話，島主會為您安排完整療程：深層睡眠、臉部保養，或局部溶脂雕塑，細節可在官方 LINE 詢問。', body: '<p>10 分鐘／次｜NT$999／次（腿部左右各一次，共 2 次）</p><p class="note">確認當日狀況 → 依您選的部位操作 → 感受確認，介紹適合您的完整療程。懷孕、體內有金屬植入物或心律調節器，預約時請先告知島主。</p>', svc: 'indiba'},
   {id: 'sumei', img: 'sumei', poster: 'kv/gift_sumei.jpg', price: '肌膚檢測 NT$200・護膚體驗 NT$399', fit: ['每天都在保養，卻不確定適不適合', '想認識自己的肌膚', '想先輕鬆體驗護膚'], tag: '肌膚公益體驗・開放預約', title: 'Su 美・島計畫', sub: '每天都在保養，您真的了解自己的皮膚嗎？從一次肌膚檢測或護膚體驗開始，認識自己的肌膚，把適合的照顧帶回生活。', body: '<p><b>肌膚檢測｜NT$200</b><br>了解您目前的膚況與保養習慣，帶走您的肌膚檢測單。</p><p><b>護膚體驗｜NT$399</b><br>肌膚檢測 → SPA 護膚體驗 → 整理適合您的保養建議。</p><p class="note">加入官方 LINE，了解活動、預約體驗。</p>', svc: 'sumei'},
@@ -1018,9 +1017,9 @@ function route() {
   if (r === 'card') return vCard(a);
   if (r === 'join') return vJoin(a);
   if (r === 'pkg') return vPkg(a);
-  if (r === 'online') return vOnline();
   if (r === 'start') return vStart();
   if (r === 'space' || r === 'rent' || r === 'bar') return vSpace(); // 舊的沐吧、租借連結都帶到共享空間
+  if (r === 'festivals' || r === 'academy') { EV.f = r === 'festivals' ? '嶼祭' : '課程'; return vEvents(); }  // 官方 LINE 圖文選單（12/24）
   if (r === 'events') return a ? vEvent(a) : vEvents();
   if (!B) { needBoot(); return; }
   if (r === 'services') return a ? vCategory(a) : vServices();
