@@ -302,7 +302,7 @@ function memberPrice(s) { return s.online && s.price && !s.priceNote && s.cat !=
 function memberLine(s) { var m = memberPrice(s); return m ? '<a class="mp" href="#/member">會員價 <b>' + money(m) + '</b></a>' : ''; }
 function priceText(s) { return !s.online ? '請先詢問' : s.priceNote ? esc(s.priceNote) : s.price ? money(s.price) : '免費'; }
 
-var NAV = [['services', '島上服務'], ['space', '共享空間'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '遇島有禮'], ['member', '駐島會員']];
+var NAV = [['services', '預約療癒'], ['space', '共享空間'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '遇島有禮'], ['member', '駐島會員']];
 function renderNav(active) {
   $('nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '"' + (n[0] === active ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('');
   var on = $('nav').querySelector('.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest'});
@@ -385,13 +385,16 @@ function vServices(k0) {
     return {id: k, wide: 1, th: 'kv/th_series_' + k + '.jpg' + KV_V, big: IMG['series_' + k] || 'kv/series_' + k + '.jpg' + KV_V, pos: '50% 50%', sub: m.en + '・' + SV.n + ' 項', title: m.zh, em: m.line, more: '<div style="margin-top:6px">' + more + '</div>', open: k === k0};
   });
   page('services', 'ISLAND SERVICE',
-    '<div class="eyebrow">Island Services / Pause Space</div><h1>島上服務</h1>' +
+    '<div class="eyebrow">Reset / Pause Space</div><h1>預約療癒</h1>' +
     // 島主 12/24：點進來先看到療程的宗旨（島主口述、潤飾）
     '<div class="sv-why"><div class="eyebrow" style="margin:0 0 6px">Why RESET</div><h2>所有的療程，都在做同一件事：RESET</h2>' +
     '<p class="sv-poem">不是讓你變得更好，<br>不是讓你變得更完美，<br>更不是讓你變得不像自己——<br><b>而是讓你，重新找回自己。</b></p>' +
     '<h3>身｜重新欣賞起自己</h3><p>生活越走越疲憊，身體越來越不像自己，鏡子裡也越來越看不見自己最漂亮的樣子。透過身體有形的照顧，從深處重新看見最好的自己。</p>' +
     '<h3>心｜也許堵住你的，不是疲勞，而是情緒</h3><p>明明有睡、有休息，也努力運動了，卻還是這裡痛、那裡痠；或是心裡悶悶的，像有一顆看不見的大石頭壓在身上。</p>' +
-    '<p>心的療程會先透過對談、牌卡占卜與精油，讓你和自己的心對齊；再透過身體按摩、穴位放鬆、頭皮療程或臉部刮痧，搭配岩盤浴。需要更深一點的時候，也會在岩盤浴中啟動潛意識探索，把那些握得太緊、或根本不屬於你的情緒能量，慢慢代謝掉。</p></div>' +
+    '<p>心的療程會先透過對談、牌卡占卜與精油，讓你和自己的心對齊；再透過身體按摩、穴位放鬆、頭皮療程或臉部刮痧，搭配岩盤浴。需要更深一點的時候，也會在岩盤浴中啟動潛意識探索，把那些握得太緊、或根本不屬於你的情緒能量，慢慢代謝掉。</p>' +
+    '<h3>靈｜看見生命故事的新視角</h3><p>或許你需要的，是一份靈魂的指引，讓生命重新感到安定。靈的療程，陪你從另一個角度，重新讀懂自己的生命故事。</p>' +
+    '<h3>獨享時光｜一段只屬於自己的時間</h3><p>當然，你要的也可能很簡單：真的有一段時間屬於自己，暫時不被外界打擾。</p>' +
+    '<p class="sv-poem" style="margin-top:14px!important">無論選哪一種，我們都希望陪你把身、心、靈，重新 RESET。</p></div>' +
     '<p class="sv-intro">五種照顧，從外到內：<b>身</b>是肌膚與身體照護、<b>心</b>是岩盤浴與身心放鬆、<b>靈</b>是潛意識探索與占讀；只想休息選<b>獨處</b>（岩盤浴、花草精靈浴），日常保養交給<b>島主選配</b>。點一項，展開看療程。</p>' +
     mlList(rows) + '<div class="sv-bar" id="svBar"><span>送出後由島主確認</span><a href="#/time">先挑時段<i>↗</i></a></div>');
   if (k0) { var r = document.querySelector('.ml-row.open'); if (r) setTimeout(function () { window.scrollTo({top: r.getBoundingClientRect().top + window.scrollY - 70}); }, 50); }
