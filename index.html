@@ -218,6 +218,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .ml-card .ds{margin:14px 2px 12px;line-height:1.8}.ml-card .btn{display:block;max-width:420px;margin:0 auto}
 .ml-card .xc{margin-top:12px}.ml .tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.ml .tg span{font-size:12px;border:1px solid #b9c7c1;border-radius:999px;padding:1px 9px;background:#fbfaf6}
 .sv-why{background:#f7f3ec;border-radius:20px;padding:22px 20px;margin:6px 0 22px;line-height:1.85}.sv-why h2{font-family:var(--serif);font-size:22px;margin:0 0 12px;line-height:1.4}.sv-why h3{font-family:var(--serif);font-size:17px;margin:18px 0 4px;color:var(--deep,#17332f)}.sv-why p{margin:0 0 8px}.sv-poem{font-family:var(--serif);font-size:17px;margin:0 0 6px!important}
+.qz{background:#17332f;color:#f4efe6;border-radius:22px;padding:22px 20px;margin:0 0 8px;min-height:330px}.qz.in{animation:qzIn .45s ease}@keyframes qzIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.qz-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;opacity:.75;margin-bottom:14px}.qz-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(244,239,230,.25);margin-left:6px}.qz-dots i.on{background:#e8b48f}.qz-lead{font-family:var(--serif);font-size:19px;line-height:1.7;margin:0 0 16px}.qz-lead small{display:block;font-size:13px;opacity:.7;font-family:inherit}.qz h3{font-family:var(--serif);font-size:20px;margin:0 0 14px;line-height:1.5}.qz button{display:block;width:100%;text-align:left;background:rgba(244,239,230,.08);color:inherit;border:1px solid rgba(244,239,230,.22);border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:16px;cursor:pointer}.qz button:active{background:rgba(232,180,143,.3)}.qz-res small{font-family:var(--serif);font-size:44px;color:#e8b48f;display:block;line-height:1}.qz-res p{line-height:1.85;opacity:.92}.qz-res .btn{display:block;text-align:center;margin:16px 0 6px;background:#e8b48f;color:#17332f}.qz-end{font-family:var(--serif);font-size:15px;opacity:.8;text-align:center}.qz .qz-again{text-align:center;background:none;border:0;text-decoration:underline;opacity:.7;font-size:14px}
 </style>
 </head>
 <body>
@@ -386,20 +387,47 @@ function vServices(k0) {
   });
   page('services', 'ISLAND SERVICE',
     '<div class="eyebrow">Reset / Pause Space</div><h1>預約療癒</h1>' +
-    // 島主 12/24：點進來先看到療程的宗旨（島主口述、潤飾）
+    // 島主 12/24：不要說明書，要一層一層剝開——先一段宗旨，再玩 4 題小問答，揭曉「你卡在哪」
     '<div class="sv-why"><div class="eyebrow" style="margin:0 0 6px">Why RESET</div><h2>所有的療程，都在做同一件事：RESET</h2>' +
-    '<p class="sv-poem">不是讓你變得更好，<br>不是讓你變得更完美，<br>更不是讓你變得不像自己——<br><b>而是讓你，重新找回自己。</b></p>' +
-    '<h3>身｜重新欣賞起自己</h3><p>生活越走越疲憊，身體越來越不像自己，鏡子裡也越來越看不見自己最漂亮的樣子。透過身體有形的照顧，從深處重新看見最好的自己。</p>' +
-    '<h3>心｜也許堵住你的，不是疲勞，而是情緒</h3><p>明明有睡、有休息，也努力運動了，卻還是這裡痛、那裡痠；或是心裡悶悶的，像有一顆看不見的大石頭壓在身上。</p>' +
-    '<p>心的療程會先透過對談、牌卡占卜與精油，讓你和自己的心對齊；再透過身體按摩、穴位放鬆、頭皮療程或臉部刮痧，搭配岩盤浴。需要更深一點的時候，也會在岩盤浴中啟動潛意識探索，把那些握得太緊、或根本不屬於你的情緒能量，慢慢代謝掉。</p>' +
-    '<h3>靈｜看見生命故事的新視角</h3><p>或許你需要的，是一份靈魂的指引，讓生命重新感到安定。靈的療程，陪你從另一個角度，重新讀懂自己的生命故事。</p>' +
-    '<h3>獨享時光｜一段只屬於自己的時間</h3><p>當然，你要的也可能很簡單：真的有一段時間屬於自己，暫時不被外界打擾。</p>' +
-    '<p class="sv-poem" style="margin-top:14px!important">無論選哪一種，我們都希望陪你把身、心、靈，重新 RESET。</p></div>' +
-    '<p class="sv-intro">五種照顧，從外到內：<b>身</b>是肌膚與身體照護、<b>心</b>是岩盤浴與身心放鬆、<b>靈</b>是潛意識探索與占讀；只想休息選<b>獨處</b>（岩盤浴、花草精靈浴）。點一項，展開看療程。</p>' +
+    '<p class="sv-poem">不是讓你變得更好，<br>不是讓你變得更完美，<br>更不是讓你變得不像自己——<br><b>而是讓你，重新找回自己。</b></p></div>' +
+    '<div class="qz" id="qz"></div>' +
+    '<p class="sv-intro" style="margin-top:22px">不想玩？直接看全部療程 ↓</p>' +
     mlList(rows) + '<div class="sv-bar" id="svBar"><span>送出後由島主確認</span><a href="#/time">先挑時段<i>↗</i></a></div>');
+  qzDraw(0);
   if (k0) { var r = document.querySelector('.ml-row.open'); if (r) setTimeout(function () { window.scrollTo({top: r.getBoundingClientRect().top + window.scrollY - 70}); }, 50); }
 }
 function vCategory(k) { return vServices(k); }
+// 🧅 剝洋蔥小問答（島主 12/24）：很多人不只是累，是不知道累在哪、卡在哪
+var QZ = {i: 0, sc: {}, Q: [
+  {layer: '第一層・身體', q: '最近，身體最常跟你說什麼？', a: [['肩頸腰背總是好緊', 'beauty'], ['明明睡了，還是好累', 'reset'], ['說不上來，就是空空的', 'soul'], ['好想整個人關機', 'metime']]},
+  {layer: '第二層・鏡子', q: '照鏡子的時候，你看見？', a: [['氣色和皮膚變差了', 'beauty'], ['眉頭總是皺著', 'reset'], ['好像不太認識這個人', 'soul'], ['根本沒空照鏡子', 'metime']]},
+  {layer: '第三層・心', q: '如果心裡有顆石頭，它比較像？', a: [['沒有石頭，就是身體累', 'beauty'], ['一堆說不出口的情緒', 'reset'], ['一直卡在同一件事上', 'soul'], ['太多人需要我', 'metime']]},
+  {layer: '第四層・渴望', q: '如果今天突然多出兩小時，你想？', a: [['被好好照顧身體', 'beauty'], ['有人聽我說說話', 'reset'], ['找到一個答案', 'soul'], ['一個人，誰都不要理我', 'metime']]}
+], R: {
+  beauty: ['你卡在：身體', '身', '生活越走越疲憊，身體越來越不像自己，鏡子裡也越來越看不見自己最漂亮的樣子。', '透過身體有形的照顧，從深處重新看見最好的自己，重新欣賞起自己。'],
+  reset: ['你卡在：心', '心', '明明有睡、有休息，也努力運動了，卻還是這裡痛、那裡痠；心裡像有一顆看不見的大石頭。也許堵住你的，不是疲勞，而是情緒。', '先透過對談、牌卡占卜與精油，讓你和自己的心對齊；再用按摩、穴位放鬆、頭皮或臉部刮痧，搭配岩盤浴，把握得太緊、或根本不屬於你的情緒能量，慢慢代謝掉。'],
+  soul: ['你卡在：生命的故事', '靈', '或許你需要的，是一份靈魂的指引，讓生命重新感到安定。', '靈的療程，陪你從另一個角度，重新讀懂自己的生命故事。'],
+  metime: ['你需要的是：一段只屬於自己的時間', '獨處', '你要的其實很簡單：真的有一段時間屬於自己，暫時不被外界打擾。', '獨享時光，一個人安靜地泡岩盤浴或花草精靈浴，不用聊天，也不用回任何人。']
+}};
+function qzDraw(i) {
+  var el = $('qz'); if (!el) return;
+  if (!i) QZ.sc = {};
+  QZ.i = i;
+  if (i < QZ.Q.length) {
+    var q = QZ.Q[i];
+    el.innerHTML = '<div class="qz-top"><span>' + q.layer + '</span><span class="qz-dots">' + QZ.Q.map(function (x, j) { return '<i class="' + (j <= i ? 'on' : '') + '"></i>'; }).join('') + '</span></div>' +
+      (i ? '' : '<p class="qz-lead">你不只是累。<br>你只是還不知道，累在哪裡。<br><small>點選最像你的那一個，一次一層。</small></p>') +
+      '<h3>' + q.q + '</h3>' + q.a.map(function (x) { return '<button type="button" onclick="qzPick(\'' + x[1] + '\')">' + x[0] + '</button>'; }).join('');
+  } else {
+    var best = SV_ORDER.slice().sort(function (a, b) { return (QZ.sc[b] || 0) - (QZ.sc[a] || 0); })[0], r = QZ.R[best];
+    el.innerHTML = '<div class="qz-top"><span>剝到最裡面了</span></div><div class="qz-res"><small>' + r[1] + '</small><h3>' + r[0] + '</h3><p>' + r[2] + '</p><p>' + r[3] + '</p>' +
+      '<a class="btn" href="#/services/' + best + '">看適合我的「' + SV_CAT[best].zh + '」療程</a>' +
+      '<p class="qz-end">無論選哪一種，我們都希望陪你把身、心、靈，重新 RESET。</p><button type="button" class="qz-again" onclick="qzDraw(0)">再玩一次</button></div>';
+  }
+  el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+  if (i) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth'});
+}
+function qzPick(k) { QZ.sc[k] = (QZ.sc[k] || 0) + 1; qzDraw(QZ.i + 1); }
 function svGo(ix) { var rail = $('svRail'); if (!rail) return; ix = Math.max(0, Math.min(SV_ORDER.length - 1, ix)); var el = rail.children[ix]; rail.scrollTo({left: el.offsetLeft - (rail.clientWidth - el.clientWidth) / 2, behavior: 'smooth'}); SV.i = ix; svList(); }
 document.addEventListener('click', function (ev) {
   if (!ev.target.closest) return;
