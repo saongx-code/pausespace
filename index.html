@@ -147,7 +147,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .mb-form label{font-weight:700;color:#2b1d14;font-size:13px}.mb-form input,.mb-form select{border-color:#cdb39a;background:#fffdf8}
 
 
-.xc .mp{display:inline-block;margin:-4px 0 12px;font-size:14px;color:#a2643f;text-decoration:none}.xc .mp b{font-family:var(--latin);font-size:20px;font-weight:600}
+.xc .mp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:-2px 0 12px;padding:8px 12px;border-radius:12px;background:#fbefe6;font-size:13px;color:#a2643f;text-decoration:none}.xc .mp i{font-style:normal}.xc .mp b{font-family:var(--latin);font-size:20px;font-weight:600}.xc .mp span{margin-left:auto;font-size:12px;text-decoration:underline}
 .pkb{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#fff8ef;border:1px solid #ecd3bd}.pkb small{display:block;font-size:12px;color:#a2643f}.pkb b{font-family:var(--serif);font-size:17px}.pkb .pp{float:right;font-family:var(--latin);font-size:20px;font-weight:600}
 .pkb p{margin:4px 0 8px;font-size:13.5px;color:var(--muted)}.pkb a{font-size:14.5px;font-weight:700;color:#a2643f}
 /* 共享空間 */
@@ -299,7 +299,7 @@ function svc(k) { return B && B.services.filter(function (s) { return s.key === 
 function cat(k) { return B && B.categories.filter(function (c) { return c.key === k; })[0]; }
 // 儲值會員 8 折；「遇島有禮」福利不適用
 function memberPrice(s) { return s.online && s.price && !s.priceNote && s.cat !== 'benefit' ? Math.round(s.price * 0.8) : 0; }
-function memberLine(s) { var m = memberPrice(s); return m ? '<a class="mp" href="#/member">會員價 <b>' + money(m) + '</b></a>' : ''; }
+function memberLine(s) { var m = memberPrice(s); return m ? '<a class="mp" href="#/member"><i>🔑 儲值會員價</i><b>' + money(m) + '</b><span>怎麼成為會員 →</span></a>' : ''; }
 function priceText(s) { return !s.online ? '請先詢問' : s.priceNote ? esc(s.priceNote) : s.price ? money(s.price) : '免費'; }
 
 var NAV = [['services', '預約療癒'], ['space', '共享空間'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '遇島有禮'], ['member', '駐島會員']];
@@ -313,7 +313,7 @@ function page(active, sub, html) {
 function needBoot() { document.body.classList.remove('mbmode'); var r0 = (location.hash || '#/').slice(2).split('/')[0] || 'services'; renderNav(r0 === 'book' || r0 === 'time' || r0 === 'report' ? 'services' : r0 === 'benefits' ? 'gifts' : /^(rent|bar|bar1f)$/.test(r0) ? 'space' : r0); $('app').innerHTML = typeof BOOTFAIL !== 'undefined' && BOOTFAIL ? '<div class="loading">暫時讀不到預約資料。<br><a href="javascript:location.reload()">重新整理</a>，或直接 <a href="https://line.me/R/ti/p/' + LINE_ID + '">LINE 島主</a>。</div>' : '<div class="loading">上島中…</div>'; }
 
 /* ---------- 島上服務（左右滑分類卡＋療程卡） ---------- */
-var SV_ORDER = ['beauty', 'reset', 'soul', 'metime', 'pick'];
+var SV_ORDER = ['beauty', 'reset', 'soul', 'metime'];  // 12/24 島主：島主選配移到儲值會員專區
 var SV_CAT = {
   beauty: {zh: '身', en: 'Beauty', what: '肌膚與身體照護', line: '肌膚與身體照護：臉部護膚、煥膚、局部體刷。'},
   reset: {zh: '心', en: 'RESET', what: '岩盤浴 × 身心放鬆與探索', line: '岩盤浴 × 身心放鬆與探索：從牌卡與精油開始，依您當天的狀態安排按摩或引導。'},
@@ -395,7 +395,7 @@ function vServices(k0) {
     '<h3>靈｜看見生命故事的新視角</h3><p>或許你需要的，是一份靈魂的指引，讓生命重新感到安定。靈的療程，陪你從另一個角度，重新讀懂自己的生命故事。</p>' +
     '<h3>獨享時光｜一段只屬於自己的時間</h3><p>當然，你要的也可能很簡單：真的有一段時間屬於自己，暫時不被外界打擾。</p>' +
     '<p class="sv-poem" style="margin-top:14px!important">無論選哪一種，我們都希望陪你把身、心、靈，重新 RESET。</p></div>' +
-    '<p class="sv-intro">五種照顧，從外到內：<b>身</b>是肌膚與身體照護、<b>心</b>是岩盤浴與身心放鬆、<b>靈</b>是潛意識探索與占讀；只想休息選<b>獨處</b>（岩盤浴、花草精靈浴），日常保養交給<b>島主選配</b>。點一項，展開看療程。</p>' +
+    '<p class="sv-intro">五種照顧，從外到內：<b>身</b>是肌膚與身體照護、<b>心</b>是岩盤浴與身心放鬆、<b>靈</b>是潛意識探索與占讀；只想休息選<b>獨處</b>（岩盤浴、花草精靈浴）。點一項，展開看療程。</p>' +
     mlList(rows) + '<div class="sv-bar" id="svBar"><span>送出後由島主確認</span><a href="#/time">先挑時段<i>↗</i></a></div>');
   if (k0) { var r = document.querySelector('.ml-row.open'); if (r) setTimeout(function () { window.scrollTo({top: r.getBoundingClientRect().top + window.scrollY - 70}); }, 50); }
 }
@@ -818,6 +818,7 @@ function vMember() {
     '<p class="err" id="mlErr" hidden></p><button class="btn" id="mlSend" type="button" style="margin-top:12px">登入</button></div>' +
     '<div class="panel"><h3>第一次來，註冊會員</h3><label for="mjName">姓名</label><input id="mjName" autocomplete="name"><label for="mjPhone">手機</label><input id="mjPhone" inputmode="tel" autocomplete="tel">' +
     '<label for="mjBirth">生日（8 碼，之後用來登入）</label><input id="mjBirth" inputmode="numeric" maxlength="8"><p class="err" id="mjErr" hidden></p><button class="btn coral" id="mjSend" type="button" style="margin-top:12px">註冊並登入</button></div>' +
+    '<div class="panel" style="background:#fbefe6"><div class="eyebrow" style="margin:0 0 4px">Members Only / 儲值會員專屬</div><h3>島主選配｜季度保養</h3><p>先做一次肌膚檢測，島主為你建立個人保養手冊；每一季依你的膚況與季節變化選配保養品，直接寄到你手上。</p><p class="note">儲值會員專屬服務，想了解歡迎 LINE 島主。</p><a class="btn ghost" href="' + lineMsg('我想了解儲值會員的島主選配') + '">LINE 問島主選配</a></div>' +
     '<div class="panel"><h3>儲值方案</h3><ul class="steps"><li>單次儲值滿 NT$10,000：一年內，島上服務、課程與活動享八折</li><li>單次儲值滿 NT$30,000：同上一年八折，另加六個月免費「隨時問事」：期間內不另收費，登入會員頁，把問題寫下送給島主，島主為您抽牌並錄一段語音解說，用官方 LINE 傳給您</li><li>生日當月：服務與療程再打九折（儲值會員先八折、再九折）</li><li>島主新開發的療程，試營運期間會員半價</li><li>儲值本金沒有使用期限；季度保養選配可用儲值金付款，商品不打折</li></ul><p class="note">八折不適用：「遇島有禮」的所有登島福利（INDIBA 體驗、課後福利、100 人精油抓周、Su 美・島計畫）。八折只限儲值會員，岩盤浴套票的優惠以套票內容為準。</p>' +
     '<a class="btn ghost" href="' + lineMsg('我想儲值駐島會員') + '">LINE 詢問儲值</a></div>');
 }
@@ -828,7 +829,7 @@ function drawMe() {
     (m.ask && m.ask.active ? '<div class="panel"><h3>🔮 隨時問事</h3><p class="note" style="margin-top:0">會員期間內免費。把您想問的寫下來送給島主，島主收到後會為您抽牌，一邊錄一段語音解說，再用官方 LINE 傳給您。</p><textarea id="askQ" rows="4" placeholder="例如：最近在考慮換工作，想知道該注意什麼？"></textarea><p class="err" id="askErr" hidden></p><button class="btn coral" id="askSend" type="button" style="margin-top:10px">送出問題給島主</button></div>' : '') +
     '<div class="panel"><h3>儲值與消費明細</h3>' + (m.records.length ? m.records.map(function (x) {
       return '<div class="rec"><div><small>' + esc(x.date) + '</small><b>' + esc(x.item) + '</b>' + (x.detail ? '<small>' + esc(x.detail) + '</small>' : '') + '</div><span class="amt' + (x.amount > 0 ? ' plus' : '') + '">' + (x.amount > 0 ? '+' : '') + money(x.amount) + '</span></div>';
-    }).join('') : '<p class="note">還沒有紀錄。</p>') + '</div>' + '<a class="btn ghost" href="#/change" style="margin:12px 0">改預約時間</a>' + lineBind(m.phone, '課後小卡、預約提醒都傳到我的 LINE', '按下去會打開官方 LINE，訊息已經幫您填好，按「傳送」就完成，只要做一次。', m.lineBound) + '<button class="btn ghost" id="mOut" type="button">登出</button>');
+    }).join('') : '<p class="note">還沒有紀錄。</p>') + '</div>' + (m.balance > 0 ? '<div class="panel" style="background:#fbefe6"><div class="eyebrow" style="margin:0 0 4px">Members Only / 儲值會員專屬</div><h3>島主選配｜季度保養</h3><p>先做一次肌膚檢測，島主為你建立個人保養手冊；每一季依膚況選配保養品寄到你手上。</p><a class="btn ghost" href="' + lineMsg('我想預約島主選配（儲值會員）') + '">LINE 預約島主選配</a></div>' : '') + '<a class="btn ghost" href="#/change" style="margin:12px 0">改預約時間</a>' + lineBind(m.phone, '課後小卡、預約提醒都傳到我的 LINE', '按下去會打開官方 LINE，訊息已經幫您填好，按「傳送」就完成，只要做一次。', m.lineBound) + '<button class="btn ghost" id="mOut" type="button">登出</button>');
 }
 function member(fn, data, err, btn) {
   err.hidden = true; btn.disabled = true;
