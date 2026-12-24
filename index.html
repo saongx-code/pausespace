@@ -256,6 +256,7 @@ var CAT_CHIPS = {beauty: ['身體疲憊', '肌膚狀態', '想變好看'], reset
 var EN = {beauty: 'Beauty・身', reset: 'RESET・心', soul: 'Soul・靈', metime: 'Me Time', pick: 'Skin Care'};
 
 var EVENTS = [
+  {id: 'oil1', dates: ['2027-12-31'], img: 'oil', poster: 'kv/ev_oil.jpg', kind: '課程', tag: '一對一・自己排時間', title: '精油抓周｜一對一', sub: '三堂課，只有你和島主。付款後自己選時間、自己改時間。', when: '三堂：2.5 小時＋2.5 小時＋2 小時，三個月內上完', price: 'NT$6,800', place: 'PAUSE SPACE 島上', who: '島主項項', body: '<p>和團體班一樣的內容，改成一對一，節奏完全跟著你。</p><p><b>第 1 堂｜回到自己</b>　輕斷食 × 植物 × 氣味<br><b>第 2 堂｜走近一個人</b>　精油抓周 × 提問 × 傾聽<br><b>第 3 堂｜帶回生活</b>　實際為一個人抓周</p>', cta: ['看課程、選時間', ''], href: '#/course/oil'},
   {id: 'love1206', dates: ['2026-12-06'], poster: 'kv/ev_love1206.jpg', wide: 'kv/ev_love1206_w.jpg', kind: '課程', tag: '分享課・限 15 位', title: '冬季戀歌｜你的第 2 桶金', sub: '有技術，是你的本事；被看見，才有機會變成生意。從占卜體驗到個人品牌，讓專業找到自己的市場。', when: '12/6（日）14:00–16:00', price: 'NT$500／人', place: '空白空拍｜台北市大安區瑞安街 180 巷 3 號', cap: '限 15 位', who: '情感教練 Chris Chen × 城市薩滿 島主項項 × 自媒體數據分析師 羊大', fit: ['對占卜、精油、情感話題好奇', '想找一個可以變現的副業', '想學自媒體行銷'],
     body: '<p>有一身好本事，卻不知道怎麼讓更多人看見？<br>這個冬天，我們邀請三位不同領域的講師，帶你從體驗、技術到行銷，探索怎麼把自己的專業變成一門生意。<br>不只教你占卜，更帶你思考怎麼把專業經營成自己的品牌。</p><p style="overflow:hidden"><img src="kv/chris.jpg" alt="" style="float:right;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 0 6px 10px"><b>塔羅｜情感教練 Chris Chen</b><br>用 10 張塔羅牌，談占卜與情感。<br>用陪伴、同理與呵護，守護女孩們迷茫的時刻。</p><p style="overflow:hidden"><img src="kv/xiangxiang.jpg" alt="" style="float:right;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 0 6px 10px"><b>精油｜城市薩滿 島主項項</b><br>三支精油，點亮你的自信與魅力。<br>聽見你內在的委屈與內耗，看見你外在的堅強與疲憊，陪你找回靈魂的平衡。</p><p style="overflow:hidden"><img src="kv/yangda.jpg" alt="" style="float:right;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 0 6px 10px"><b>看見｜自媒體數據分析師 羊大</b><br>從被看見、被喜歡、被信任，到被需要。<br>讓你的專業不只是一門技術，更能成為一門生意。</p><p class="note">名額 15 位，額滿就關閉。</p>', cta: ['我要報名', ''], href: '#/join/love1206', tags: ['#占卜創業', '#個人品牌', '#自媒體行銷', '#技術變現', '#教練陪跑', '#斜槓創業']},
   {id: 'oil', dates: ['2026-11-18'], img: 'oil', poster: 'kv/ev_oil.jpg', kind: '課程', tag: '每班 12 人', title: '精油抓周｜READ THE AIR', sub: '從對面，坐到旁邊。一堂結合植物、氣味、輕斷食與走心溝通的課程，連續兩晚、共 5 小時。', when: '11/18（三）＋11/19（四）19:00–21:30（連續兩晚，共 5 小時）', price: '單人 NT$6,800・雙人同行 NT$6,000／人（不需另購精油；學員可用 5.5 折加購）', place: 'PAUSE SPACE 島上', cap: '每班 12 人', who: '島主項項', fit: ['想更懂身邊的人', '對精油好奇', '想讓關心更走心'],
@@ -310,7 +311,7 @@ function memberPrice(s) { return s.online && s.price && !s.priceNote && s.cat !=
 // 島主 12/24：每一項都並排兩個價格——一般價｜儲值會員價（不用另外的徽章）
 function priceDuo(s) { var m = memberPrice(s); return m ? '<div class="pd"><div><small>一般價</small><b>' + priceText(s) + '</b></div><a href="#/member"><small>儲值會員價</small><b>' + money(m) + '</b></a></div>' : '<div class="pr">' + priceText(s) + '</div>'; }
 function memberLine(s) { var m = memberPrice(s); return m ? '<a class="mp" href="#/member"><i>🔑 儲值會員價</i><b>' + money(m) + '</b><span>怎麼成為會員 →</span></a>' : ''; }
-function priceText(s) { return !s.online ? '請先詢問' : s.priceNote ? esc(s.priceNote) : s.price ? money(s.price) : '免費'; }
+function priceText(s) { if (s.course) return '已含在課程費用'; return !s.online ? '請先詢問' : s.priceNote ? esc(s.priceNote) : s.price ? money(s.price) : '免費'; }
 
 var NAV = [['services', '預約療癒'], ['space', '空間租借'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['creations', '項嶼製物'], ['gifts', '島民福利'], ['member', '駐島會員']];
 function renderNav(active) {
@@ -593,7 +594,7 @@ function vPkg(a) {
   api('pkgPlans', []).then(function (r) {
     var b = $('pkBox'); if (!b) return;
     if (PK.order) return pkDone(r);
-    r.plans = r.plans.filter(function (x) { return !x.member && !x.reading && (!a || x.id === a); }); // 從療程卡點進來，只看那一個套票
+    r.plans = r.plans.filter(function (x) { return a ? x.id === a : (!x.member && !x.reading && !x.course); }); // 從療程卡點進來，只看那一個套票
     if (!r.plans.length) { b.innerHTML = '<p class="note">目前請直接 LINE 島主。</p>'; return; }
     if (!PK.plan || !r.plans.some(function (x) { return x.id === PK.plan; })) PK.plan = r.plans[0].id;
     b.innerHTML = '<div class="panel">' + r.plans.map(function (x) { return '<label class="jn-o"><input type="radio" name="pkP" value="' + x.id + '"' + (x.id === PK.plan ? ' checked' : '') + '><span><b>' + esc(pkName(x.name)) + '｜NT$' + x.price.toLocaleString() + '</b><br><small>' + esc(x.desc) + '</small></span></label>'; }).join('') +
@@ -807,6 +808,27 @@ var CREATIONS = [
   {ic: '🌿', name: '除障包', en: 'Clearing Pouch', story: '新的開始之前，先把卡住的東西清一清。放在包包、枕邊或門口，陪你走過轉換的時期。', note: '島主依季節調配'},
   {ic: '🎨', name: '能量繪', en: 'Energy Painting', story: '島主為你畫的一幅畫。從顏色裡，看見此刻的自己。', note: '可訂製・依個人狀態創作'}
 ];
+// 🎓 一對一課程（島主 12/24）：買課 → 自己選三堂時間 → 要改自己改，不用經過島主
+var CO = {phone: ''};
+function vCourse() {
+  var ss = [['oilc1', '第 1 堂｜回到自己', '2.5 小時', '輕斷食 × 植物 × 氣味'], ['oilc2', '第 2 堂｜走近一個人', '2.5 小時', '精油抓周 × 提問 × 傾聽'], ['oilc3', '第 3 堂｜帶回生活', '2 小時', '實際為一個人抓周，島主陪你收尾']];
+  page('events', 'ACADEMY', '<a class="back" href="#/academy">← 島日選課</a><div class="eyebrow">One on One / 一對一課程</div><h1>精油抓周｜一對一</h1>' +
+    '<p class="lead">三堂課，只有你和島主。時間你自己選，臨時有事也自己改，不用等誰回覆。</p>' +
+    '<div class="xc"><div class="no">三堂課</div>' + ss.map(function (x) { return '<div class="sp-pr"><span><b>' + x[1] + '</b><br><small class="note">' + x[3] + '</small></span><b>' + x[2] + '</b></div>'; }).join('') + '</div>' +
+    '<div class="xc" style="margin-top:12px"><div class="no">怎麼上課</div><ul class="steps" style="margin:6px 0 0"><li>購買課程、匯款回報末五碼</li><li>島主確認款項後，LINE 會收到開通通知</li><li>回到這一頁，輸入手機，自己選三堂的時間（三個月內上完）</li><li>要改時間，按那一堂的「改時間」，系統直接幫你改好</li></ul></div>' +
+    '<a class="btn coral" style="margin-top:14px" href="#/pkg/oil1on1">購買課程</a>' +
+    '<div class="stu" style="margin-top:22px"><div class="eyebrow" style="margin:0 0 4px">Students / 已開通的學員</div><h2>選我的上課時間</h2><p>輸入購買時的手機號碼。</p><div class="r"><input id="coPh" inputmode="tel" placeholder="手機號碼" value="' + esc(CO.phone || (ME && ME.phone) || '') + '"><button class="btn" type="button" onclick="coLoad()">查看</button></div><p class="err" id="coErr" hidden></p><div id="coL"></div></div>');
+  window.__CS = ss;
+  if (CO.phone || (ME && ME.phone)) coLoad();
+}
+function coLoad() {
+  var ph = $('coPh').value.trim(), err = $('coErr'), L = $('coL'); CO.phone = ph; err.hidden = true; L.innerHTML = '<p class="note">查詢中…</p>';
+  api('courseMine', [ph]).then(function (r) {
+    if (!r.ok) { L.innerHTML = ''; err.hidden = false; err.textContent = r.error; return; }
+    L.innerHTML = '<h3>' + esc(r.name) + '，你的三堂課</h3>' + window.__CS.map(function (x, i) { var b = r.s[i];
+      return '<div class="stf"><span><b>' + x[1] + '</b><br><small>' + (b ? '📅 ' + esc(b.label) : '還沒選時間') + '</small></span><span>' + (b ? '<a href="#/change/' + encodeURIComponent(b.code) + '">改時間</a>' : '<a href="#/book/' + x[0] + '">選時間</a>') + '</span></div>'; }).join('');
+  }).catch(function () { L.innerHTML = ''; err.hidden = false; err.textContent = '連線失敗，請再試一次。'; });
+}
 function vCreations() {
   page('creations', 'CREATIONS', '<div class="eyebrow">Creations / 項嶼製物</div><h1>項嶼製物</h1><p class="lead">島主親手做的能量小物。每一件都是小批量手作，做完就沒有了。</p>' +
     '<div class="cr3">' + CREATIONS.map(function (c) { return '<div class="crx"><div class="ci">' + c.ic + '</div><small>' + c.en + '</small><h3>' + c.name + '</h3><p>' + c.story + '</p><p class="note">' + c.note + '</p><div class="cp"><span>價格</span><b>即將公布</b></div><a class="btn coral" href="' + lineMsg('我想預訂項嶼製物「' + c.name + '」') + '">LINE 預訂</a></div>'; }).join('') + '</div>' +
@@ -1114,6 +1136,7 @@ function route() {
   if (r === 'space' || r === 'rent' || r === 'bar') return vSpace(); // 舊的沐吧、租借連結都帶到共享空間
   if (r === 'festivals' || r === 'academy') { EV.f = r === 'festivals' ? '嶼祭' : '課程'; return vEvents(); }  // 官方 LINE 圖文選單（12/24）
   if (r === 'creations') return vCreations();
+  if (r === 'course') return vCourse(a);
   if (r === 'events') return a ? vEvent(a) : vEvents();
   if (!B) { needBoot(); return; }
   if (r === 'services') return a ? vCategory(a) : vServices();
