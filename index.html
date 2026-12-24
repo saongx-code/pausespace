@@ -224,6 +224,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .pd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.pd>*{border-radius:12px;padding:8px 12px;text-decoration:none;color:inherit;background:#f7f3ec}.pd a{background:#fbefe6;color:#a2643f}.pd small{display:block;font-size:12px;opacity:.8}.pd b{font-family:var(--latin);font-size:21px;font-weight:600}
 .stu{background:#17332f;color:#f4efe6;border-radius:22px;padding:20px 18px;margin:24px 0 0}.stu h2{color:#f4efe6;font-family:var(--serif);margin:0 0 6px}.stu .eyebrow{color:#e8b48f}.stu .r{display:flex;gap:8px}.stu input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:0}.stu .btn{background:#e8b48f;color:#17332f;margin:0}.stu h3{margin:16px 0 6px;font-family:var(--serif)}.stf{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(244,239,230,.2);font-size:15px}.stf a{color:#e8b48f;white-space:nowrap}
 .cr3{display:grid;gap:14px}.crx{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 18px}.crx .ci{font-size:42px;width:72px;height:72px;border-radius:50%;background:#f7f3ec;display:flex;align-items:center;justify-content:center;margin:0 0 10px}.crx small{font-family:var(--latin);letter-spacing:.15em;color:#a2643f}.crx h3{font-family:var(--serif);font-size:22px;margin:2px 0 8px}.crx p{line-height:1.8;margin:0 0 6px}.cp{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;margin:8px 0}.cp b{font-size:16px}
+.sp-map{width:100%;aspect-ratio:4/3;border:0;border-radius:14px;margin:0 0 10px;display:block}
 </style>
 </head>
 <body>
@@ -578,7 +579,7 @@ function vSpace() {
     '<h2>怎麼租</h2><div class="panel"><ul class="steps" style="margin-top:0"><li>選空間、日期和時段，填好資料送出</li><li>12 小時內匯訂金 NT$400，並回報帳號末五碼；整天包場的訂金是一半</li><li>島主核對後，用官方 LINE 通知您租借成立</li></ul>' +
     '<p style="margin:8px 0 0"><b>按小時租滿 3 小時，整筆 8 折。</b><br><span class="note">開放時間 09:00–22:00，可以預約 30 天內的時段。</span></p></div>' +
     '<h2>使用規範</h2><div class="panel"><ul class="steps" style="margin:0"><li>全館禁菸，全程請輕聲細語</li><li>可以帶輕食飲料，離場前把垃圾帶走；不能明火烹煮</li><li>寵物請先詢問</li><li>超時每 30 分鐘，加收半小時的費用</li><li>離場前桌椅歸位；二樓用過的毛巾放進回收籃</li><li>72 小時前取消，全額退訂金；72 小時內不退訂金，可以改期一次</li></ul></div>' +
-    '<h2>怎麼來</h2><div class="panel"><a target="_blank" rel="noopener" href="' + SP_MAP + '"><b>台北市大安區瑞安街 180 巷 3 號</b></a><ul class="steps" style="margin-bottom:0"><li>捷運科技大樓站步行約 6 分鐘、大安站約 8 分鐘</li><li>停車：Times 瑞安街第二停車場（步行 2 分鐘）、大安高工地下停車場（步行約 6 分鐘）</li></ul></div>' +
+    '<h2>怎麼來</h2><div class="panel"><iframe class="sp-map" loading="lazy" title="PAUSE SPACE 地圖" src="https://www.google.com/maps?q=' + encodeURIComponent('PAUSE SPACE 台北市大安區瑞安街180巷3號') + '&output=embed"></iframe><a target="_blank" rel="noopener" href="' + SP_MAP + '"><b>台北市大安區瑞安街 180 巷 3 號</b></a><ul class="steps" style="margin-bottom:0"><li>捷運科技大樓站步行約 6 分鐘、大安站約 8 分鐘</li><li>停車：Times 瑞安街第二停車場（步行 2 分鐘）、大安高工地下停車場（步行約 6 分鐘）</li></ul></div>' +
     apply + '<a class="btn ghost" style="margin-top:8px" href="' + lineMsg('我想詢問空間租借') + '">先 LINE 問島主</a></div>');
 }
 // 🎫 買套票：選方案 → 填資料 → 匯款資訊 → 回報末五碼（島主確認後開通，LINE 通知）
