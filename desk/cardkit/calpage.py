@@ -35,21 +35,23 @@ def render(day):
   im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
   d.rectangle((48, 48, W - 48, H - 48), outline=(120, 136, 127), width=2)
   yr = ''.join(NUM[int(c)] for c in str(day.year))
-  # 島主 12/25：主角是「宜」和「忌」，日期是配角
-  jq = l.getJieQi(); lun = '農曆' + l.getMonthInChinese().translate(T2) + '月' + l.getDayInChinese() + (('・' + jq.translate(T2)) if jq else (('・' + moon(l.getDay())) if moon(l.getDay()) else ''))
-  ctext(d, yr + '年　' + l.getYearInGanZhi().translate(T2) + '年【' + l.getYearShengXiao().translate(T2) + '年】', 120, SER(30), MU, 6)
-  ctext(d, day.strftime('%Y.%m.%d ') + WKE[day.weekday()] + '　' + str(day.month) + '月' + str(day.day) + '日 星期' + WK[day.weekday()], 172, SAN(28), MU, 1)
-  ctext(d, lun, 216, SAN(26), MU, 2)
-  # 宜：超大單字＋一句
-  f = SER(330); bb = d.textbbox((0, 0), '宜', font=f); d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], 300 - bb[1]), '宜', font=f, fill=FG)
-  y = h[0]; fs = 92 if len(y) <= 6 else 80 if len(y) <= 8 else 66
-  ctext(d, y, 680, SER(fs), FG, 12)
-  d.line((330, 850, W - 330, 850), fill=(150, 162, 154), width=2)
-  # 忌：大字（杏色）
-  f = SER(200); bb = d.textbbox((0, 0), '忌', font=f); d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], 910 - bb[1]), '忌', font=f, fill=AC)
-  ctext(d, h[1], 1150, SER(64), AC, 10)
-  ctext(d, '「' + h[2] + '」', 1290, SAN(26), MU, 1)
-  ctext(d, 'PAUSE SPACE  空白空拍', 1340, SAN(22), (140, 156, 147), 3)
+  # 島主 12/25：完全照範例版面，只留一個重點——正中間超大的「宜」（範例的「6」位置）
+  jq = l.getJieQi(); mn = moon(l.getDay())
+  ctext(d, yr + '年　' + l.getYearInGanZhi().translate(T2) + '年【' + l.getYearShengXiao().translate(T2) + '年】', 150, SER(36), FG, 8)
+  left = l.getMonthInChinese().translate(T2) + '月' + l.getDayInChinese() + ((' ' + jq.translate(T2)) if jq else ((' ' + mn) if mn else ''))
+  vtext(d, left, 175, 360, SER(38), MU, 4)
+  cm = '十一' if day.month == 11 else '十二' if day.month == 12 else '十' if day.month == 10 else '〇一二三四五六七八九'[day.month]
+  dd = day.day; cd = ('二十' if dd == 20 else '廿' + '〇一二三四五六七八九'[dd - 20]) if 20 <= dd < 30 else ('三十' if dd == 30 else '三十一' if dd == 31 else ('十' + ('' if dd == 10 else '〇一二三四五六七八九'[dd - 10])) if dd >= 10 else '〇一二三四五六七八九'[dd])
+  vtext(d, cm + '月' + cd + '日 星期' + WK[day.weekday()], W - 175, 360, SER(38), MU, 4)
+  f = SER(400); bb = d.textbbox((0, 0), '宜', font=f); d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], 380 - bb[1]), '宜', font=f, fill=FG)
+  ctext(d, day.strftime('%Y.%m.%d ') + WKE[day.weekday()], 870, SAN(32, 250), MU, 1)
+  d.line((260, 960, W - 260, 960), fill=(150, 162, 154), width=2)
+  y = h[0]; ctext(d, y, 1010, SER(64 if len(y) <= 7 else 56), FG, 10)
+  f2 = SER(32); t2 = '忌　' + h[1]; w2 = d.textlength(t2, font=f2) + 3 * len(t2)
+  x0 = (W - (110 + 36 + w2)) / 2; d.rectangle((x0, 1150, x0 + 110, 1166), fill=AC)
+  x = x0 + 146
+  for c in t2: d.text((x, 1136), c, font=f2, fill=AC); x += d.textlength(c, font=f2) + 3
+  ctext(d, 'PAUSE SPACE  空白空拍', 1290, SAN(22), (140, 156, 147), 4)
   return im, idx
 if __name__ == '__main__':
   start = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
