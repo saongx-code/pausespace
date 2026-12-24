@@ -7,6 +7,7 @@
 - 風格：極簡、日系底片、大量天空或牆面留白、淡淡的低彩度、自然光、安靜。**畫面裡沒有人臉、沒有文字。**
 - 顏色：島主給的兩個顏色，**淺的那個當照片主色調**（天空、牆面），**深的那個當手寫標題和下方小字的墨色**；沒給就用淡天藍＋墨綠。
 - 產圖：Canva generate-image（PORTRAIT_3_4，一張最多生 2 次）→ create-design 放成只有這張照片的一頁 → export jpg（拿到高解析）。
+- **下載不到 Canva 匯出網址時（12/24 文心那次就是）**：不要留空交差。把匯出網址寫進案件資料夾的 卡片排版.json 的 `photoUrl`，後台每小時會代抓存成同資料夾的「照片.jpg」；下一輪用 Google Drive download_file_content 拿 照片.jpg → 跑 zine.py → 用 create_file 把「占卜卡.png」傳回案件資料夾、share_file 開「知道連結的人可檢視」→ 草稿.json 填 cardId、card（https://drive.google.com/thumbnail?id=ID&sz=w1200）、cardView。
 - 提示詞範本：「Minimal Japanese film photography, soft pale ＿＿ (淺色) tone, ＿＿(意象), airy, quiet, lots of empty space, muted desaturated colors, natural daylight, high key, no people, no text, no watermark」。
 
 ## 版面：用免費排版工具，不用 Canva 排字

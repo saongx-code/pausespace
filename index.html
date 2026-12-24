@@ -834,7 +834,7 @@ function coLoad() {
 }
 function vCreations() {
   page('creations', 'CREATIONS', '<div class="eyebrow">Creations / 項嶼製物</div><h1>項嶼製物</h1><p class="lead">島主親手做的能量小物。每一件都是小批量手作，做完就沒有了。</p>' +
-    '<div class="cr3">' + CREATIONS.map(function (c) { return '<div class="crx"><div class="ci">' + c.ic + '</div><small>' + c.en + '</small><h3>' + c.name + '</h3><p>' + c.story + '</p><p class="note">' + c.note + '</p><div class="cp"><span>價格</span><b>即將公布</b></div><a class="btn coral" href="' + lineMsg('我想預訂項嶼製物「' + c.name + '」') + '">LINE 預訂</a></div>'; }).join('') + '</div>' +
+    '<div class="cr3">' + CREATIONS.map(function (c) { return '<div class="crx"><div class="ci">' + c.ic + '</div><small>' + c.en + '</small><h3>' + c.name + '</h3><p>' + c.story + '</p><p class="note">' + c.note + '</p><div class="cp"><span>Coming soon</span><b>即將上架</b></div><a class="btn ghost" href="' + lineMsg('項嶼製物「' + c.name + '」上架時通知我') + '">上架時通知我</a></div>'; }).join('') + '</div>' +
     '<p class="note" style="margin-top:14px">儲值駐島島民購買享 8 折。數量有限，以島主 LINE 回覆為準。</p>');
 }
 function vEvents() {
