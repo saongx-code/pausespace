@@ -147,7 +147,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .mb-form label{font-weight:700;color:#2b1d14;font-size:13px}.mb-form input,.mb-form select{border-color:#cdb39a;background:#fffdf8}
 
 
-.xc .mp{display:inline-block;margin:-4px 0 12px;font-size:14px;color:#a2643f;text-decoration:none}.xc .mp b{font-family:var(--latin);font-size:20px;font-weight:600}
+.xc .mp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:-2px 0 12px;padding:8px 12px;border-radius:12px;background:#fbefe6;font-size:13px;color:#a2643f;text-decoration:none}.xc .mp i{font-style:normal}.xc .mp b{font-family:var(--latin);font-size:20px;font-weight:600}.xc .mp span{margin-left:auto;font-size:12px;text-decoration:underline}
 .pkb{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#fff8ef;border:1px solid #ecd3bd}.pkb small{display:block;font-size:12px;color:#a2643f}.pkb b{font-family:var(--serif);font-size:17px}.pkb .pp{float:right;font-family:var(--latin);font-size:20px;font-weight:600}
 .pkb p{margin:4px 0 8px;font-size:13.5px;color:var(--muted)}.pkb a{font-size:14.5px;font-weight:700;color:#a2643f}
 /* 共享空間 */
@@ -219,6 +219,9 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .ml-art.wide{max-width:560px;aspect-ratio:16/9}.ml-art img{width:100%;height:100%;object-fit:cover;display:block}
 .ml-card .ds{margin:14px 2px 12px;line-height:1.8}.ml-card .btn{display:block;max-width:420px;margin:0 auto}
 .ml-card .xc{margin-top:12px}.ml .tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.ml .tg span{font-size:12px;border:1px solid #b9c7c1;border-radius:999px;padding:1px 9px;background:#fbfaf6}
+.sv-why{background:#f7f3ec;border-radius:20px;padding:22px 20px;margin:6px 0 22px;line-height:1.85}.sv-why h2{font-family:var(--serif);font-size:22px;margin:0 0 12px;line-height:1.4}.sv-why h3{font-family:var(--serif);font-size:17px;margin:18px 0 4px;color:var(--deep,#17332f)}.sv-why p{margin:0 0 8px}.sv-poem{font-family:var(--serif);font-size:17px;margin:0 0 6px!important}
+.qz{background:#17332f;color:#f4efe6;border-radius:22px;padding:22px 20px;margin:0 0 8px;min-height:330px}.qz.in{animation:qzIn .45s ease}@keyframes qzIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.qz-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;opacity:.75;margin-bottom:14px}.qz-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(244,239,230,.25);margin-left:6px}.qz-dots i.on{background:#e8b48f}.qz-lead{font-family:var(--serif);font-size:19px;line-height:1.7;margin:0 0 16px}.qz-lead small{display:block;font-size:13px;opacity:.7;font-family:inherit}.qz h3{font-family:var(--serif);font-size:20px;margin:0 0 14px;line-height:1.5}.qz button{display:block;width:100%;text-align:left;background:rgba(244,239,230,.08);color:inherit;border:1px solid rgba(244,239,230,.22);border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:16px;cursor:pointer}.qz button:active{background:rgba(232,180,143,.3)}.qz-res small{font-family:var(--serif);font-size:44px;color:#e8b48f;display:block;line-height:1}.qz-res p{line-height:1.85;opacity:.92}.qz-res .btn{display:block;text-align:center;margin:16px 0 6px;background:#e8b48f;color:#17332f}.qz-end{font-family:var(--serif);font-size:15px;opacity:.8;text-align:center}.qz .qz-again{text-align:center;background:none;border:0;text-decoration:underline;opacity:.7;font-size:14px}
+.tier{display:grid;gap:10px;margin:4px 0 14px}.tr{border-radius:18px;padding:16px 18px;line-height:1.7}.tr small{font-family:var(--serif);font-size:13px;letter-spacing:.15em;opacity:.7;display:block}.tr b{font-size:18px;display:block;margin:2px 0 4px}.tr p{margin:0 0 6px;font-size:15px}.tr a{font-size:14px;color:inherit}.t0{background:#f1eee8;color:#5d5a53}.t1{background:#e7efe9;color:#17332f}.t2{background:#17332f;color:#f4efe6}.t2 a{color:#e8b48f}.myrec{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:#fbefe6;border-radius:16px;padding:14px 18px;text-decoration:none;color:#5b3a24}.myrec b{font-size:17px}.myrec span{font-size:13px;flex:1 1 100%;opacity:.8}.myrec i{position:absolute;right:28px}
 </style>
 </head>
 <body>
@@ -275,11 +278,12 @@ var EVENTS = [
   {id: 'heal', tags: ['#療癒師創業', '#個人品牌'], off: true, img: 'heal', kind: '課程', tag: '籌備中', title: 'Reset no.3｜Heal 癒', sub: '療癒師創業陪跑。療癒服務、個人定位、創業準備。', body: '<p>陪跑內容、期間與參與方式將另行公告，目前尚未開放報名。</p>', cta: ['想先收到開課通知', '我想收到 Heal 癒 課程的開課通知']}
 ];
 var GIFTS = [
-  {id: 'liunian', tags: ['#讀流年', '#牌卡占讀', '#歲末限定', '#年度回顧'], img: 'soul', price: 'NT$600', len: '60 分鐘', who: '歲末限定 12/1–1/30', fit: ['想回頭看看這一年', '想知道下一年該往哪裡去', '年底想送自己一份禮物'], tag: '歲末年終感恩慶・12/1–1/30', title: '歲末年終感恩慶｜讀流年', sub: '一年要結束了，看看走過的這一年，也看看下一年要往哪裡去。', body: '<p><b>讀流年｜60 分鐘｜NT$600</b></p><p>歲末限定，只開放 12/1–1/30 預約。預約時全額預付 NT$600（轉帳）。</p>', svc: 'liunian'},
-  {id: 'oil', tags: ['#精油抓周', '#免費體驗', '#抓周卡'], img: 'oil', price: '免費（現場點一杯飲料）', who: '名額由島主確認', fit: ['想聊聊此刻的自己', '對精油好奇'], tag: '免費體驗招募', title: '100 人精油抓周', sub: '讓直覺帶路，從聞香與選擇裡，聊聊此刻的自己。這不是 SPA 療程，是一場小小的氣味占卜。', body: '<p>體驗免費，現場只需點一杯飲料｜名額由島主確認</p><p>不用先想好答案，帶著此刻的自己來。</p><p class="note">直覺選香 → 感受與分享 → 整理這次的發現</p>', svc: 'oil'},
-  {id: 'indiba', tags: ['#INDIBA', '#溫熱放鬆', '#初次體驗'], img: 'indiba', price: 'NT$999／次（腿部左右各一次，共 2 次）', len: '10 分鐘／次', fit: ['第一次接觸 INDIBA', '肩頸或腰臀緊繃', '想先試試溫熱感'], tag: '體驗', title: 'INDIBA 體驗｜局部放鬆 10 分鐘', sub: '第一次接觸 INDIBA？先用 10 分鐘，在肩頸、腰臀或腿部感受它的溫熱感。喜歡的話，島主會為您安排完整療程：深層睡眠、臉部保養，或局部溶脂雕塑，細節可在官方 LINE 詢問。', body: '<p>10 分鐘／次｜NT$999／次（腿部左右各一次，共 2 次）</p><p class="note">確認當日狀況 → 依您選的部位操作 → 感受確認，介紹適合您的完整療程。懷孕、體內有金屬植入物或心律調節器，預約時請先告知島主。</p>', svc: 'indiba'},
-  {id: 'sumei', tags: ['#肌膚檢測', '#護膚體驗', '#公益體驗'], img: 'sumei', poster: 'kv/gift_sumei.jpg', price: '肌膚檢測 NT$200・護膚體驗 NT$399', fit: ['每天都在保養，卻不確定適不適合', '想認識自己的肌膚', '想先輕鬆體驗護膚'], tag: '肌膚公益體驗・開放預約', title: 'Su 美・島計畫', sub: '每天都在保養，您真的了解自己的皮膚嗎？從一次肌膚檢測或護膚體驗開始，認識自己的肌膚，把適合的照顧帶回生活。', body: '<p><b>肌膚檢測｜NT$200</b><br>了解您目前的膚況與保養習慣，帶走您的肌膚檢測單。</p><p><b>護膚體驗｜NT$399</b><br>肌膚檢測 → SPA 護膚體驗 → 整理適合您的保養建議。</p><p class="note">加入官方 LINE，了解活動、預約體驗。</p>', svc: 'sumei'},
-  {id: 'mens', tags: ['#學員限定', '#岩盤浴', '#男士護膚'], img: 'perk', price: '學員價 NT$1,000', len: '90 分鐘', who: '上過島主課程的學員', fit: ['剛上完島主的課', '想把課堂學的真的做在自己身上'], cta: ['看島主的課程', '#/events'], tag: '島主課程學員限定', title: '課後福利｜岩盤浴＋皮膚管理', sub: '上過島主任何一堂課的專屬福利：岩盤浴加 NT$100，就能多做一次皮膚管理。', body: '<p><b>岩盤浴＋皮膚管理｜90 分鐘｜學員價 NT$1,000</b></p><ul class="steps"><li>上完課，官方 LINE 會傳給您專屬預約連結</li><li>點連結選時間</li><li>來島上：先泡岩盤浴，再做皮膚管理</li></ul><p class="note">限上過島主課程的學員，一人一次。還沒加官方 LINE 的話，記得先加，才收得到連結。</p>', svc: 'mens'}
+  {id: 'season', tags: ['#換季養膚', '#岩盤浴', '#島民福利'], img: 'metime', price: '岩盤浴價＋NT$100', len: '依岩盤浴時段', who: '綁定官方 LINE 的島民', lv: 1, fit: ['天冷皮膚又乾又癢', '想順便把換季保養做起來'], tag: '換季限定', title: '換季養膚｜岩盤浴＋100', sub: '天冷了，泡完岩盤浴、毛孔打開的時候，順手把換季保養做進去。', body: '<p>預約岩盤浴時加 NT$100，就能多一段換季養膚照護。島主依您當下的膚況調整，冬天補水、換季穩定。</p><p class="note">限綁定官方 LINE 的島民，預約時跟島主說「換季養膚」即可。</p>'},
+  {id: 'liunian', tags: ['#讀流年', '#牌卡占讀', '#歲末限定', '#年度回顧'], lv: 1, img: 'soul', price: 'NT$600', len: '60 分鐘', who: '歲末限定 12/1–1/30', fit: ['想回頭看看這一年', '想知道下一年該往哪裡去', '年底想送自己一份禮物'], tag: '歲末年終感恩慶・12/1–1/30', title: '歲末年終感恩慶｜讀流年', sub: '一年要結束了，看看走過的這一年，也看看下一年要往哪裡去。', body: '<p><b>讀流年｜60 分鐘｜NT$600</b></p><p>歲末限定，只開放 12/1–1/30 預約。預約時全額預付 NT$600（轉帳）。</p>', svc: 'liunian'},
+  {id: 'oil', tags: ['#精油抓周', '#免費體驗', '#抓周卡'], lv: 1, img: 'oil', price: '免費（現場點一杯飲料）', who: '名額由島主確認', fit: ['想聊聊此刻的自己', '對精油好奇'], tag: '免費體驗招募', title: '100 人精油抓周', sub: '讓直覺帶路，從聞香與選擇裡，聊聊此刻的自己。這不是 SPA 療程，是一場小小的氣味占卜。', body: '<p>體驗免費，現場只需點一杯飲料｜名額由島主確認</p><p>不用先想好答案，帶著此刻的自己來。</p><p class="note">直覺選香 → 感受與分享 → 整理這次的發現</p>', svc: 'oil'},
+  {id: 'indiba', tags: ['#INDIBA', '#溫熱放鬆', '#初次體驗'], lv: 1, img: 'indiba', price: 'NT$999／次（腿部左右各一次，共 2 次）', len: '10 分鐘／次', fit: ['第一次接觸 INDIBA', '肩頸或腰臀緊繃', '想先試試溫熱感'], tag: '體驗', title: 'INDIBA 體驗｜局部放鬆 10 分鐘', sub: '第一次接觸 INDIBA？先用 10 分鐘，在肩頸、腰臀或腿部感受它的溫熱感。喜歡的話，島主會為您安排完整療程：深層睡眠、臉部保養，或局部溶脂雕塑，細節可在官方 LINE 詢問。', body: '<p>10 分鐘／次｜NT$999／次（腿部左右各一次，共 2 次）</p><p class="note">確認當日狀況 → 依您選的部位操作 → 感受確認，介紹適合您的完整療程。懷孕、體內有金屬植入物或心律調節器，預約時請先告知島主。</p>', svc: 'indiba'},
+  {id: 'sumei', tags: ['#肌膚檢測', '#護膚體驗', '#公益體驗'], lv: 1, img: 'sumei', poster: 'kv/gift_sumei.jpg', price: '肌膚檢測 NT$200・護膚體驗 NT$399', fit: ['每天都在保養，卻不確定適不適合', '想認識自己的肌膚', '想先輕鬆體驗護膚'], tag: '肌膚公益體驗・開放預約', title: 'Su 美・島計畫', sub: '每天都在保養，您真的了解自己的皮膚嗎？從一次肌膚檢測或護膚體驗開始，認識自己的肌膚，把適合的照顧帶回生活。', body: '<p><b>肌膚檢測｜NT$200</b><br>了解您目前的膚況與保養習慣，帶走您的肌膚檢測單。</p><p><b>護膚體驗｜NT$399</b><br>肌膚檢測 → SPA 護膚體驗 → 整理適合您的保養建議。</p><p class="note">加入官方 LINE，了解活動、預約體驗。</p>', svc: 'sumei'},
+  {id: 'mens', tags: ['#學員限定', '#岩盤浴', '#男士護膚'], lv: 1, img: 'perk', price: '學員價 NT$1,000', len: '90 分鐘', who: '上過島主課程的學員', fit: ['剛上完島主的課', '想把課堂學的真的做在自己身上'], cta: ['看島主的課程', '#/events'], tag: '島主課程學員限定', title: '課後福利｜岩盤浴＋皮膚管理', sub: '上過島主任何一堂課的專屬福利：岩盤浴加 NT$100，就能多做一次皮膚管理。', body: '<p><b>岩盤浴＋皮膚管理｜90 分鐘｜學員價 NT$1,000</b></p><ul class="steps"><li>上完課，官方 LINE 會傳給您專屬預約連結</li><li>點連結選時間</li><li>來島上：先泡岩盤浴，再做皮膚管理</li></ul><p class="note">限上過島主課程的學員，一人一次。還沒加官方 LINE 的話，記得先加，才收得到連結。</p>', svc: 'mens'}
 ];
 /* ---------- 共用 ---------- */
 var BOOTFAIL = false, B = null, ST = {}, $ = function (id) { return document.getElementById(id); };
@@ -303,10 +307,10 @@ function svc(k) { return B && B.services.filter(function (s) { return s.key === 
 function cat(k) { return B && B.categories.filter(function (c) { return c.key === k; })[0]; }
 // 儲值會員 8 折；「遇島有禮」福利不適用
 function memberPrice(s) { return s.online && s.price && !s.priceNote && s.cat !== 'benefit' ? Math.round(s.price * 0.8) : 0; }
-function memberLine(s) { var m = memberPrice(s); return m ? '<a class="mp" href="#/member">會員價 <b>' + money(m) + '</b></a>' : ''; }
+function memberLine(s) { var m = memberPrice(s); return m ? '<a class="mp" href="#/member"><i>🔑 儲值會員價</i><b>' + money(m) + '</b><span>怎麼成為會員 →</span></a>' : ''; }
 function priceText(s) { return !s.online ? '請先詢問' : s.priceNote ? esc(s.priceNote) : s.price ? money(s.price) : '免費'; }
 
-var NAV = [['services', '島上服務'], ['space', '共享空間'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '遇島有禮'], ['member', '駐島會員']];
+var NAV = [['services', '預約療癒'], ['space', '共享空間'], ['tools', '肌智管家'], ['events', '島日嶼祭'], ['gifts', '島民福利'], ['member', '駐島會員']];
 function renderNav(active) {
   $('nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '"' + (n[0] === active ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('');
   var on = $('nav').querySelector('.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest'});
@@ -317,7 +321,7 @@ function page(active, sub, html) {
 function needBoot() { document.body.classList.remove('mbmode'); var r0 = (location.hash || '#/').slice(2).split('/')[0] || 'services'; renderNav(r0 === 'book' || r0 === 'time' || r0 === 'report' ? 'services' : r0 === 'benefits' ? 'gifts' : /^(rent|bar|bar1f)$/.test(r0) ? 'space' : r0); $('app').innerHTML = typeof BOOTFAIL !== 'undefined' && BOOTFAIL ? '<div class="loading">暫時讀不到預約資料。<br><a href="javascript:location.reload()">重新整理</a>，或直接 <a href="https://line.me/R/ti/p/' + LINE_ID + '">LINE 島主</a>。</div>' : '<div class="loading">上島中…</div>'; }
 
 /* ---------- 島上服務（左右滑分類卡＋療程卡） ---------- */
-var SV_ORDER = ['beauty', 'reset', 'soul', 'metime', 'pick'];
+var SV_ORDER = ['beauty', 'reset', 'soul', 'metime'];  // 12/24 島主：島主選配移到儲值會員專區
 var SV_CAT = {
   beauty: {zh: '身', en: 'Beauty', what: '肌膚與身體照護', line: '肌膚與身體照護：臉部護膚、煥膚、局部體刷。'},
   reset: {zh: '心', en: 'RESET', what: '岩盤浴 × 身心放鬆與探索', line: '岩盤浴 × 身心放鬆與探索：從牌卡與精油開始，依您當天的狀態安排按摩或引導。'},
@@ -390,12 +394,48 @@ function vServices(k0) {
     return {id: k, wide: 1, th: 'kv/th_series_' + k + '.jpg' + KV_V, big: IMG['series_' + k] || 'kv/series_' + k + '.jpg' + KV_V, pos: '50% 50%', sub: m.en + '・' + SV.n + ' 項', title: m.zh, em: m.line, more: '<div style="margin-top:6px">' + more + '</div>', open: k === k0};
   });
   page('services', 'ISLAND SERVICE',
-    '<div class="eyebrow">Island Services / Pause Space</div><h1>島上服務</h1>' +
-    '<p class="sv-intro">五種照顧，從外到內：<b>身</b>是肌膚與身體照護、<b>心</b>是岩盤浴與身心放鬆、<b>靈</b>是潛意識探索與占讀；只想休息選<b>獨處</b>（岩盤浴、花草精靈浴），日常保養交給<b>島主選配</b>。點一項，展開看療程。</p>' +
+    '<div class="eyebrow">Reset / Pause Space</div><h1>預約療癒</h1>' +
+    // 島主 12/24：不要說明書，要一層一層剝開——先一段宗旨，再玩 4 題小問答，揭曉「你卡在哪」
+    '<div class="sv-why"><div class="eyebrow" style="margin:0 0 6px">Why RESET</div><h2>所有的療程，都在做同一件事：RESET</h2>' +
+    '<p class="sv-poem">不是讓你變得更好，<br>不是讓你變得更完美，<br>更不是讓你變得不像自己——<br><b>而是讓你，重新找回自己。</b></p></div>' +
+    '<div class="qz" id="qz"></div>' +
+    '<p class="sv-intro" style="margin-top:22px">不想玩？直接看全部療程 ↓</p>' +
     mlList(rows) + '<div class="sv-bar" id="svBar"><span>送出後由島主確認</span><a href="#/time">先挑時段<i>↗</i></a></div>');
+  qzDraw(0);
   if (k0) { var r = document.querySelector('.ml-row.open'); if (r) setTimeout(function () { window.scrollTo({top: r.getBoundingClientRect().top + window.scrollY - 70}); }, 50); }
 }
 function vCategory(k) { return vServices(k); }
+// 🧅 剝洋蔥小問答（島主 12/24）：很多人不只是累，是不知道累在哪、卡在哪
+var QZ = {i: 0, sc: {}, Q: [
+  {layer: '第一層・身體', q: '最近，身體最常跟你說什麼？', a: [['肩頸腰背總是好緊', 'beauty'], ['明明睡了，還是好累', 'reset'], ['說不上來，就是空空的', 'soul'], ['好想整個人關機', 'metime']]},
+  {layer: '第二層・鏡子', q: '照鏡子的時候，你看見？', a: [['氣色和皮膚變差了', 'beauty'], ['眉頭總是皺著', 'reset'], ['好像不太認識這個人', 'soul'], ['根本沒空照鏡子', 'metime']]},
+  {layer: '第三層・心', q: '如果心裡有顆石頭，它比較像？', a: [['沒有石頭，就是身體累', 'beauty'], ['一堆說不出口的情緒', 'reset'], ['一直卡在同一件事上', 'soul'], ['太多人需要我', 'metime']]},
+  {layer: '第四層・渴望', q: '如果今天突然多出兩小時，你想？', a: [['被好好照顧身體', 'beauty'], ['有人聽我說說話', 'reset'], ['找到一個答案', 'soul'], ['一個人，誰都不要理我', 'metime']]}
+], R: {
+  beauty: ['你卡在：身體', '身', '生活越走越疲憊，身體越來越不像自己，鏡子裡也越來越看不見自己最漂亮的樣子。', '透過身體有形的照顧，從深處重新看見最好的自己，重新欣賞起自己。'],
+  reset: ['你卡在：心', '心', '明明有睡、有休息，也努力運動了，卻還是這裡痛、那裡痠；心裡像有一顆看不見的大石頭。也許堵住你的，不是疲勞，而是情緒。', '先透過對談、牌卡占卜與精油，讓你和自己的心對齊；再用按摩、穴位放鬆、頭皮或臉部刮痧，搭配岩盤浴，把握得太緊、或根本不屬於你的情緒能量，慢慢代謝掉。'],
+  soul: ['你卡在：生命的故事', '靈', '或許你需要的，是一份靈魂的指引，讓生命重新感到安定。', '靈的療程，陪你從另一個角度，重新讀懂自己的生命故事。'],
+  metime: ['你需要的是：一段只屬於自己的時間', '獨處', '你要的其實很簡單：真的有一段時間屬於自己，暫時不被外界打擾。', '獨享時光，一個人安靜地泡岩盤浴或花草精靈浴，不用聊天，也不用回任何人。']
+}};
+function qzDraw(i) {
+  var el = $('qz'); if (!el) return;
+  if (!i) QZ.sc = {};
+  QZ.i = i;
+  if (i < QZ.Q.length) {
+    var q = QZ.Q[i];
+    el.innerHTML = '<div class="qz-top"><span>' + q.layer + '</span><span class="qz-dots">' + QZ.Q.map(function (x, j) { return '<i class="' + (j <= i ? 'on' : '') + '"></i>'; }).join('') + '</span></div>' +
+      (i ? '' : '<p class="qz-lead">你不只是累。<br>你只是還不知道，累在哪裡。<br><small>點選最像你的那一個，一次一層。</small></p>') +
+      '<h3>' + q.q + '</h3>' + q.a.map(function (x) { return '<button type="button" onclick="qzPick(\'' + x[1] + '\')">' + x[0] + '</button>'; }).join('');
+  } else {
+    var best = SV_ORDER.slice().sort(function (a, b) { return (QZ.sc[b] || 0) - (QZ.sc[a] || 0); })[0], r = QZ.R[best];
+    el.innerHTML = '<div class="qz-top"><span>剝到最裡面了</span></div><div class="qz-res"><small>' + r[1] + '</small><h3>' + r[0] + '</h3><p>' + r[2] + '</p><p>' + r[3] + '</p>' +
+      '<a class="btn" href="#/services/' + best + '">看適合我的「' + SV_CAT[best].zh + '」療程</a>' +
+      '<p class="qz-end">無論選哪一種，我們都希望陪你把身、心、靈，重新 RESET。</p><button type="button" class="qz-again" onclick="qzDraw(0)">再玩一次</button></div>';
+  }
+  el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+  if (i) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth'});
+}
+function qzPick(k) { QZ.sc[k] = (QZ.sc[k] || 0) + 1; qzDraw(QZ.i + 1); }
 function svGo(ix) { var rail = $('svRail'); if (!rail) return; ix = Math.max(0, Math.min(SV_ORDER.length - 1, ix)); var el = rail.children[ix]; rail.scrollTo({left: el.offsetLeft - (rail.clientWidth - el.clientWidth) / 2, behavior: 'smooth'}); SV.i = ix; svList(); }
 document.addEventListener('click', function (ev) {
   if (!ev.target.closest) return;
@@ -743,7 +783,23 @@ document.addEventListener('click', function (ev) {
   [].forEach.call(row.parentNode.querySelectorAll('.ml-row.open'), function (o) { o.classList.remove('open'); o.querySelector('.ml-pm').textContent = '+'; });
   if (!was) { row.classList.add('open'); row.querySelector('.ml-pm').textContent = '−'; setTimeout(function () { window.scrollTo({top: row.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth'}); }, 30); }
 });
+// 🎪 行事曆自動上架的嶼祭活動（後端「嶼祭活動」表）：第一次進嶼祭頁時抓一次，併進 EVENTS
+var FX = null;
+function fxLoad(then) {
+  if (FX) return then && then();
+  FX = [];
+  api('festList', []).then(function (r) {
+    (r || []).forEach(function (f) {
+      if (EVENTS.some(function (x) { return x.id === f.id; })) return;
+      EVENTS.push({id: f.id, dates: [f.date], img: 'moon', kind: '嶼祭', tag: '報名中', title: f.title, sub: f.body ? f.body.slice(0, 60) : '島上的慶典，一起來過節。', when: f.when, price: f.price || '請洽島主', place: f.place,
+        body: '<p>' + esc(f.body || '詳細內容島主正在準備中，想先保留位子歡迎直接 LINE 報名。').replace(/\n/g, '<br>') + '</p>', cta: ['LINE 報名「' + f.title + '」', ''], href: lineMsg('我要報名「' + f.title + '」' + f.when)});
+      FX.push(f.id);
+    });
+    if (FX.length && then) then();
+  }).catch(function () {});
+}
 function vEvents() {
+  fxLoad(function () { if (/^#\/(events|festivals|academy)/.test(location.hash)) vEvents(); });
   var list = EVENTS.filter(function (x) { return !x.off && (EV.f === '全部' || x.kind === EV.f); }).map(function (x, i) { return [evKey(x), i, x]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]; }).map(function (a) { return a[2]; });
   page('events', 'ISLAND DAYS', '<div class="eyebrow">Island Days / Pause Space</div><h1>島日嶼祭</h1><p class="lead">島主的課程與島上的祭典。每一堂都有自己的故事，點開簡章看完整內容。</p>' +
     '<div class="sv-tabs ev-tabs">' + ['全部', '嶼祭', '課程'].map(function (t) { return '<button type="button" data-evf="' + t + '" class="' + (t === EV.f ? 'on' : '') + '">' + t + '</button>'; }).join('') + '</div>' +
@@ -782,8 +838,15 @@ function giftCard(g, ix) {
 }
 function vGifts() {
   // 一張卡一個項目：點哪一張，就只打開那一張的內容和預約，不會一次全部跳出來
-  page('gifts', 'ISLAND GIFTS', '<div class="eyebrow">Discover / Pause Space</div><h1>遇島有禮</h1><p class="lead">島上的限定體驗與專屬提案。點一張，看那一項的內容與預約方式。</p>' +
-    mlList(GIFTS.map(function (g) { var big = g.poster ? g.poster + KV_V : img(g.img); return {id: g.id, th: thumb('g_' + g.id, big), big: big, pos: POS['g_' + g.id] || '50% 50%', sub: g.tag, tags: g.tags, title: g.title, em: g.price || '', desc: g.sub || '', href: '#/gifts/' + g.id, cta: '看內容與預約', soon: /規劃中/.test(g.tag)}; })) +
+  // 島主 12/24：福利分三種身分——訪客（沒綁官方 LINE）／綁定島民／儲值駐島島民
+  page('gifts', 'ISLAND GIFTS', '<div class="eyebrow">Benefits / Pause Space</div><h1>島民福利</h1><p class="lead">在島上，你是哪一種島民？身分不同，打開的禮物也不同。</p>' +
+    '<div class="tier">' +
+    '<div class="tr t0"><small>訪客</small><b>還沒綁定官方 LINE</b><p>可以先逛逛、預約一般療程。綁定後，下面的福利才會為你打開。</p><a href="https://line.me/R/ti/p/@010ievox">加入官方 LINE，回傳手機號碼就綁定 →</a></div>' +
+    '<div class="tr t1"><small>島民</small><b>🔗 已綁定官方 LINE</b><p>100 人精油抓周、Su 美島、換季養膚岩盤浴＋100、流年占卜、課後福利……下面每一張「🔗」都能預約。</p><p>預約提醒、課後小卡、療程報告都會直接傳到你的 LINE。</p></div>' +
+    '<div class="tr t2"><small>駐島島民</small><b>🔑 儲值會員</b><p>以上全部，再加：所有服務、課程、活動 8 折；島主選配季度保養；儲值 3 萬再送半年「隨時問事」。</p><a href="#/member">看儲值方案 →</a></div></div>' +
+    '<a class="myrec" href="#/member"><b>📖 查我的療程紀錄與報告</b><span>用手機＋生日登入，看每一次來島上做了什麼、島主寫給你的小卡與報告</span><i>↗</i></a>' +
+    '<h2 style="margin:26px 0 8px;font-family:var(--serif)">本季福利</h2>' +
+    mlList(GIFTS.map(function (g) { var big = g.poster ? g.poster + KV_V : img(g.img); return {id: g.id, th: thumb('g_' + g.id, big), big: big, pos: POS['g_' + g.id] || '50% 50%', sub: (g.lv === 2 ? '🔑 儲值會員・' : g.lv === 1 ? '🔗 綁定島民・' : '') + g.tag, tags: g.tags, title: g.title, em: g.price || '', desc: g.sub || '', href: '#/gifts/' + g.id, cta: '看內容與預約', soon: /規劃中/.test(g.tag)}; })) +
     '<p class="note" style="margin-top:14px">限定資格、招募名額與時段由島主透過官方 LINE 確認，收到確認後預約才正式成立。</p>');
 }
 function vGift(id) {
@@ -792,7 +855,7 @@ function vGift(id) {
   var facts = [['費用', g.price], ['時長', g.len], ['對象', g.who]].filter(function (f) { return f[1]; });
   var href = s && s.online ? '#/book/' + s.key : lineMsg('我想預約「' + g.title + '」');
   var label = s && s.online ? '選時段預約' : (soon ? '先登記' : 'LINE 預約');
-  page('gifts', 'ISLAND GIFTS', '<a class="back" href="#/gifts">← 遇島有禮</a><div class="eyebrow">Gift / Pause Space</div><h1>' + esc(g.title) + '</h1>' +
+  page('gifts', 'ISLAND GIFTS', '<a class="back" href="#/gifts">← 島民福利</a><div class="eyebrow">Gift / Pause Space</div><h1>' + esc(g.title) + '</h1>' +
     '<div class="rec" style="margin:2px 0 12px">' + esc(g.tag) + '</div>' + tagRow(g.tags, 'margin:0 0 12px') +
     '<img class="heroimg" src="' + (g.poster ? g.poster + KV_V : img(g.img)) + '" alt="' + esc(g.title) + '" style="max-width:560px">' +
     '<p class="lead"><b>' + esc(g.sub) + '</b></p>' +
@@ -812,6 +875,7 @@ function vMember() {
     '<p class="err" id="mlErr" hidden></p><button class="btn" id="mlSend" type="button" style="margin-top:12px">登入</button></div>' +
     '<div class="panel"><h3>第一次來，註冊會員</h3><label for="mjName">姓名</label><input id="mjName" autocomplete="name"><label for="mjPhone">手機</label><input id="mjPhone" inputmode="tel" autocomplete="tel">' +
     '<label for="mjBirth">生日（8 碼，之後用來登入）</label><input id="mjBirth" inputmode="numeric" maxlength="8"><p class="err" id="mjErr" hidden></p><button class="btn coral" id="mjSend" type="button" style="margin-top:12px">註冊並登入</button></div>' +
+    '<div class="panel" style="background:#fbefe6"><div class="eyebrow" style="margin:0 0 4px">Members Only / 儲值會員專屬</div><h3>島主選配｜季度保養</h3><p>先做一次肌膚檢測，島主為你建立個人保養手冊；每一季依你的膚況與季節變化選配保養品，直接寄到你手上。</p><p class="note">儲值會員專屬服務，想了解歡迎 LINE 島主。</p><a class="btn ghost" href="' + lineMsg('我想了解儲值會員的島主選配') + '">LINE 問島主選配</a></div>' +
     '<div class="panel"><h3>儲值方案</h3><ul class="steps"><li>單次儲值滿 NT$10,000：一年內，島上服務、課程與活動享八折</li><li>單次儲值滿 NT$30,000：同上一年八折，另加六個月免費「隨時問事」：期間內不另收費，登入會員頁，把問題寫下送給島主，島主為您抽牌並錄一段語音解說，用官方 LINE 傳給您</li><li>生日當月：服務與療程再打九折（儲值會員先八折、再九折）</li><li>島主新開發的療程，試營運期間會員半價</li><li>儲值本金沒有使用期限；季度保養選配可用儲值金付款，商品不打折</li></ul><p class="note">八折不適用：「遇島有禮」的所有登島福利（INDIBA 體驗、課後福利、100 人精油抓周、Su 美・島計畫）。八折只限儲值會員，岩盤浴套票的優惠以套票內容為準。</p>' +
     '<a class="btn ghost" href="' + lineMsg('我想儲值駐島會員') + '">LINE 詢問儲值</a></div>');
 }
@@ -822,7 +886,7 @@ function drawMe() {
     (m.ask && m.ask.active ? '<div class="panel"><h3>🔮 隨時問事</h3><p class="note" style="margin-top:0">會員期間內免費。把您想問的寫下來送給島主，島主收到後會為您抽牌，一邊錄一段語音解說，再用官方 LINE 傳給您。</p><textarea id="askQ" rows="4" placeholder="例如：最近在考慮換工作，想知道該注意什麼？"></textarea><p class="err" id="askErr" hidden></p><button class="btn coral" id="askSend" type="button" style="margin-top:10px">送出問題給島主</button></div>' : '') +
     '<div class="panel"><h3>儲值與消費明細</h3>' + (m.records.length ? m.records.map(function (x) {
       return '<div class="rec"><div><small>' + esc(x.date) + '</small><b>' + esc(x.item) + '</b>' + (x.detail ? '<small>' + esc(x.detail) + '</small>' : '') + '</div><span class="amt' + (x.amount > 0 ? ' plus' : '') + '">' + (x.amount > 0 ? '+' : '') + money(x.amount) + '</span></div>';
-    }).join('') : '<p class="note">還沒有紀錄。</p>') + '</div>' + '<a class="btn ghost" href="#/change" style="margin:12px 0">改預約時間</a>' + lineBind(m.phone, '課後小卡、預約提醒都傳到我的 LINE', '按下去會打開官方 LINE，訊息已經幫您填好，按「傳送」就完成，只要做一次。', m.lineBound) + '<button class="btn ghost" id="mOut" type="button">登出</button>');
+    }).join('') : '<p class="note">還沒有紀錄。</p>') + '</div>' + (m.balance > 0 ? '<div class="panel" style="background:#fbefe6"><div class="eyebrow" style="margin:0 0 4px">Members Only / 儲值會員專屬</div><h3>島主選配｜季度保養</h3><p>先做一次肌膚檢測，島主為你建立個人保養手冊；每一季依膚況選配保養品寄到你手上。</p><a class="btn ghost" href="' + lineMsg('我想預約島主選配（儲值會員）') + '">LINE 預約島主選配</a></div>' : '') + '<a class="btn ghost" href="#/change" style="margin:12px 0">改預約時間</a>' + lineBind(m.phone, '課後小卡、預約提醒都傳到我的 LINE', '按下去會打開官方 LINE，訊息已經幫您填好，按「傳送」就完成，只要做一次。', m.lineBound) + '<button class="btn ghost" id="mOut" type="button">登出</button>');
 }
 function member(fn, data, err, btn) {
   err.hidden = true; btn.disabled = true;
