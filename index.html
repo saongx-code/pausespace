@@ -134,6 +134,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .cot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.cot button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#f3efe6;border-radius:10px;padding:9px 0;font:inherit;font-size:15px}.cot button.on{background:#f3efe6;color:#2a3530}
 .actab{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 0 4px;border:1px solid var(--deep);border-radius:999px;overflow:hidden}.actab a{text-align:center;padding:10px 0;text-decoration:none;color:var(--deep);font-size:15px}.actab a.on{background:var(--deep);color:#f3efe6}
 .stuid{display:block;background:#fbefe6;border:1px solid #e3c3a6;border-radius:14px;padding:12px 14px;margin:12px 0}.stuid b{display:block;font-size:15px;color:#b5532f;margin-bottom:4px}.stuid span{font-size:13px;line-height:1.7;color:#5b574f}.stuid strong{color:var(--ink)}
+.mg button em{display:block;font-style:normal;font-size:10px;line-height:1.2;font-weight:normal}.mg button.on{padding:4px 0}.clg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#e3c3a6;margin:4px 0}
 .cjump{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}.cjump a{text-align:center;font-size:12px;padding:8px 2px;border:1px solid rgba(255,255,255,.25);border-radius:10px;color:#f3efe6;text-decoration:none}
 .cbtn{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid #e3c3a6;background:none;color:#e3c3a6}.cbtn.on{background:#e3c3a6;color:#2a3530}
 .hw textarea{width:100%;box-sizing:border-box;min-height:90px;border-radius:12px;border:0;padding:10px;font:inherit;font-size:15px;margin:8px 0 6px}.hwsub{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;margin:8px 0}.hwsub p{margin:4px 0}.hwre{border-left:3px solid #e3c3a6;padding-left:8px;margin-top:6px}
@@ -855,7 +856,7 @@ function vCourse() {
     '<a class="btn coral" style="margin-top:16px" href="#/pkg/oil1on1">報名精油抓周專業班</a>');
 }
 // 島主 12/25：學員不用跳頁、不用再填資料——在這裡點「選時間」→ 點日期 → 點時間 → 按確定，就排好
-var CP = {}, WD = '日一二三四五六';
+var CP = {}, WD = '日一二三四五六', CO_TAG = {oilc1: '植物', oilc2: '讀人', oilc3: '行銷', oil100: '抓周', resetc1: '技術', resetc2: '服務', resetc3: '創業'};
 // 🎓 學員專區（島主 12/25）：學員編號＝手機；報名過哪幾門專業班，就出現哪幾門的欄位：上課時間｜回家作業｜旁聽月曆｜講義
 function coLoad() {
   var ph = $('coPh').value.trim().replace(/\D/g, ''), err = $('coErr'), L = $('coL'); CO.phone = ph; err.hidden = true; L.innerHTML = '<p class="note">查詢中…</p>';
@@ -869,9 +870,22 @@ function coRender() {
   var r = CO.me, ci = CO.ci, c = r.courses[ci], L = $('coL'), lt = 'color:#cfd6cf';
   var h = '<h3>' + esc(r.name) + '，歡迎回來</h3><p class="note" style="' + lt + '">學員編號：' + esc(CO.phone) + '</p>';
   if (r.courses.length > 1) h += '<div class="cfact" style="margin:8px 0">' + r.courses.map(function (x, k) { return '<button type="button" data-coci="' + k + '" class="cbtn' + (k === ci ? ' on' : '') + '">' + esc(x.name) + '</button>'; }).join('') + '</div>';
-  h += '<h2 style="margin:14px 0 2px">' + esc(c.name) + '</h2><div class="cjump"><a href="javascript:void 0" data-jump="cS">📅 上課時間</a><a href="javascript:void 0" data-jump="cH">📝 回家作業</a><a href="javascript:void 0" data-jump="cC">👂 旁聽月曆</a><a href="javascript:void 0" data-jump="cF">📄 講義</a></div>';
+  h += '<h2 style="margin:14px 0 2px">' + esc(c.name) + '</h2><div class="cjump"><a href="javascript:void 0" data-jump="cC">🗓 排課月曆</a><a href="javascript:void 0" data-jump="cS">📅 我的三堂</a><a href="javascript:void 0" data-jump="cH">📝 回家作業</a><a href="javascript:void 0" data-jump="cF">📄 講義</a></div>';
+  // ① 排課月曆（島主 12/25）：一進來就看到；每天標上第幾堂。報名過的人可以旁聽；還沒上過那一堂的人，可以直接加入同一堂一起上；100 人精油抓周也歡迎跟課
+  var by = {}; (c.cal || []).forEach(function (x) { (by[x.date] = by[x.date] || []).push(x); }); CO.aud = by; CO.mine = {}; (c.audit || []).forEach(function (k) { CO.mine[k] = 1; });
+  var now = new Date(Date.now() + 8 * 36e5);
+  h += '<div id="cC"><h3 style="margin-top:18px">🗓 排課月曆</h3><p class="note" style="' + lt + '">有標字的日子有人在上課。點日期：還沒上過那一堂，可以直接一起上；上過了，隨時回來旁聽，不用再付費。</p><div class="clg">' + c.days.map(function (d) { return '<span>' + (CO_TAG[d.key] || '') + '＝' + esc(d.name.split('｜')[0]) + '</span>'; }).join('') + (c.id === 'oil' ? '<span>抓周＝100 人精油抓周，歡迎跟課</span>' : '') + '</div>';
+  for (var mo = 0; mo < 3; mo++) {
+    var y = now.getUTCFullYear(), m = now.getUTCMonth() + mo; y += Math.floor(m / 12); m = m % 12;
+    var f0 = new Date(Date.UTC(y, m, 1)).getUTCDay(), days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    h += '<div class="mcal"><div class="mh">' + y + ' 年 ' + (m + 1) + ' 月</div><div class="mg">' + WD.split('').map(function (w) { return '<i>' + w + '</i>'; }).join('');
+    for (var k = 0; k < f0; k++) h += '<span></span>';
+    for (var dd = 1; dd <= days; dd++) { var ds = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + dd).slice(-2); h += by[ds] ? '<button type="button" class="on" data-aud="' + ds + '">' + dd + by[ds].map(function (x) { return '<em>' + (CO_TAG[x.key] || '課') + '</em>'; }).join('') + '</button>' : '<span>' + dd + '</span>'; }
+    h += '</div></div>';
+  }
+  h += '<div id="audBox">' + ((c.cal || []).length ? '' : '<p class="note" style="' + lt + '">接下來三個月還沒有人排課，你可以當第一個，在下面「我的三堂」選時間。</p>') + '</div></div>';
   // ① 上課時間
-  h += '<div id="cS"><h3 style="margin-top:18px">📅 我的三天課</h3><p class="note" style="' + lt + '">按「選時間」，點日期、點時間，再按確定就排好了。</p>' + c.days.map(function (d, i) { var b = d.booked;
+  h += '<div id="cS"><h3 style="margin-top:22px">📅 我的三堂課</h3><p class="note" style="' + lt + '">按「選時間」，點日期、點時間，再按確定就排好了。</p>' + c.days.map(function (d, i) { var b = d.booked;
     return '<div class="stf" style="flex-wrap:wrap"><span><b>' + esc(d.name) + '</b>（' + (d.min / 60) + ' 小時）<br><small>' + (b ? '📅 ' + esc(b.label) : '還沒選時間') + '</small></span><span>' + (b ? '<a href="#/change/' + encodeURIComponent(b.code) + '">改時間</a>' : '<button type="button" class="btn coral" style="padding:8px 14px" data-cop="' + i + '">選時間</button>') + '</span><div id="coP' + i + '" style="width:100%"></div></div>'; }).join('') + '</div>';
   // ② 回家作業：在這裡寫、按交出
   h += '<div id="cH"><h3 style="margin-top:22px">📝 回家作業</h3><p class="note" style="' + lt + '">在這裡寫好按「交作業」，島主會收到並在這裡回覆你（LINE 也會通知）。</p>' + c.days.map(function (d, i) {
@@ -880,40 +894,31 @@ function coRender() {
       subs.map(function (x) { return '<div class="hwsub"><small>你在 ' + esc(x.at) + ' 交的</small><p>' + esc(x.text).replace(/\n/g, '<br>') + '</p>' + (x.reply ? '<div class="hwre"><small>🌿 島主回覆</small><p>' + esc(x.reply).replace(/\n/g, '<br>') + '</p></div>' : '<small style="color:#e3c3a6">島主還沒回覆</small>') + '</div>'; }).join('') +
       '<textarea id="hwT' + i + '" placeholder="' + (subs.length ? '想補充或再交一次，寫在這裡' : '把作業寫在這裡') + '"></textarea><button type="button" class="btn coral" style="padding:8px 14px" data-hwgo="' + i + '">交作業</button>'
       : '<p class="note" style="' + lt + '">上完這一堂，島主會放上作業。</p>') + '</div>'; }).join('') + '</div>';
-  // ③ 旁聽月曆
-  var by = {}; (c.cal || []).forEach(function (x) { (by[x.date] = by[x.date] || []).push(x); }); CO.aud = by; CO.mine = {}; (c.audit || []).forEach(function (k) { CO.mine[k] = 1; });
-  var now = new Date(Date.now() + 8 * 36e5);
-  h += '<div id="cC"><h3 style="margin-top:22px">👂 旁聽月曆</h3><p class="note" style="' + lt + '">亮起來的日子有人在上這門課。報名過的你隨時可以回來旁聽，點日期、按「我要旁聽」就登記好，不用再付費。</p>';
-  for (var mo = 0; mo < 3; mo++) {
-    var y = now.getUTCFullYear(), m = now.getUTCMonth() + mo; y += Math.floor(m / 12); m = m % 12;
-    var f0 = new Date(Date.UTC(y, m, 1)).getUTCDay(), days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-    h += '<div class="mcal"><div class="mh">' + y + ' 年 ' + (m + 1) + ' 月</div><div class="mg">' + WD.split('').map(function (w) { return '<i>' + w + '</i>'; }).join('');
-    for (var k = 0; k < f0; k++) h += '<span></span>';
-    for (var dd = 1; dd <= days; dd++) { var ds = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + dd).slice(-2); h += by[ds] ? '<button type="button" class="on" data-aud="' + ds + '">' + dd + '</button>' : '<span>' + dd + '</span>'; }
-    h += '</div></div>';
-  }
-  h += '<div id="audBox">' + ((c.cal || []).length ? '' : '<p class="note" style="' + lt + '">接下來三個月還沒有人排課，有新的會亮起來。</p>') + '</div></div>';
   // ④ 講義
   var fl = function (L2) { return L2.map(function (f) { return '<div class="stf"><b>' + esc(f.name) + '</b><span><a target="_blank" rel="noopener" href="' + f.view + '">線上看</a>　<a href="' + f.down + '">下載</a></span></div>'; }).join(''); };
   var F = c.files || {shared: [], mine: []};
   h += '<div id="cF"><h3 style="margin-top:22px">📄 講義</h3>' + (F.mine.length ? '<p class="note" style="color:#e3c3a6">只給你的個人講義</p>' + fl(F.mine) : '') + (F.shared.length ? '<p class="note" style="' + lt + '">課程講義</p>' + fl(F.shared) : '') + (F.mine.length || F.shared.length ? '' : '<p class="note" style="' + lt + '">島主還沒放講義，上課前會放好。</p>') + '</div>';
   L.innerHTML = h;
-  var first = c.days.map(function (d, i) { return d.booked ? -1 : i; }).filter(function (i) { return i >= 0; })[0];
-  if (first != null) coPick(first);
 }
 document.addEventListener('click', function (ev) {
   var j = ev.target.closest('[data-jump]'); if (j) { $(j.dataset.jump).scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
   var t = ev.target.closest('button'); if (!t) return;
   if (t.dataset.coci != null) { CO.ci = +t.dataset.coci; return coRender(); }
+  if (t.dataset.cojoin) { var q = t.dataset.cojoin.split(' '), dy = CO.me.courses[CO.ci].days[+q[0]]; if (!confirm('確定和大家一起上「' + dy.name + '」？\n' + q[1] + ' ' + q[2])) return; t.disabled = true; t.textContent = '排課中…';
+    api('courseBook', [CO.phone, dy.key, q[1], q[2]]).then(function (r) { if (!r.ok) { t.disabled = false; t.textContent = '再試一次'; return alert(r.error); } t.outerHTML = '✓ 排好了！LINE 也會收到通知'; setTimeout(coLoad, 1500); }); return; }
   if (t.dataset.hwgo != null) { var i = +t.dataset.hwgo, c = CO.me.courses[CO.ci], tx = $('hwT' + i).value; if (tx.trim().length < 2) return alert('作業還沒寫喔'); t.disabled = true; t.textContent = '交出中…';
     api('courseHwSubmit', [CO.phone, c.id, c.days[i].name, tx]).then(function (r) { if (!r.ok) { t.disabled = false; t.textContent = '再試一次'; return alert(r.error); } t.textContent = '✓ 交出了'; setTimeout(coLoad, 900); }); return; }
   if (t.dataset.aud) {
     var d = t.dataset.aud; [].forEach.call(document.querySelectorAll('[data-aud]'), function (x) { x.classList.toggle('sel', x === t); });
     $('audBox').innerHTML = CO.aud[d].map(function (x) { var k = d + ' ' + x.start, done = CO.mine[k];
-      return '<div class="stf"><span><b>' + d.slice(5).replace('-', '/') + ' ' + x.start + '–' + x.end + '</b><br><small>' + esc(x.day) + '</small></span><span>' + (done ? '✓ 已登記' : '<button type="button" class="btn coral" style="padding:8px 12px" data-audgo="' + k + '">我要旁聽</button>') + '</span></div>'; }).join('');
+      var c = CO.me.courses[CO.ci], idx = -1; c.days.forEach(function (y, i) { if (y.key === x.key) idx = i; });
+      var act = idx >= 0 && !c.days[idx].booked ? '<button type="button" class="btn coral" style="padding:8px 12px" data-cojoin="' + idx + ' ' + k + '">我也上這堂</button>'
+        : done ? '✓ 已登記' : '<button type="button" class="btn coral" style="padding:8px 12px" data-audgo="' + k + '" data-what="' + esc(x.day) + '">' + (x.key === 'oil100' ? '我要跟課' : '我要旁聽') + '</button>';
+      return '<div class="stf"><span><b>' + d.slice(5).replace('-', '/') + ' ' + x.start + '–' + x.end + '</b><br><small>' + esc(x.day) + '</small></span><span>' + act + '</span></div>'; }).join('');
+    $('audBox').scrollIntoView({behavior: 'smooth', block: 'center'});
   }
   if (t.dataset.audgo) { var p = t.dataset.audgo.split(' '); t.disabled = true; t.textContent = '登記中…';
-    api('courseAudit', [CO.phone, p[0], p[1], CO.me.courses[CO.ci].id]).then(function (r) { if (!r.ok) { t.disabled = false; t.textContent = '再試一次'; alert(r.error); return; } CO.mine[t.dataset.audgo] = 1; t.outerHTML = '✓ 已登記，LINE 會收到通知'; }); }
+    api('courseAudit', [CO.phone, p[0], p[1], CO.me.courses[CO.ci].id, t.dataset.what]).then(function (r) { if (!r.ok) { t.disabled = false; t.textContent = '再試一次'; alert(r.error); return; } CO.mine[t.dataset.audgo] = 1; t.outerHTML = '✓ 已登記，LINE 會收到通知'; }); }
 });
 function coPick(i) {
   [].forEach.call(document.querySelectorAll('[id^=coP]'), function (x) { x.innerHTML = ''; });
