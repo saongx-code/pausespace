@@ -130,6 +130,8 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .mb-lead{text-align:center;color:#5d4a3d;font-size:14px;margin:0 0 16px}
 .ev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 4px}@media(min-width:760px){.ev-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.ev-grid .ev-c{width:auto;max-width:none}.ev-c .cap i{display:block;font-style:normal;font-size:13px;color:var(--ink);margin-top:6px;font-weight:600}
 .bro-info{margin-top:10px}.bro-cta{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.cod{display:flex;gap:6px;overflow-x:auto;margin:10px 0 6px;scrollbar-width:none}.cod::-webkit-scrollbar{display:none}.cod button{flex:none;width:56px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f3efe6;border-radius:10px;padding:6px 0;font:inherit;display:flex;flex-direction:column;align-items:center}.cod button b{font-size:20px;font-weight:400}.cod button small{font-size:10px;opacity:.8}.cod button.on{background:#e3c3a6;color:#2a3530;border-color:#e3c3a6}
+.cot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.cot button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#f3efe6;border-radius:10px;padding:9px 0;font:inherit;font-size:15px}.cot button.on{background:#f3efe6;color:#2a3530}
 .hub6{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.hub6 a{background:var(--deep);color:#f3efe6;border-radius:18px;padding:18px 14px;text-decoration:none;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end}.hub6 small{font-size:10px;letter-spacing:.18em;color:#e3c3a6}.hub6 b{font-family:'Noto Serif TC',serif;font-weight:400;font-size:22px;margin:4px 0}.hub6 span{font-size:12px;color:#cfd6cf;line-height:1.5}
 .hub2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.hub2 a{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-decoration:none;color:var(--ink)}.hub2 b{display:block;font-size:15px}.hub2 small{color:#7a756b;font-size:12px}
 .ev-tabs{margin:14px 0 10px}.ev-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 8px;padding:2px 16px 12px;-webkit-overflow-scrolling:touch}
@@ -828,25 +830,70 @@ function vCourse() {
   var ss = [['oilc1', 'DAY 1｜讀懂植物', '2.5 小時', 'READ THE PLANT・和植物說話：認識每一支精油的個性，也聞見自己此刻的狀態'], ['oilc2', 'DAY 2｜讀懂人', '2.5 小時', 'READ THE PERSON・看懂一個人：用精油抓周、提問與傾聽，讀出對方說不出口的'], ['oilc3', 'DAY 3｜讀懂市場', '2 小時', 'READ THE MARKET・讓技能變成引流項目：定位、定價，帶走一套馬上能辦的抓周活動']];
   page('events', 'ACADEMY', '<a class="back" href="#/academy">← 島日選課</a><div class="eyebrow">One on One / 一對一課程</div><h1>精油抓周｜一對一</h1>' +
     '<p class="lead">三堂課，只有你和島主。時間你自己選，臨時有事也自己改，不用等誰回覆。</p>' +
+    '<a class="btn" style="margin:4px 0 14px" href="javascript:void 0" onclick="document.getElementById(\'coPh\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">已經買了？直接選上課時間 ↓</a>' +
     '<div class="xc"><div class="no">三堂課</div>' + ss.map(function (x) { return '<div class="sp-pr"><span><b>' + x[1] + '</b><br><small class="note">' + x[3] + '</small></span><b>' + x[2] + '</b></div>'; }).join('') + '</div>' +
     '<div class="xc" style="margin-top:12px"><div class="no">怎麼上課</div><ul class="steps" style="margin:6px 0 0"><li>購買課程、匯款回報末五碼</li><li>島主確認款項後，LINE 會收到開通通知</li><li>回到這一頁，輸入手機，自己選三堂的時間（三個月內上完）</li><li>要改時間，按那一堂的「改時間」，系統直接幫你改好</li></ul></div>' +
     '<div class="xc" style="margin-top:12px;background:#fbefe6"><div class="no">學員專屬加購</div><h3 style="margin:4px 0 6px">十二支整組 5.5 折</h3><p class="ds">上課用的艾薇丹 AD VITAM 十二款能量香氛精油，學員一次帶走整組十二支，享 5.5 折。</p>' +
     '<div class="pd"><div><small>原價（十二支）</small><b>NT$15,360</b></div><a href="' + lineMsg('我是精油抓周一對一學員，想 5.5 折加購十二支精油整組') + '"><small>學員整組價</small><b>NT$8,448</b></a></div>' +
     '<p class="note" style="margin:0">每支原價 NT$1,280，整組平均每支只要 NT$704。<b>限十二支整組購買才有學員價</b>，單買幾支照原價。上課時或 LINE 跟島主說就好。</p></div>' +
     '<a class="btn coral" style="margin-top:14px" href="#/pkg/oil1on1">購買課程</a>' +
-    '<div class="stu" style="margin-top:22px"><div class="eyebrow" style="margin:0 0 4px">Students / 已開通的學員</div><h2>選我的上課時間</h2><p>輸入購買時的手機號碼。</p><div class="r"><input id="coPh" inputmode="tel" placeholder="手機號碼" value="' + esc(CO.phone || (ME && ME.phone) || '') + '"><button class="btn" type="button" onclick="coLoad()">查看</button></div><p class="err" id="coErr" hidden></p><div id="coL"></div></div>');
+    '<div class="stu" style="margin-top:22px"><div class="eyebrow" style="margin:0 0 4px">Students / 已開通的學員</div><h2>選我的上課時間</h2><p>輸入購買時的手機號碼。</p><div class="r"><input id="coPh" inputmode="tel" placeholder="手機號碼" value="' + esc(CO.phone || (ME && ME.phone) || (function () { try { return localStorage.getItem('ps_co_phone') || ''; } catch (e) { return ''; } })()) + '"><button class="btn" type="button" onclick="coLoad()">查看</button></div><p class="err" id="coErr" hidden></p><div id="coL"></div></div>');
   window.__CS = ss;
-  if (CO.phone || (ME && ME.phone)) coLoad();
+  if ($('coPh').value) coLoad();
 }
+// 島主 12/25：學員不用跳頁、不用再填資料——在這裡點「選時間」→ 點日期 → 點時間 → 按確定，就排好
+var CP = {}, CO_MIN = {oilc1: 150, oilc2: 150, oilc3: 120}, WD = '日一二三四五六';
 function coLoad() {
   var ph = $('coPh').value.trim(), err = $('coErr'), L = $('coL'); CO.phone = ph; err.hidden = true; L.innerHTML = '<p class="note">查詢中…</p>';
   api('courseMine', [ph]).then(function (r) {
     if (!r.ok) { L.innerHTML = ''; err.hidden = false; err.textContent = r.error; return; }
-    L.innerHTML = '<h3>' + esc(r.name) + '，你的三堂課</h3>' + window.__CS.map(function (x, i) { var b = r.s[i];
-      return '<div class="stf"><span><b>' + x[1] + '</b><br><small>' + (b ? '📅 ' + esc(b.label) : '還沒選時間') + '</small></span><span>' + (b ? '<a href="#/change/' + encodeURIComponent(b.code) + '">改時間</a>' : '<a href="#/book/' + x[0] + '">選時間</a>') + '</span></div>'; }).join('') +
+    try { localStorage.setItem('ps_co_phone', ph); } catch (e) {}
+    L.innerHTML = '<h3>' + esc(r.name) + '，你的三堂課</h3><p class="note" style="color:#cfd6cf">按「選時間」，點日期、點時間，再按確定就排好了。</p>' + window.__CS.map(function (x, i) { var b = r.s[i];
+      return '<div class="stf" style="flex-wrap:wrap"><span><b>' + x[1] + '</b>（' + x[2] + '）<br><small>' + (b ? '📅 ' + esc(b.label) : '還沒選時間') + '</small></span><span>' + (b ? '<a href="#/change/' + encodeURIComponent(b.code) + '">改時間</a>' : '<button type="button" class="btn coral" style="padding:8px 14px" data-cop="' + i + '">選時間</button>') + '</span><div id="coP' + i + '" style="width:100%"></div></div>'; }).join('') +
       ((r.files || []).length ? '<h3 style="margin-top:18px">📄 我的講義</h3>' + r.files.map(function (f) { return '<div class="stf"><b>' + esc(f.name) + '</b><span><a target="_blank" rel="noopener" href="' + f.view + '">線上看</a>　<a href="' + f.down + '">下載</a></span></div>'; }).join('') : '');
+    var first = window.__CS.map(function (x, i) { return r.s[i] ? -1 : i; }).filter(function (i) { return i >= 0; })[0];
+    if (first != null) coPick(first);  // 自動打開第一堂還沒排的
   }).catch(function () { L.innerHTML = ''; err.hidden = false; err.textContent = '連線失敗，請再試一次。'; });
 }
+function coPick(i) {
+  [].forEach.call(document.querySelectorAll('[id^=coP]'), function (x) { x.innerHTML = ''; });
+  CP = {i: i, key: window.__CS[i][0], date: null, start: null};
+  var t0 = Date.now() + 8 * 36e5 + 864e5, ds = [];
+  for (var k = 0; k < 75; k++) { var d = new Date(t0 + k * 864e5), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate(); ds.push([y + '-' + ('0' + m).slice(-2) + '-' + ('0' + dd).slice(-2), m, dd, WD.charAt(d.getUTCDay())]); }
+  $('coP' + i).innerHTML = '<div class="cod">' + ds.map(function (d) { return '<button type="button" data-cod="' + d[0] + '"><small>' + d[1] + '月</small><b>' + d[2] + '</b><small>週' + d[3] + '</small></button>'; }).join('') + '</div><div id="coT"></div>';
+  CP.ds = ds.map(function (d) { return d[0]; }); coDate(ds[0][0], 12);  // 自動跳到最近有空檔的那天
+}
+function coDate(d, auto) {
+  CP.date = d; CP.start = null;
+  [].forEach.call(document.querySelectorAll('[data-cod]'), function (x) { x.classList.toggle('on', x.dataset.cod === d); if (x.dataset.cod === d) x.scrollIntoView({inline: 'center', block: 'nearest'}); });
+  var T = $('coT'); T.innerHTML = '<p class="note" style="color:#cfd6cf">讀取這天的空檔…</p>';
+  api('getSlots', [d, 1]).then(function (sl) {
+    if (CP.date !== d) return;
+    var need = CO_MIN[CP.key] || 150, ok = sl.filter(function (x) { return x.start >= '12:00' && x.fit >= need; });
+    if (!ok.length && auto) { var nx = CP.ds[CP.ds.indexOf(d) + 1]; if (nx) return coDate(nx, auto - 1); }
+    T.innerHTML = ok.length ? '<div class="cot">' + ok.map(function (x) { return '<button type="button" data-cot="' + x.start + '">' + x.start + '</button>'; }).join('') + '</div>'
+      : '<p class="note" style="color:#e3c3a6">這天沒有 ' + (need / 60) + ' 小時的空檔，往右滑換一天 →</p>';
+  }).catch(function () { T.innerHTML = '<p class="err">讀不到時段，請再點一次日期。</p>'; });
+}
+function coTime(t) {
+  CP.start = t;
+  [].forEach.call(document.querySelectorAll('[data-cot]'), function (x) { x.classList.toggle('on', x.dataset.cot === t); });
+  var d = new Date(CP.date + 'T12:00:00+08:00'), lb = (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + WD.charAt(new Date(CP.date + 'T12:00:00+08:00').getUTCDay()) + '）' + t;
+  var old = $('coOk'); if (old) old.remove();
+  $('coT').insertAdjacentHTML('beforeend', '<div id="coOk"><button type="button" class="btn coral" style="width:100%;margin-top:10px" data-coc="1">確定：' + lb + ' 開始</button><p class="err" id="coE" hidden></p></div>');
+}
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('button'); if (!t) return;
+  if (t.dataset.cop != null) return coPick(+t.dataset.cop);
+  if (t.dataset.cod) return coDate(t.dataset.cod);
+  if (t.dataset.cot) return coTime(t.dataset.cot);
+  if (t.dataset.coc) { t.disabled = true; t.textContent = '排課中…';
+    api('courseBook', [CO.phone, CP.key, CP.date, CP.start]).then(function (r) {
+      if (!r.ok) { t.disabled = false; t.textContent = '再試一次'; var e = $('coE'); e.hidden = false; e.textContent = r.error; return; }
+      t.textContent = '✓ 排好了！LINE 也會收到通知'; setTimeout(coLoad, 1200);
+    }).catch(function () { t.disabled = false; t.textContent = '再試一次'; var e = $('coE'); e.hidden = false; e.textContent = '連線失敗，請再按一次。'; });
+  }
+});
 // 首頁＝官方 LINE 圖文選單的六格（島主 12/25）
 function vHome() {
   var T = [['services', '預約療癒', 'RESET', '身・心・靈・獨處，找回自己的時間'], ['festivals', '嶼祭慶典', 'FESTIVALS', '滿月儀式、島上的節慶'], ['academy', '島日選課', 'ACADEMY', '島主的課程與學員專區'],
