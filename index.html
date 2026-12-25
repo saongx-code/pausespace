@@ -320,7 +320,7 @@ var EVENTS = [
     body: '<p><b>手機攝影系列有兩種：</b></p><table class="moon"><tr><td><b>公開課</b><br><span class="note">NT$350</span></td><td>第一次接觸、想先體驗。看自己（自拍、姿勢、站進畫面）× 看世界（光線、背景、構圖），現場互相拍、當場調。<br><b>12/17（四）19:30–21:00｜穿BAR｜限 20 位</b></td></tr>' +
       '<tr><td><b>主題講座</b><br><span class="note">NT$1,000</span></td><td>小班深入一個主題：五感散步、拍陌生人（聽一件心事，拍一張照片）…<br><b>1/16（六）14:00–16:30｜看自己：人像與自拍｜島上｜限 8 位</b><br><a href="#/join/photo0116">→ 報名 1/16 主題講座（NT$1,000）</a></td></tr></table>' +
       '<p class="note">上完課可享「課後福利」：岩盤浴加 NT$100 就能多做皮膚管理（90 分鐘 NT$1,000）。</p><p class="note">報名後不退費、可轉讓；若取消開課全額退費。</p>', cta: ['報名 12/17 公開課（NT$350）', ''], href: '#/join/photo1217'},
-  {id: 'face', dates: ['2027-12-31'], img: 'face', poster: 'kv/beauty.jpg', kind: '課程', tag: '一對一・陪你建立商業體系', title: 'RESET 美容師專業班', sub: '學會臉部照護技術，也學會經營：服務流程、定價、第一批客人，讓你的美容工作室自己運作起來。', when: '三天・報名後到學員專區自己選時間', price: 'NT$9,800', place: 'PAUSE SPACE 島上', cap: '一對一', who: '島主項項', fit: ['想成為美容師', '準備開個人工作室', '想要有人陪你把技術變成生意'],
+  {id: 'face', dates: ['2027-12-31'], img: 'face', poster: 'kv/ev_face.jpg', kind: '課程', tag: '一對一・陪你建立商業體系', title: 'RESET 美容師專業班', sub: '學會臉部照護技術，也學會經營：服務流程、定價、第一批客人，讓你的美容工作室自己運作起來。', when: '三天・報名後到學員專區自己選時間', price: 'NT$9,800', place: 'PAUSE SPACE 島上', cap: '一對一', who: '島主項項', fit: ['想成為美容師', '準備開個人工作室', '想要有人陪你把技術變成生意'],
     body: '<p><b>不只學技術，島主陪你把這件事變成一個可以自己運作的商業體系。</b></p><ul class="steps"><li>DAY 1｜臉部照護技術</li><li>DAY 2｜服務流程與顧客溝通</li><li>DAY 3｜創業準備與定價</li></ul><p class="note">繳費後到「島日選課 → 學員專區」自己選上課時間，學員編號就是你的手機號碼。上完可以隨時回來旁聽。</p>', cta: ['報名 RESET 美容師專業班', ''], href: '#/pkg/reset3'},
   {id: 'mens', off: true /* 島主 12/25：整列劃掉 */, dates: ['2026-11-11', '2026-12-09'], img: 'mens', poster: 'kv/ev_mens.jpg', kind: '課程', tag: '男士專班・免費', title: '型男研究所｜男士穿搭 × 肌膚保養', sub: 'STYLE LAB 男士專班課。前半小時 Grace 教穿搭，後一小時島主項項教保養，一個晚上把自己的樣子整理好。', when: '2027 起每月第二、第三個週三 19:30–21:00（19:00 入場）', price: '免費報名',  place: '台北市信義區忠孝東路五段 17 之 1 號 3 樓', who: 'Grace × 島主項項', fit: ['不知道怎麼保養', '不知道怎麼穿', '想看起來更有精神'],
     body: '<p>2027 年起，每個月兩堂，可以只報一堂，也可以兩堂都來：</p><p><b>每月第二個週三 19:30–21:00｜穿搭｜Grace</b><br>穿搭觀念與場合搭配、質感細節與實用示範</p><p><b>每月第三個週三 19:30–21:00｜保養｜島主項項</b><br>肌膚保養觀念與日常流程、保養體驗與 QA 交流</p><p class="note">上完課可享「課後福利」：岩盤浴加 NT$100 就能多做皮膚管理（90 分鐘 NT$1,000）。上課當天官方 LINE 會傳專屬預約連結給您。</p>', cta: ['報名型男研究所', '我要報名型男研究所'], href: '#/join/mens', cta2: ['預約 Grace 一對一形象諮詢', ''], href2: GRACE_URL},
@@ -873,8 +873,8 @@ function evKey(x) {
 }
 function evHref(x) { return x.id === 'oil' ? '#/join/oil' : '#/events/' + x.id; }
 /* ---------- 清單＋展開：小方圖是主視覺的關鍵圖案，展開後大圖一律 5:4 橫式；海報用 POS 對準主角 ---------- */
-var TH = {love1206: 'ev_love1206', oil: 'ev_oil', moon: 'events', mens: 'ev_mens', g_oil: 'oil', g_indiba: 'indiba', g_sumei: 'gift_sumei', g_mens: 'perk'};
-var POS = {love1206: '50% 30%', oil: '50% 55%', mens: '50% 28%', g_sumei: '50% 45%'};
+var TH = {face: 'ev_face', love1206: 'ev_love1206', oil: 'ev_oil', moon: 'events', mens: 'ev_mens', g_oil: 'oil', g_indiba: 'indiba', g_sumei: 'gift_sumei', g_mens: 'perk'};
+var POS = {face: '50% 25%', love1206: '50% 30%', oil: '50% 55%', mens: '50% 28%', g_sumei: '50% 45%'};
 function thumb(k, big) { return TH[k] ? 'kv/th_' + TH[k] + '.jpg' + KV_V : big; }
 function mlList(rows) {
   return '<div class="ml">' + rows.map(function (r) {
