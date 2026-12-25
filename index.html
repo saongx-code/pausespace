@@ -133,6 +133,10 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .cod{display:flex;gap:6px;overflow-x:auto;margin:10px 0 6px;scrollbar-width:none}.cod::-webkit-scrollbar{display:none}.cod button{flex:none;width:56px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f3efe6;border-radius:10px;padding:6px 0;font:inherit;display:flex;flex-direction:column;align-items:center}.cod button b{font-size:20px;font-weight:400}.cod button small{font-size:10px;opacity:.8}.cod button.on{background:#e3c3a6;color:#2a3530;border-color:#e3c3a6}
 .cot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.cot button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#f3efe6;border-radius:10px;padding:9px 0;font:inherit;font-size:15px}.cot button.on{background:#f3efe6;color:#2a3530}
 .actab{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 0 4px;border:1px solid var(--deep);border-radius:999px;overflow:hidden}.actab a{text-align:center;padding:10px 0;text-decoration:none;color:var(--deep);font-size:15px}.actab a.on{background:var(--deep);color:#f3efe6}
+.cgoal{display:grid;gap:8px;margin:14px 0}.cgoal div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.cgoal b{font-family:'Noto Serif TC',serif;font-size:22px;color:#b5532f;line-height:1}.cgoal span{font-size:13px;color:#6b675e;line-height:1.6}.cgoal strong{display:block;font-size:16px;color:var(--ink)}
+.cfact{display:flex;flex-wrap:wrap;gap:6px}.cfact span{background:var(--deep);color:#f3efe6;border-radius:999px;padding:5px 12px;font-size:13px}
+.hw{border-top:1px solid rgba(255,255,255,.15);padding:10px 0}.hw p{margin:6px 0;font-size:14px;line-height:1.7}.hw a{color:#e3c3a6;font-size:14px}
+.mcal{margin-top:12px}.mh{font-size:14px;margin-bottom:6px;color:#e3c3a6}.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.mg i{font-style:normal;font-size:11px;color:#9fb0a7}.mg span,.mg button{font:inherit;font-size:14px;padding:7px 0;border-radius:8px;color:#9fb0a7;background:none;border:0}.mg button.on{background:#e3c3a6;color:#2a3530;font-weight:bold}.mg button.sel{outline:2px solid #f3efe6}
 .hub6{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.hub6 a{background:var(--deep);color:#f3efe6;border-radius:18px;padding:18px 14px;text-decoration:none;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end}.hub6 small{font-size:10px;letter-spacing:.18em;color:#e3c3a6}.hub6 b{font-family:'Noto Serif TC',serif;font-weight:400;font-size:22px;margin:4px 0}.hub6 span{font-size:12px;color:#cfd6cf;line-height:1.5}
 .hub2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.hub2 a{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-decoration:none;color:var(--ink)}.hub2 b{display:block;font-size:15px}.hub2 small{color:#7a756b;font-size:12px}
 .ev-tabs{margin:14px 0 10px}.ev-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 8px;padding:2px 16px 12px;-webkit-overflow-scrolling:touch}
@@ -263,7 +267,7 @@ var CAT_CHIPS = {beauty: ['身體疲憊', '肌膚狀態', '想變好看'], reset
 var EN = {beauty: 'Beauty・身', reset: 'RESET・心', soul: 'Soul・靈', metime: 'Me Time', pick: 'Skin Care'};
 
 var EVENTS = [
-  {id: 'oil1', dates: ['2027-12-31'], img: 'oil', poster: 'kv/ev_oil.jpg', kind: '課程', tag: '一對一・自己排時間', title: '精油抓周｜一對一', sub: '三堂課，只有你和島主。付款後自己選時間、自己改時間。', when: '三堂：2.5 小時＋2.5 小時＋2 小時，三個月內上完', price: 'NT$6,800', place: 'PAUSE SPACE 島上', who: '島主項項', body: '<p>和團體班一樣的內容，改成一對一，節奏完全跟著你。</p><p class="note">學員專屬：十二支精油整組 5.5 折加購（原價 NT$15,360，學員整組價 NT$8,448）。</p><p><b>DAY 1｜讀懂植物</b>　和植物說話<br><b>DAY 2｜讀懂人</b>　看懂一個人<br><b>DAY 3｜讀懂市場</b>　讓技能變成馬上能運作的引流項目</p>', cta: ['看課程、選時間', ''], href: '#/course/oil'},
+  {id: 'oil1', dates: ['2027-12-31'], img: 'oil', poster: 'kv/ev_oil.jpg', kind: '課程', tag: '一對一・畢業後無限旁聽', title: '精油抓周專業班', sub: '學會精油抓周和行銷方式，帶走一個可引流、可變現的事業項目。', when: '學會技能＋行銷＋事業項目｜一對一三天，自己選時間', price: 'NT$6,800', place: 'PAUSE SPACE 島上', who: '島主項項', body: '<p>和團體班一樣的內容，改成一對一，節奏完全跟著你。</p><p class="note">學員專屬：十二支精油整組 5.5 折加購（原價 NT$15,360，學員整組價 NT$8,448）。</p><p><b>DAY 1｜讀懂植物</b>　和植物說話<br><b>DAY 2｜讀懂人</b>　看懂一個人<br><b>DAY 3｜讀懂市場</b>　讓技能變成馬上能運作的引流項目</p>', cta: ['看課程、選時間', ''], href: '#/course/oil'},
   {id: 'love1206', dates: ['2026-12-06'], poster: 'kv/ev_love1206.jpg', wide: 'kv/ev_love1206_w.jpg', kind: '課程', tag: '分享課・限 15 位', title: '冬季戀歌｜你的第 2 桶金', sub: '有技術，是你的本事；被看見，才有機會變成生意。從占卜體驗到個人品牌，讓專業找到自己的市場。', when: '12/6（日）14:00–16:00', price: 'NT$500／人', place: '空白空拍｜台北市大安區瑞安街 180 巷 3 號', cap: '限 15 位', who: '情感教練 Chris Chen × 城市薩滿 島主項項 × 自媒體數據分析師 羊大', fit: ['對占卜、精油、情感話題好奇', '想找一個可以變現的副業', '想學自媒體行銷'],
     body: '<p>有一身好本事，卻不知道怎麼讓更多人看見？<br>這個冬天，我們邀請三位不同領域的講師，帶你從體驗、技術到行銷，探索怎麼把自己的專業變成一門生意。<br>不只教你占卜，更帶你思考怎麼把專業經營成自己的品牌。</p><p style="overflow:hidden"><img src="kv/chris.jpg" alt="" style="float:right;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 0 6px 10px"><b>塔羅｜情感教練 Chris Chen</b><br>用 10 張塔羅牌，談占卜與情感。<br>用陪伴、同理與呵護，守護女孩們迷茫的時刻。</p><p style="overflow:hidden"><img src="kv/xiangxiang.jpg" alt="" style="float:right;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 0 6px 10px"><b>精油｜城市薩滿 島主項項</b><br>三支精油，點亮你的自信與魅力。<br>聽見你內在的委屈與內耗，看見你外在的堅強與疲憊，陪你找回靈魂的平衡。</p><p style="overflow:hidden"><img src="kv/yangda.jpg" alt="" style="float:right;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 0 6px 10px"><b>看見｜自媒體數據分析師 羊大</b><br>從被看見、被喜歡、被信任，到被需要。<br>讓你的專業不只是一門技術，更能成為一門生意。</p><p class="note">名額 15 位，額滿就關閉。</p>', cta: ['我要報名', ''], href: '#/join/love1206', tags: ['#占卜創業', '#個人品牌', '#自媒體行銷', '#技術變現', '#教練陪跑', '#斜槓創業']},
   {id: 'oil', off: true /* 島主 12/24：團體課下架 */, dates: ['2026-11-18'], img: 'oil', poster: 'kv/ev_oil.jpg', kind: '課程', tag: '每班 12 人', title: '精油抓周｜READ THE AIR', sub: '從對面，坐到旁邊。一堂結合植物、氣味、輕斷食與走心溝通的課程，連續兩晚、共 5 小時。', when: '下一梯日期公布中｜連續兩晚 19:00–21:30（共 5 小時）', price: '單人 NT$6,800・雙人同行 NT$6,000／人（不需另購精油；學員十二支整組 5.5 折加購）', place: 'PAUSE SPACE 島上', cap: '每班 12 人', who: '島主項項', fit: ['想更懂身邊的人', '對精油好奇', '想讓關心更走心'],
@@ -607,7 +611,7 @@ var PK = {plan: '', order: null};
 function vPkg(a) {
   if (a) PK.plan = a;
   var isC = a === 'oil1on1'; if (isC) EV.f = '課程';
-  page(isC ? 'events' : 'services', isC ? 'ACADEMY' : 'PACKAGES', isC ? '<a class="back" href="#/course/oil">← 精油抓周｜一對一</a><div class="eyebrow">Academy / 報名課程</div><h1>報名課程</h1><div id="pkBox"><p class="note">讀取中…</p></div>' : '<a class="back" href="#/services">← 島上服務</a><div class="eyebrow">Packages / 套票</div><h1>買套票</h1><div id="pkBox"><p class="note">讀取中…</p></div>');
+  page(isC ? 'events' : 'services', isC ? 'ACADEMY' : 'PACKAGES', isC ? '<a class="back" href="#/course/oil">← 精油抓周專業班</a><div class="eyebrow">Academy / 報名課程</div><h1>報名課程</h1><div id="pkBox"><p class="note">讀取中…</p></div>' : '<a class="back" href="#/services">← 島上服務</a><div class="eyebrow">Packages / 套票</div><h1>買套票</h1><div id="pkBox"><p class="note">讀取中…</p></div>');
   api('pkgPlans', []).then(function (r) {
     var b = $('pkBox'); if (!b) return;
     if (PK.order) return pkDone(r);
@@ -828,20 +832,21 @@ var CREATIONS = [
 // 🎓 一對一課程（島主 12/24）：買課 → 自己選三堂時間 → 要改自己改，不用經過島主
 var CO = {phone: ''}, AC = {tab: 'list'};
 var CO_SS = [['oilc1', 'DAY 1｜讀懂植物', '2.5 小時', 'READ THE PLANT・和植物說話：認識每一支精油的個性，也聞見自己此刻的狀態'], ['oilc2', 'DAY 2｜讀懂人', '2.5 小時', 'READ THE PERSON・看懂一個人：用精油抓周、提問與傾聽，讀出對方說不出口的'], ['oilc3', 'DAY 3｜讀懂市場', '2 小時', 'READ THE MARKET・讓技能變成引流項目：定位、定價，帶走一套馬上能辦的抓周活動']];
+// 島主 12/25：精油抓周專業班——一進來就看懂學會什麼；報名按鈕放最上面
 function vCourse() {
-  EV.f = '課程';
-  var ss = CO_SS;
-  page('events', 'ACADEMY', '<a class="back" href="#/academy">← 島日選課</a><div class="eyebrow">One on One / 一對一課程</div><h1>精油抓周｜一對一</h1>' +
-    '<p class="lead">三堂課，只有你和島主。時間你自己選，臨時有事也自己改，不用等誰回覆。</p>' +
-    '<a class="btn" style="margin:4px 0 14px" href="#/academy/stu">已經報名了？到學員專區選上課時間 →</a>' +
-    '<div class="xc"><div class="no">三堂課</div>' + ss.map(function (x) { return '<div class="sp-pr"><span><b>' + x[1] + '</b><br><small class="note">' + x[3] + '</small></span><b>' + x[2] + '</b></div>'; }).join('') + '</div>' +
-    '<div class="xc" style="margin-top:12px"><div class="no">怎麼上課</div><ul class="steps" style="margin:6px 0 0"><li>購買課程、匯款回報末五碼</li><li>島主確認款項後，LINE 會收到開通通知</li><li>回到這一頁，輸入手機，自己選三堂的時間（三個月內上完）</li><li>要改時間，按那一堂的「改時間」，系統直接幫你改好</li></ul></div>' +
-    '<div class="xc" style="margin-top:12px;background:#fbefe6"><div class="no">學員專屬加購</div><h3 style="margin:4px 0 6px">十二支整組 5.5 折</h3><p class="ds">上課用的艾薇丹 AD VITAM 十二款能量香氛精油，學員一次帶走整組十二支，享 5.5 折。</p>' +
-    '<div class="pd"><div><small>原價（十二支）</small><b>NT$15,360</b></div><a href="' + lineMsg('我是精油抓周一對一學員，想 5.5 折加購十二支精油整組') + '"><small>學員整組價</small><b>NT$8,448</b></a></div>' +
-    '<p class="note" style="margin:0">每支原價 NT$1,280，整組平均每支只要 NT$704。<b>限十二支整組購買才有學員價</b>，單買幾支照原價。上課時或 LINE 跟島主說就好。</p></div>' +
-    '<a class="btn coral" style="margin-top:14px" href="#/pkg/oil1on1">報名課程</a>' +
-    '<a class="btn ghost" style="margin-top:10px" href="#/academy/stu">已經報名了？到學員專區選上課時間、看講義 →</a>');
-  window.__CS = ss;
+  EV.f = '課程'; var ss = CO_SS; window.__CS = ss;
+  page('events', 'ACADEMY', '<a class="back" href="#/academy">← 島日選課</a><div class="eyebrow">Professional / 一對一專業班</div><h1>精油抓周專業班</h1>' +
+    '<p class="lead">學會一個技能，帶走一個可以引流、可以變現的事業項目。</p>' +
+    '<div class="cgoal"><div><b>①</b><span><strong>學會精油抓周</strong>用三支精油讀懂一個人，聊出他說不出口的事</span></div><div><b>②</b><span><strong>學會行銷的方式</strong>怎麼讓人看見你、願意來找你</span></div><div><b>③</b><span><strong>帶走一個事業項目</strong>可引流、可變現，上完就能開始辦</span></div></div>' +
+    '<div class="cfact"><span>一對一</span><span>三天・7 小時</span><span>自己選時間</span><span>畢業後無限旁聽</span></div>' +
+    '<div class="pd" style="margin:14px 0 6px"><div><small>課程費用</small><b>NT$6,800</b></div><a href="#/pkg/oil1on1"><small>現在報名</small><b>報名 →</b></a></div>' +
+    '<a class="btn ghost" style="margin:4px 0 18px" href="#/academy/stu">已經報名了？到學員專區 →</a>' +
+    '<div class="xc"><div class="no">三天課程</div>' + ss.map(function (x) { return '<div class="sp-pr"><span><b>' + x[1] + '</b><br><small class="note">' + x[3] + '</small></span><b>' + x[2] + '</b></div>'; }).join('') + '</div>' +
+    '<div class="xc" style="margin-top:12px"><div class="no">報名之後</div><ul class="steps" style="margin:6px 0 0"><li>報名、匯款，回報帳號末五碼</li><li>島主確認後，LINE 會收到開通通知</li><li>到「學員專區」輸入手機，自己選三天的上課時間（三個月內上完）</li><li>每一堂都有回家作業，在學員專區看、用 LINE 交</li><li>上完課，看「旁聽月曆」，有人上課的日子隨時回來旁聽，不用再付費</li></ul></div>' +
+    '<div class="xc" style="margin-top:12px;background:#fbefe6"><div class="no">學員專屬加購</div><h3 style="margin:4px 0 6px">十二支精油整組 5.5 折</h3><p class="ds">上課用的艾薇丹 AD VITAM 十二款能量香氛精油，學員一次帶走整組十二支，享 5.5 折。</p>' +
+    '<div class="pd"><div><small>原價（十二支）</small><b>NT$15,360</b></div><a href="' + lineMsg('我是精油抓周專業班學員，想 5.5 折加購十二支精油整組') + '"><small>學員整組價</small><b>NT$8,448</b></a></div>' +
+    '<p class="note" style="margin:0">每支原價 NT$1,280，整組平均每支 NT$704。<b>限十二支整組購買才有學員價</b>，單買照原價。</p></div>' +
+    '<a class="btn coral" style="margin-top:16px" href="#/pkg/oil1on1">報名精油抓周專業班</a>');
 }
 // 島主 12/25：學員不用跳頁、不用再填資料——在這裡點「選時間」→ 點日期 → 點時間 → 按確定，就排好
 var CP = {}, CO_MIN = {oilc1: 150, oilc2: 150, oilc3: 120}, WD = '日一二三四五六';
@@ -853,10 +858,42 @@ function coLoad() {
     L.innerHTML = '<h3>' + esc(r.name) + '，你的三堂課</h3><p class="note" style="color:#cfd6cf">按「選時間」，點日期、點時間，再按確定就排好了。</p>' + window.__CS.map(function (x, i) { var b = r.s[i];
       return '<div class="stf" style="flex-wrap:wrap"><span><b>' + x[1] + '</b>（' + x[2] + '）<br><small>' + (b ? '📅 ' + esc(b.label) : '還沒選時間') + '</small></span><span>' + (b ? '<a href="#/change/' + encodeURIComponent(b.code) + '">改時間</a>' : '<button type="button" class="btn coral" style="padding:8px 14px" data-cop="' + i + '">選時間</button>') + '</span><div id="coP' + i + '" style="width:100%"></div></div>'; }).join('') +
       ((r.files || []).length ? '<h3 style="margin-top:18px">📄 我的講義</h3>' + r.files.map(function (f) { return '<div class="stf"><b>' + esc(f.name) + '</b><span><a target="_blank" rel="noopener" href="' + f.view + '">線上看</a>　<a href="' + f.down + '">下載</a></span></div>'; }).join('') : '');
+    L.insertAdjacentHTML('beforeend', '<div id="coHw"></div><div id="coCal"></div>'); coExtra(ph, r);
     var first = window.__CS.map(function (x, i) { return r.s[i] ? -1 : i; }).filter(function (i) { return i >= 0; })[0];
     if (first != null) coPick(first);  // 自動打開第一堂還沒排的
   }).catch(function () { L.innerHTML = ''; err.hidden = false; err.textContent = '連線失敗，請再試一次。'; });
 }
+// 回家作業＋旁聽月曆
+function coExtra(ph, me) {
+  api('courseAuditCal', [ph]).then(function (r) {
+    if (!r.ok) return; var hw = r.hw || {};
+    $('coHw').innerHTML = '<h3 style="margin-top:20px">📝 回家作業</h3>' + CO_SS.map(function (x, i) { var t = hw[i + 1];
+      return '<div class="hw"><b>' + x[1] + '</b>' + (t ? '<p>' + esc(t).replace(/\n/g, '<br>') + '</p><a href="' + lineMsg('📝 交作業｜' + x[1] + '\n') + '">用 LINE 交作業 →</a>' : '<p class="note" style="color:#cfd6cf">上完這一堂，島主會放上作業。</p>') + '</div>'; }).join('');
+    var by = {}; r.list.forEach(function (x) { (by[x.date] = by[x.date] || []).push(x); });
+    var mine = {}; (r.mine || []).forEach(function (k) { mine[k] = 1; });
+    var now = new Date(Date.now() + 8 * 36e5), html = '<h3 style="margin-top:20px">👂 旁聽月曆</h3><p class="note" style="color:#cfd6cf">有亮點的日子有人在上課。上完課的你，點一下就能登記回來旁聽，不用再付費。</p>';
+    for (var mo = 0; mo < 3; mo++) {
+      var y = now.getUTCFullYear(), m = now.getUTCMonth() + mo; y += Math.floor(m / 12); m = m % 12;
+      var first = new Date(Date.UTC(y, m, 1)).getUTCDay(), days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      html += '<div class="mcal"><div class="mh">' + y + ' 年 ' + (m + 1) + ' 月</div><div class="mg">' + '日一二三四五六'.split('').map(function (w) { return '<i>' + w + '</i>'; }).join('');
+      for (var k = 0; k < first; k++) html += '<span></span>';
+      for (var d = 1; d <= days; d++) { var ds = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2); html += by[ds] ? '<button type="button" class="on" data-aud="' + ds + '">' + d + '</button>' : '<span>' + d + '</span>'; }
+      html += '</div></div>';
+    }
+    html += '<div id="audBox">' + (r.list.length ? '' : '<p class="note" style="color:#cfd6cf">接下來三個月還沒有人排課，有新的會亮起來。</p>') + '</div>';
+    $('coCal').innerHTML = html; CO.aud = by; CO.mine = mine;
+  });
+}
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('button'); if (!t) return;
+  if (t.dataset.aud) {
+    var d = t.dataset.aud; [].forEach.call(document.querySelectorAll('[data-aud]'), function (x) { x.classList.toggle('sel', x === t); });
+    $('audBox').innerHTML = CO.aud[d].map(function (x) { var k = d + ' ' + x.start, done = CO.mine[k];
+      return '<div class="stf"><span><b>' + d.slice(5).replace('-', '/') + ' ' + x.start + '–' + x.end + '</b><br><small>' + esc(x.day) + '</small></span><span>' + (done ? '✓ 已登記' : '<button type="button" class="btn coral" style="padding:8px 12px" data-audgo="' + k + '">我要旁聽</button>') + '</span></div>'; }).join('');
+  }
+  if (t.dataset.audgo) { var p = t.dataset.audgo.split(' '); t.disabled = true; t.textContent = '登記中…';
+    api('courseAudit', [CO.phone, p[0], p[1]]).then(function (r) { if (!r.ok) { t.disabled = false; t.textContent = '再試一次'; alert(r.error); return; } CO.mine[t.dataset.audgo] = 1; t.outerHTML = '✓ 已登記，LINE 會收到通知'; }); }
+});
 function coPick(i) {
   [].forEach.call(document.querySelectorAll('[id^=coP]'), function (x) { x.innerHTML = ''; });
   CP = {i: i, key: window.__CS[i][0], date: null, start: null};
