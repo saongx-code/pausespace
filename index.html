@@ -467,6 +467,12 @@ function vBook(key) {
 }
 // 限定期間的項目（例如歲末讀流年 12/1–1/30）：只列出開放期間內的日期
 function svDates(s) {
+  if (s && s.cat === 'course') {  // 一對一課程三個月內上完：可以選未來 90 天（島主 12/25）
+    var out = [], t0 = Date.now() + 8 * 36e5;
+    for (var i = 0; i < 90; i++) { var d = new Date(t0 + i * 864e5), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+      out.push({date: y + '-' + ('0' + m).slice(-2) + '-' + ('0' + dd).slice(-2), label: m + '/' + dd, dow: '日一二三四五六'.charAt(d.getUTCDay())}); }
+    return out;
+  }
   return B.dates.filter(function (d) { return !s || ((!s.from || d.date >= s.from) && (!s.to || d.date <= s.to)); });
 }
 function drawDates() {
@@ -479,10 +485,10 @@ var SVC_FROM = '12:00'; // 島主療程最早 12:00 開始（空間租借不受�
 function loadTimes() {
   $('times').innerHTML = '<p class="note">讀取可預約時間…</p>';
   var want = ST.date;
-  api('getSlots', [want]).then(function (sl) {
+  api('getSlots', [want, ST.svc && ST.svc.cat === 'course' ? 1 : 0]).then(function (sl) {
     if (ST.date !== want || !$('times')) return;  // 客人已離開這頁就不寫
     // 12/24：島主在沐吧櫃台值班的時段，只開放獨處（岩盤浴、花草精靈浴）與靈（占卜、潛意識）
-    var okShift = ST.svc && (ST.svc.cat === 'metime' || ST.svc.cat === 'soul');
+    var okShift = ST.svc && (ST.svc.cat === 'metime' || ST.svc.cat === 'soul' || ST.svc.cat === 'course');
     var fit = sl.filter(function (x) { if (x.start < SVC_FROM) return false; if (!ST.svc) return true; var f = okShift ? x.fit : (x.shift ? 0 : (x.fitAll == null ? x.fit : x.fitAll)); return f >= ST.svc.min; });
     $('times').innerHTML = fit.length ? '<div class="times">' + fit.map(function (x) { return '<button type="button" class="tm' + (x.start === ST.start ? ' on' : '') + '" data-t="' + x.start + '" data-fit="' + x.fit + '">' + x.start + '</button>'; }).join('') + '</div><p class="note" style="margin-top:8px">已扣除療程前後的整理時間。</p>'
       : '<p class="note">這天已經沒有適合的時段，換一天看看。</p>';
