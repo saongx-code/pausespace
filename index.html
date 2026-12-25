@@ -902,9 +902,11 @@ function coRender() {
   h += '<div id="audBox">' + ((c.cal || []).length ? '' : '<p class="note" style="' + lt + '">接下來三個月還沒有人排課，你可以當第一個，在下面「我的三堂」選時間。</p>') + '</div></div>';
   // ① 上課時間
   h += '<div id="cS"><h3 style="margin-top:22px">📅 我的三堂課</h3><p class="note" style="' + lt + '">按「選時間」，點日期、點時間，再按確定就排好了。</p>' + c.days.map(function (d, i) { var b = d.booked;
-    return '<div class="stf" style="flex-wrap:wrap"><span><b>' + esc(d.name) + '</b>（' + (d.min / 60) + ' 小時）<br><small>' + (b ? '📅 ' + esc(b.label) : '還沒選時間') + '</small></span><span>' + (b ? '<a href="#/change/' + encodeURIComponent(b.code) + '">改時間</a>' : '<button type="button" class="btn coral" style="padding:8px 14px" data-cop="' + i + '">選時間</button>') + '</span><div id="coP' + i + '" style="width:100%"></div></div>'; }).join('') + '</div>';
+    return '<div class="stf" style="flex-wrap:wrap"><span><b>' + esc(d.name) + '</b>（' + (d.min / 60) + ' 小時）<br><small>' + (b ? '📅 ' + esc(b.label) : '還沒選時間') + '</small></span><span>' + (b && b.manual ? '<small>島主已排好</small>' : b ? '<a href="#/change/' + encodeURIComponent(b.code) + '">改時間</a>' : '<button type="button" class="btn coral" style="padding:8px 14px" data-cop="' + i + '">選時間</button>') + '</span><div id="coP' + i + '" style="width:100%"></div></div>'; }).join('') + '</div>';
   // ② 回家作業：在這裡寫、按交出
-  h += '<div id="cH"><h3 style="margin-top:22px">📝 回家作業</h3><p class="note" style="' + lt + '">在這裡寫好按「交作業」，島主會收到並在這裡回覆你（LINE 也會通知）。</p>' + c.days.map(function (d, i) {
+  var af = (r.after || []).filter(function (x) { return x.course === c.name; });
+  h += '<div id="cH"><h3 style="margin-top:22px">📝 回家作業</h3><p class="note" style="' + lt + '">在這裡寫好按「交作業」，島主會收到並在這裡回覆你（LINE 也會通知）。</p>' +
+    af.map(function (x) { return '<div class="hwsub" style="border:1px solid #e3c3a6"><small>🌿 島主課後給你的（' + esc(x.date) + '｜' + esc(x.days) + '）</small>' + (x.note ? '<p>💬 ' + esc(x.note).replace(/\n/g, '<br>') + '</p>' : '') + (x.hw ? '<p>📝 ' + esc(x.hw).replace(/\n/g, '<br>') + '</p>' : '') + '</div>'; }).join('') + c.days.map(function (d, i) {
     var subs = d.subs || [];
     return '<div class="hw"><b>' + esc(d.name) + '</b>' + (d.hw ? '<p>' + esc(d.hw).replace(/\n/g, '<br>') + '</p>' +
       subs.map(function (x) { return '<div class="hwsub"><small>你在 ' + esc(x.at) + ' 交的</small><p>' + esc(x.text).replace(/\n/g, '<br>') + '</p>' + (x.reply ? '<div class="hwre"><small>🌿 島主回覆</small><p>' + esc(x.reply).replace(/\n/g, '<br>') + '</p></div>' : '<small style="color:#e3c3a6">島主還沒回覆</small>') + '</div>'; }).join('') +
