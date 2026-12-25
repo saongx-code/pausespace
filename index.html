@@ -458,7 +458,7 @@ function svList(ret) {
 function vServices(k0) {
   var rows = SV_ORDER.map(function (k, ix) {
     var m = SV_CAT[k]; SV.i = ix; var more = svList(true);
-    return {id: k, wide: 1, th: svIconUri(k), big: IMG['series_' + k] || 'kv/series_' + k + '.jpg' + KV_V, pos: '50% 50%', sub: m.en + '・' + SV.n + ' 項', title: m.zh, em: m.line, more: '<div style="margin-top:6px">' + more + '</div>', open: k === k0};
+    return {id: k, wide: 1, th: 'kv/li/sv_' + k + '.png?v=1', big: IMG['series_' + k] || 'kv/series_' + k + '.jpg' + KV_V, pos: '50% 50%', sub: m.en + '・' + SV.n + ' 項', title: m.zh, em: m.line, more: '<div style="margin-top:6px">' + more + '</div>', open: k === k0};
   });
   page('services', 'ISLAND SERVICE',
     '<div class="eyebrow">Reset / Pause Space</div><h1>預約療癒</h1>' +
@@ -897,7 +897,8 @@ function liKey(r) {
   var k = LI_ID[r.id]; if (k) return k; var t = (r.title || '') + (r.sub || '');
   return /滿月|月/.test(t) ? 'moon' : /精油|抓周/.test(t) ? 'drop' : /面膜|保養|皮膚|美/.test(t) ? 'mask' : /攝影|手機/.test(t) ? 'phone' : /占卜|流年|牌/.test(t) ? 'card' : /岩盤|浴/.test(t) ? 'bath' : /祭|慶|跨年|圍爐|派對/.test(t) ? 'fire' : /禮|福利/.test(t) ? 'gift' : 'leaf';
 }
-function liUri(k) { return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#eef7f5"/><circle cx="48" cy="48" r="34" fill="#fbf8f2"/><g transform="translate(16 16)" fill="none" stroke="#1f5a58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + LI[k] + '</g></svg>'); }
+function liUri(k) { return 'kv/li/' + k + '.png?v=1'; }
+function liUriOld(k) { return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#eef7f5"/><circle cx="48" cy="48" r="34" fill="#fbf8f2"/><g transform="translate(16 16)" fill="none" stroke="#1f5a58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + LI[k] + '</g></svg>'); }
 function mlList(rows) {
   rows.forEach(function (r) { var k = liKey(r); if (k) r.th = liUri(k); });
   return '<div class="ml">' + rows.map(function (r) {
