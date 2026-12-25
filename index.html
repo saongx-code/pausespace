@@ -135,6 +135,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .actab{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 0 4px;border:1px solid var(--deep);border-radius:999px;overflow:hidden}.actab a{text-align:center;padding:10px 0;text-decoration:none;color:var(--deep);font-size:15px}.actab a.on{background:var(--deep);color:#f3efe6}
 .stuid{display:block;background:#fbefe6;border:1px solid #e3c3a6;border-radius:14px;padding:12px 14px;margin:12px 0}.stuid b{display:block;font-size:15px;color:#b5532f;margin-bottom:4px}.stuid span{font-size:13px;line-height:1.7;color:#5b574f}.stuid strong{color:var(--ink)}
 .mg button em{display:block;font-style:normal;font-size:10px;line-height:1.2;font-weight:normal}.mg button.on{padding:4px 0}.clg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#e3c3a6;margin:4px 0}
+.pubcal{background:#2a3530;color:#f3efe6;border-radius:18px;padding:14px;margin:12px 0}.pubcal .no{color:#e3c3a6}.pubcal .note{color:#cfd6cf}
 .cjump{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}.cjump a{text-align:center;font-size:12px;padding:8px 2px;border:1px solid rgba(255,255,255,.25);border-radius:10px;color:#f3efe6;text-decoration:none}
 .cbtn{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid #e3c3a6;background:none;color:#e3c3a6}.cbtn.on{background:#e3c3a6;color:#2a3530}
 .hw textarea{width:100%;box-sizing:border-box;min-height:90px;border-radius:12px;border:0;padding:10px;font:inherit;font-size:15px;margin:8px 0 6px}.hwsub{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;margin:8px 0}.hwsub p{margin:4px 0}.hwre{border-left:3px solid #e3c3a6;padding-left:8px;margin-top:6px}
@@ -842,6 +843,7 @@ function vCourse() {
   EV.f = '課程'; var ss = CO_SS; window.__CS = ss;
   page('events', 'ACADEMY', '<a class="back" href="#/academy">← 島日選課</a><div class="eyebrow">Professional / 一對一專業班</div><h1>精油抓周專業班</h1>' +
     '<p class="lead">學會一個技能，帶走一個可以引流、可以變現的事業項目。</p>' +
+    '<div class="pubcal"><div class="no">🗓 排課月曆</div><p class="note" style="margin:2px 0 6px">有標字的日子有人在上課。報名後可以選同一天一起上，上完也能隨時回來旁聽。</p><div id="pcal"><p class="note">讀取中…</p></div></div>' +
     '<div class="cgoal"><div><b>①</b><span><strong>學會精油抓周</strong>用三支精油讀懂一個人，聊出他說不出口的事</span></div><div><b>②</b><span><strong>學會行銷的方式</strong>怎麼讓人看見你、願意來找你</span></div><div><b>③</b><span><strong>帶走一個事業項目</strong>可引流、可變現，上完就能開始辦</span></div></div>' +
     '<div class="cfact"><span>一對一</span><span>三天・7 小時</span><span>自己選時間</span><span>畢業後無限旁聽</span></div>' +
     '<div class="pd" style="margin:14px 0 6px"><div><small>課程費用</small><b>NT$6,800</b></div><a href="#/pkg/oil1on1"><small>現在報名</small><b>報名 →</b></a></div>' +
@@ -854,6 +856,20 @@ function vCourse() {
     '<p class="note" style="margin:0">每支原價 NT$1,280，整組平均每支 NT$704。<b>限十二支整組購買才有學員價</b>，單買照原價。</p></div>' +
     '<div class="stuid"><b>🎓 繳費後，到「學員專區」自己選上課時間</b><span>你的<strong>學員編號就是報名時填的手機號碼</strong>。島主確認收款後，LINE 會收到開通通知；之後到「島日選課 → 學員專區」輸入手機，就能選時間、交作業、看講義、登記旁聽。</span></div>' +
     '<a class="btn coral" style="margin-top:16px" href="#/pkg/oil1on1">報名精油抓周專業班</a>');
+  api('courseCal', []).then(function (r) { var b = $('pcal'); if (!b || !r.ok) return; b.innerHTML = calHtml(r.list, 2) + '<div class="clg" style="color:#8a6a55">植物＝DAY 1　讀人＝DAY 2　行銷＝DAY 3　抓周＝100 人精油抓周</div>'; }).catch(function () {});
+}
+function calHtml(list, n) {
+  var by = {}; list.forEach(function (x) { (by[x.date] = by[x.date] || []).push(x); });
+  var now = new Date(Date.now() + 8 * 36e5), h = '';
+  for (var mo = 0; mo < n; mo++) {
+    var y = now.getUTCFullYear(), m = now.getUTCMonth() + mo; y += Math.floor(m / 12); m = m % 12;
+    var f0 = new Date(Date.UTC(y, m, 1)).getUTCDay(), days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    h += '<div class="mcal"><div class="mh">' + y + ' 年 ' + (m + 1) + ' 月</div><div class="mg">' + '日一二三四五六'.split('').map(function (w) { return '<i>' + w + '</i>'; }).join('');
+    for (var k = 0; k < f0; k++) h += '<span></span>';
+    for (var dd = 1; dd <= days; dd++) { var ds = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + dd).slice(-2); h += by[ds] ? '<button type="button" class="on">' + dd + by[ds].map(function (x) { return '<em>' + (CO_TAG[x.key] || '課') + '</em>'; }).join('') + '</button>' : '<span>' + dd + '</span>'; }
+    h += '</div></div>';
+  }
+  return h;
 }
 // 島主 12/25：學員不用跳頁、不用再填資料——在這裡點「選時間」→ 點日期 → 點時間 → 按確定，就排好
 var CP = {}, WD = '日一二三四五六', CO_TAG = {oilc1: '植物', oilc2: '讀人', oilc3: '行銷', oil100: '抓周', resetc1: '技術', resetc2: '服務', resetc3: '創業'};
