@@ -876,7 +876,30 @@ function evHref(x) { return x.id === 'oil' ? '#/join/oil' : '#/events/' + x.id; 
 var TH = {homecare: 'gift_sumei', face: 'ev_face', love1206: 'ev_love1206', oil: 'ev_oil', moon: 'events', mens: 'ev_mens', g_oil: 'oil', g_indiba: 'indiba', g_sumei: 'gift_sumei', g_mens: 'perk'};
 var POS = {homecare: '50% 45%', face: '50% 25%', love1206: '50% 30%', oil: '50% 55%', mens: '50% 28%', g_sumei: '50% 45%'};
 function thumb(k, big) { return TH[k] ? 'kv/th_' + TH[k] + '.jpg' + KV_V : big; }
+// 島主 12/25：點進去前的小圖一律改成小圖標（點開後才看海報）
+var LI = {
+  drop: '<path d="M26 14h12M28 14v6l-4 6v24a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V26l-4-6v-6"/><path d="M24 36h16"/>',
+  face: '<path d="M32 10c-10 0-16 8-16 18 0 12 7 24 16 24s16-12 16-24c0-10-6-18-16-18z"/><path d="M25 28h3M36 28h3M28 41c2 2 6 2 8 0"/>',
+  mask: '<path d="M32 9c-12 0-19 9-19 20 0 13 8 26 19 26s19-13 19-26c0-11-7-20-19-20z"/><ellipse cx="24.5" cy="29" rx="4" ry="2.4"/><ellipse cx="39.5" cy="29" rx="4" ry="2.4"/><path d="M27 43h10"/><path d="M30 34v3"/>',
+  phone: '<rect x="20" y="8" width="24" height="48" rx="5"/><path d="M29 13h6"/><circle cx="32" cy="50" r="1.6"/><circle cx="32" cy="30" r="6"/>',
+  heart2: '<path d="M24 46S10 37 10 27a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 10-14 19-14 19z"/><circle cx="46" cy="40" r="8"/><path d="M46 36v8M43.5 38.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
+  moon: '<circle cx="32" cy="32" r="16"/><path d="M26 26a3 3 0 1 0 0 .1M38 37a2 2 0 1 0 0 .1M34 24a1.5 1.5 0 1 0 0 .1"/><path d="M12 52h40"/>',
+  fire: '<path d="M32 12c4 8 12 12 12 22a12 12 0 0 1-24 0c0-6 4-8 5-14 3 3 4 6 4 8 2-4 3-10 3-16z"/><path d="M18 54l28-6M18 48l28 6"/>',
+  wave: '<path d="M10 26c6-6 10-6 16 0s10 6 16 0 10-6 16 0M10 38c6-6 10-6 16 0s10 6 16 0 10-6 16 0"/>',
+  bath: '<path d="M12 32h40v6a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z"/><path d="M18 32V16a5 5 0 0 1 10 0"/><path d="M20 50l-3 5M44 50l3 5"/>',
+  card: '<rect x="18" y="10" width="28" height="44" rx="4"/><path d="M32 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+  gift: '<rect x="14" y="26" width="36" height="26" rx="2"/><path d="M12 20h40v6H12zM32 20v32M32 20c-6-10-14-6-10 0M32 20c6-10 14-6 10 0"/>',
+  leaf: '<path d="M14 50C14 26 30 14 52 12c0 24-14 38-38 38z"/><path d="M14 50L38 26"/>'
+};
+var LI_ID = {oil1: 'drop', oil: 'drop', face: 'face', homecare: 'mask', sumei: 'mask', photo: 'phone', love1206: 'heart2', moon: 'moon', indiba: 'wave', mens: 'bath', rock10: 'bath', enzyme8: 'mask', liunian: 'card', season: 'leaf'};
+function liKey(r) {
+  if (SV_ICON[r.id]) return null;
+  var k = LI_ID[r.id]; if (k) return k; var t = (r.title || '') + (r.sub || '');
+  return /滿月|月/.test(t) ? 'moon' : /精油|抓周/.test(t) ? 'drop' : /面膜|保養|皮膚|美/.test(t) ? 'mask' : /攝影|手機/.test(t) ? 'phone' : /占卜|流年|牌/.test(t) ? 'card' : /岩盤|浴/.test(t) ? 'bath' : /祭|慶|跨年|圍爐|派對/.test(t) ? 'fire' : /禮|福利/.test(t) ? 'gift' : 'leaf';
+}
+function liUri(k) { return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#eef7f5"/><circle cx="48" cy="48" r="34" fill="#fbf8f2"/><g transform="translate(16 16)" fill="none" stroke="#1f5a58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + LI[k] + '</g></svg>'); }
 function mlList(rows) {
+  rows.forEach(function (r) { var k = liKey(r); if (k) r.th = liUri(k); });
   return '<div class="ml">' + rows.map(function (r) {
     return '<div class="ml-row' + (r.soon ? ' soon' : '') + (r.open ? ' open' : '') + '" data-ml="' + esc(r.id) + '"><img src="' + r.th + '" alt="" loading="lazy"><div class="t"><small>' + esc(r.sub || '') + '</small><b>' + esc(r.title) + '</b>' + (r.em ? '<em>' + esc(r.em) + '</em>' : '') + (r.tags ? '<div class="tg">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '</div><button type="button" class="ml-pm" aria-label="展開">' + (r.open ? '−' : '+') + '</button></div>' +
       '<div class="ml-card">' + (r.tags ? '<div class="tg" style="margin:0 0 12px">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '<div class="ml-art' + (r.wide ? ' wide' : '') + '"><img src="' + r.big + '" alt="' + esc(r.title) + '" loading="lazy" style="object-position:' + (r.pos || '50% 30%') + '"></div>' + (r.desc ? '<p class="ds">' + esc(r.desc) + '</p>' : '') + (r.more || '') + (r.href ? '<a class="btn coral" href="' + r.href + '">' + esc(r.cta || '看完整內容／報名') + ' →</a>' : '') + '</div>';
