@@ -286,6 +286,10 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 <script>
 var EXEC = 'https://script.google.com/macros/s/AKfycbyvrueVSHIvLrRh_g-guanQgFqs_i6ih_El0nZsVu4iSXyQfT628P3nWqzcI18Vv0MZ/exec';
 var LINE_ID = '@010ievox';
+// 島主 12/26：LINE 收到的「看全部學員」專屬連結（#/academy/stu?t=…）→ 記在這台裝置，網址恢復乾淨
+(function () { var m = location.hash.match(/[?&]t=([a-f0-9]{20,})/); if (!m) return;
+  try { localStorage.setItem('ps_owner_tok', m[1]); localStorage.setItem('ps_co_phone', '0963183093'); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/[?&]t=[a-f0-9]+/, '')); })();
 var GRACE_URL = 'https://lin.ee/OWfpkuz';
 var KV_V = '?v=1226';
 var IMG = {
@@ -997,7 +1001,7 @@ var CP = {}, WD = '日一二三四五六', CO_TAG = {oilc1: '植物', oilc2: '�
 // 🎓 學員專區（島主 12/25）：學員編號＝手機；報名過哪幾門專業班，就出現哪幾門的欄位：上課時間｜回家作業｜旁聽月曆｜講義
 function coLoad() {
   var ph = $('coPh').value.trim().replace(/\D/g, ''), err = $('coErr'), L = $('coL'); CO.phone = ph; err.hidden = true; L.innerHTML = '<p class="note">查詢中…</p>';
-  var bk = ''; try { bk = localStorage.getItem('bk') || ''; } catch (e) {}
+  var bk = ''; try { bk = localStorage.getItem('ps_owner_tok') || localStorage.getItem('bk') || ''; } catch (e) {}
   api('courseMine', [ph, bk]).then(function (r) {
     if (!r.ok) { L.innerHTML = ''; err.hidden = false; err.textContent = r.error; return; }
     try { localStorage.setItem('ps_co_phone', ph); } catch (e) {}
