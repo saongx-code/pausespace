@@ -1,0 +1,16 @@
+name: 邀請卡日曆頁
+on:
+  schedule: [{cron: '17 18 */7 * *'}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow lunar_python
+      - run: |
+          python3 desk/cardkit/calpage.py $(TZ=Asia/Taipei date +%F) 60
+          find kv/cal -name '*.jpg' -mtime +0 | while read f; do d=$(basename $f .jpg); [ "$d" -lt "$(TZ=Asia/Taipei date -d '-3 days' +%Y%m%d)" ] && git rm -q "$f" || true; done
+          git config user.name 'calpage-bot'; git config user.email 'actions@users.noreply.github.com'
+          git add kv/cal; git diff --cached --quiet || (git commit -qm '日曆頁：補上未來 60 天' && git push -q)
