@@ -227,7 +227,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .ml{border-top:1px solid var(--line);margin:8px 0 4px;max-width:640px}
 .ml-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ml-row.soon{opacity:.55}
-.ml-row img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none;background:#e9e4da}
+.ml-row img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none;background:#e9e4da}.ml-row img[src^="kv/li/"]{box-shadow:0 1px 1px rgba(31,90,88,.12),0 4px 6px -1px rgba(31,90,88,.22),0 9px 14px -6px rgba(31,90,88,.28);background:none}
 .ml-row .t{flex:1;min-width:0}.ml-row small{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em}
 .ml-row b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.35;margin:1px 0}.ml-row em{display:block;font-style:normal;font-size:13px;color:#a2643f}
 .ml-pm{width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;line-height:1;flex:none;padding:0}
@@ -317,12 +317,12 @@ var EVENTS = [
       '<tr><td>第三季<br><span class="note">生命成熟</span></td><td>7/18 雄鹿月・力量｜8/16（一）鱘魚月・時間｜9/16 收穫月・豐盛（中秋）</td></tr>' +
       '<tr><td>第四季<br><span class="note">重建秩序</span></td><td>10/16（六）獵人月・選擇｜11/14 海狸月・建造｜12/13 寒月・傳承</td></tr></table>' +
       '<p class="note">每場限 20 位，線上報名後馬上知道有沒有報到。</p>', cta: ['報名滿月儀式（限 20 位）', ''], href: '#/join/moon'},
-  {id: 'homecare', tags: ['#居家保養', '#跨界合作', '#保養入門'], img: 'beauty', poster: 'kv/beauty.jpg', kind: '課程', tag: '跨界合作・日期公布中', title: '居家保養課', sub: '在家也能好好照顧自己的皮膚：簡單的步驟、對的方法，讓保養變成生活裡的小儀式。', when: '日期公布中', price: '公布中', place: 'PAUSE SPACE 島上', who: '島主項項', fit: ['不知道怎麼保養', '想用簡單的方法照顧自己'], body: '<p>日期確定後會公布在這裡。想第一個知道，可以先用 LINE 跟島主說一聲。</p>', cta: ['想第一個知道開課時間', '我想第一個知道「居家保養課」開課時間']},
+  {id: 'homecare', tags: ['#居家保養', '#跨界合作', '#保養入門'], off: true /* 島主 12/25：還沒上線，先不擺 */, img: 'beauty', poster: 'kv/gift_sumei.jpg', kind: '課程', tag: '跨界合作・日期公布中', title: '居家保養課', sub: '在家也能好好照顧自己的皮膚：簡單的步驟、對的方法，讓保養變成生活裡的小儀式。', when: '日期公布中', price: '公布中', place: 'PAUSE SPACE 島上', who: '島主項項', fit: ['不知道怎麼保養', '想用簡單的方法照顧自己'], body: '<p>日期確定後會公布在這裡。想第一個知道，可以先用 LINE 跟島主說一聲。</p>', cta: ['想第一個知道開課時間', '我想第一個知道「居家保養課」開課時間']},
   {id: 'photo', tags: ['#手機攝影', '#公開課', '#不敢入鏡', '#生活記錄'], dates: ['2026-12-17'], img: 'photo', poster: 'kv/ev_photo.jpg', kind: '課程', tag: '跨界合作・日期公布中', when: '日期公布中', price: '公開課 NT$350・主題講座 NT$1,000', place: '穿BAR｜信義區忠孝東路五段17之1號3樓', cap: '公開課限 20 位', fit: ['不敢入鏡', '想拍出自己的樣子', '想用手機記錄生活'], title: '手機攝影課', sub: '從看見自己開始，練習用手機記錄光線、生活與眼前的人。',
     body: '<p><b>手機攝影系列有兩種：</b></p><table class="moon"><tr><td><b>公開課</b><br><span class="note">NT$350</span></td><td>第一次接觸、想先體驗。看自己（自拍、姿勢、站進畫面）× 看世界（光線、背景、構圖），現場互相拍、當場調。<br><b>12/17（四）19:30–21:00｜穿BAR｜限 20 位</b></td></tr>' +
       '<tr><td><b>主題講座</b><br><span class="note">NT$1,000</span></td><td>小班深入一個主題：五感散步、拍陌生人（聽一件心事，拍一張照片）…<br><b>1/16（六）14:00–16:30｜看自己：人像與自拍｜島上｜限 8 位</b><br><a href="#/join/photo0116">→ 報名 1/16 主題講座（NT$1,000）</a></td></tr></table>' +
       '<p class="note">上完課可享「課後福利」：岩盤浴加 NT$100 就能多做皮膚管理（90 分鐘 NT$1,000）。</p><p class="note">報名後不退費、可轉讓；若取消開課全額退費。</p>', cta: ['報名 12/17 公開課（NT$350）', ''], href: '#/join/photo1217'},
-  {id: 'face', tags: ['#美容師創業', '#臉部照護', '#小班制'], dates: ['2027-12-31'], img: 'face', poster: 'kv/beauty.jpg', kind: '課程', tag: '一對一・陪你建立商業體系', title: 'RESET 美容師專業班', sub: '學會臉部照護技術，也學會經營：服務流程、定價、第一批客人，讓你的美容工作室自己運作起來。', when: '三天・報名後到學員專區自己選時間', price: 'NT$9,800', place: 'PAUSE SPACE 島上', cap: '一對一', who: '島主項項', fit: ['想成為美容師', '準備開個人工作室', '想要有人陪你把技術變成生意'],
+  {id: 'face', tags: ['#美容師創業', '#臉部照護', '#小班制'], dates: ['2027-12-31'], img: 'face', poster: 'kv/ev_face.jpg', kind: '課程', tag: '一對一・陪你建立商業體系', title: 'RESET 美容師專業班', sub: '學會臉部照護技術，也學會經營：服務流程、定價、第一批客人，讓你的美容工作室自己運作起來。', when: '三天・報名後到學員專區自己選時間', price: 'NT$9,800', place: 'PAUSE SPACE 島上', cap: '一對一', who: '島主項項', fit: ['想成為美容師', '準備開個人工作室', '想要有人陪你把技術變成生意'],
     body: '<p><b>不只學技術，島主陪你把這件事變成一個可以自己運作的商業體系。</b></p><ul class="steps"><li>DAY 1｜臉部照護技術</li><li>DAY 2｜服務流程與顧客溝通</li><li>DAY 3｜創業準備與定價</li></ul><p class="note">繳費後到「島日選課 → 學員專區」自己選上課時間，學員編號就是你的手機號碼。上完可以隨時回來旁聽。</p>', cta: ['報名 RESET 美容師專業班', ''], href: '#/pkg/reset3'},
   {id: 'mens', tags: ['#男士保養', '#穿搭', '#型男研究所', '#免費課程'], off: true /* 島主 12/25：整列劃掉 */, dates: ['2026-11-11', '2026-12-09'], img: 'mens', poster: 'kv/ev_mens.jpg', kind: '課程', tag: '男士專班・免費', title: '型男研究所｜男士穿搭 × 肌膚保養', sub: 'STYLE LAB 男士專班課。前半小時 Grace 教穿搭，後一小時島主項項教保養，一個晚上把自己的樣子整理好。', when: '2027 起每月第二、第三個週三 19:30–21:00（19:00 入場）', price: '免費報名',  place: '台北市信義區忠孝東路五段 17 之 1 號 3 樓', who: 'Grace × 島主項項', fit: ['不知道怎麼保養', '不知道怎麼穿', '想看起來更有精神'],
     body: '<p>2027 年起，每個月兩堂，可以只報一堂，也可以兩堂都來：</p><p><b>每月第二個週三 19:30–21:00｜穿搭｜Grace</b><br>穿搭觀念與場合搭配、質感細節與實用示範</p><p><b>每月第三個週三 19:30–21:00｜保養｜島主項項</b><br>肌膚保養觀念與日常流程、保養體驗與 QA 交流</p><p class="note">上完課可享「課後福利」：岩盤浴加 NT$100 就能多做皮膚管理（90 分鐘 NT$1,000）。上課當天官方 LINE 會傳專屬預約連結給您。</p>', cta: ['報名型男研究所', '我要報名型男研究所'], href: '#/join/mens', cta2: ['預約 Grace 一對一形象諮詢', ''], href2: GRACE_URL},
@@ -464,7 +464,7 @@ function svList(ret) {
 function vServices(k0) {
   var rows = SV_ORDER.map(function (k, ix) {
     var m = SV_CAT[k]; SV.i = ix; var more = svList(true);
-    return {id: k, wide: 1, th: svIconUri(k), big: IMG['series_' + k] || 'kv/series_' + k + '.jpg' + KV_V, pos: '50% 50%', sub: m.en + '・' + SV.n + ' 項', title: m.zh, em: m.line, more: '<div style="margin-top:6px">' + more + '</div>', open: k === k0};
+    return {id: k, wide: 1, th: 'kv/li/sv_' + k + '.png?v=1', big: IMG['series_' + k] || 'kv/series_' + k + '.jpg' + KV_V, pos: '50% 50%', sub: m.en + '・' + SV.n + ' 項', title: m.zh, em: m.line, more: '<div style="margin-top:6px">' + more + '</div>', open: k === k0};
   });
   page('services', 'ISLAND SERVICE',
     '<div class="eyebrow">Reset / Pause Space</div><h1>預約療癒</h1>' +
@@ -879,10 +879,34 @@ function evKey(x) {
 }
 function evHref(x) { return x.id === 'oil' ? '#/join/oil' : '#/events/' + x.id; }
 /* ---------- 清單＋展開：小方圖是主視覺的關鍵圖案，展開後大圖一律 5:4 橫式；海報用 POS 對準主角 ---------- */
-var TH = {love1206: 'ev_love1206', oil: 'ev_oil', moon: 'events', mens: 'ev_mens', g_oil: 'oil', g_indiba: 'indiba', g_sumei: 'gift_sumei', g_mens: 'perk'};
-var POS = {love1206: '50% 30%', oil: '50% 55%', mens: '50% 28%', g_sumei: '50% 45%'};
+var TH = {homecare: 'gift_sumei', face: 'ev_face', love1206: 'ev_love1206', oil: 'ev_oil', moon: 'events', mens: 'ev_mens', g_oil: 'oil', g_indiba: 'indiba', g_sumei: 'gift_sumei', g_mens: 'perk'};
+var POS = {homecare: '50% 45%', face: '50% 25%', love1206: '50% 30%', oil: '50% 55%', mens: '50% 28%', g_sumei: '50% 45%'};
 function thumb(k, big) { return TH[k] ? 'kv/th_' + TH[k] + '.jpg' + KV_V : big; }
+// 島主 12/25：點進去前的小圖一律改成小圖標（點開後才看海報）
+var LI = {
+  drop: '<path d="M26 14h12M28 14v6l-4 6v24a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V26l-4-6v-6"/><path d="M24 36h16"/>',
+  face: '<path d="M32 10c-10 0-16 8-16 18 0 12 7 24 16 24s16-12 16-24c0-10-6-18-16-18z"/><path d="M25 28h3M36 28h3M28 41c2 2 6 2 8 0"/>',
+  mask: '<path d="M32 9c-12 0-19 9-19 20 0 13 8 26 19 26s19-13 19-26c0-11-7-20-19-20z"/><ellipse cx="24.5" cy="29" rx="4" ry="2.4"/><ellipse cx="39.5" cy="29" rx="4" ry="2.4"/><path d="M27 43h10"/><path d="M30 34v3"/>',
+  phone: '<rect x="20" y="8" width="24" height="48" rx="5"/><path d="M29 13h6"/><circle cx="32" cy="50" r="1.6"/><circle cx="32" cy="30" r="6"/>',
+  heart2: '<path d="M24 46S10 37 10 27a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 10-14 19-14 19z"/><circle cx="46" cy="40" r="8"/><path d="M46 36v8M43.5 38.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
+  moon: '<circle cx="32" cy="32" r="16"/><path d="M26 26a3 3 0 1 0 0 .1M38 37a2 2 0 1 0 0 .1M34 24a1.5 1.5 0 1 0 0 .1"/><path d="M12 52h40"/>',
+  fire: '<path d="M32 12c4 8 12 12 12 22a12 12 0 0 1-24 0c0-6 4-8 5-14 3 3 4 6 4 8 2-4 3-10 3-16z"/><path d="M18 54l28-6M18 48l28 6"/>',
+  wave: '<path d="M10 26c6-6 10-6 16 0s10 6 16 0 10-6 16 0M10 38c6-6 10-6 16 0s10 6 16 0 10-6 16 0"/>',
+  bath: '<path d="M12 32h40v6a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z"/><path d="M18 32V16a5 5 0 0 1 10 0"/><path d="M20 50l-3 5M44 50l3 5"/>',
+  card: '<rect x="18" y="10" width="28" height="44" rx="4"/><path d="M32 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+  gift: '<rect x="14" y="26" width="36" height="26" rx="2"/><path d="M12 20h40v6H12zM32 20v32M32 20c-6-10-14-6-10 0M32 20c6-10 14-6 10 0"/>',
+  leaf: '<path d="M14 50C14 26 30 14 52 12c0 24-14 38-38 38z"/><path d="M14 50L38 26"/>'
+};
+var LI_ID = {oil1: 'drop', oil: 'drop', face: 'face', homecare: 'mask', sumei: 'mask', photo: 'phone', love1206: 'heart2', moon: 'moon', indiba: 'wave', mens: 'bath', rock10: 'bath', enzyme8: 'mask', liunian: 'card', season: 'leaf'};
+function liKey(r) {
+  if (SV_ICON[r.id]) return null;
+  var k = LI_ID[r.id]; if (k) return k; var t = (r.title || '') + (r.sub || '');
+  return /滿月|月/.test(t) ? 'moon' : /精油|抓周/.test(t) ? 'drop' : /面膜|保養|皮膚|美/.test(t) ? 'mask' : /攝影|手機/.test(t) ? 'phone' : /占卜|流年|牌/.test(t) ? 'card' : /岩盤|浴/.test(t) ? 'bath' : /祭|慶|跨年|圍爐|派對/.test(t) ? 'fire' : /禮|福利/.test(t) ? 'gift' : 'leaf';
+}
+function liUri(k) { return 'kv/li/' + k + '.png?v=1'; }
+function liUriOld(k) { return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#eef7f5"/><circle cx="48" cy="48" r="34" fill="#fbf8f2"/><g transform="translate(16 16)" fill="none" stroke="#1f5a58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + LI[k] + '</g></svg>'); }
 function mlList(rows) {
+  rows.forEach(function (r) { var k = liKey(r); if (k) r.th = liUri(k); });
   return '<div class="ml">' + rows.map(function (r) {
     return '<div class="ml-row' + (r.soon ? ' soon' : '') + (r.open ? ' open' : '') + '" data-ml="' + esc(r.id) + '"><img src="' + r.th + '" alt="" loading="lazy"><div class="t"><small>' + esc(r.sub || '') + '</small><b>' + esc(r.title) + '</b>' + (r.em ? '<em>' + esc(r.em) + '</em>' : '') + (r.tags ? '<div class="tg">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '</div><button type="button" class="ml-pm" aria-label="展開">' + (r.open ? '−' : '+') + '</button></div>' +
       '<div class="ml-card">' + (r.tags ? '<div class="tg" style="margin:0 0 12px">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '<div class="ml-art' + (r.wide ? ' wide' : '') + '"><img src="' + r.big + '" alt="' + esc(r.title) + '" loading="lazy" style="object-position:' + (r.pos || '50% 30%') + '"></div>' + (r.desc ? '<p class="ds">' + esc(r.desc) + '</p>' : '') + (r.more || '') + (r.href ? '<a class="btn coral" href="' + r.href + '">' + esc(r.cta || '看完整內容／報名') + ' →</a>' : '') + '</div>';
