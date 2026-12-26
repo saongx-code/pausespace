@@ -248,6 +248,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .hs-i{flex:0 0 50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#fff;text-shadow:0 1px 14px rgba(20,60,58,.45)}
 .phero .brand{font-size:24px;color:#fff}
 .hs-t small{font-family:var(--latin);letter-spacing:.32em;font-size:12px;opacity:.9}.hs-t b{font-family:'Noto Serif TC',serif;font-weight:300;font-size:30px;letter-spacing:.2em;margin-top:4px;padding-left:.2em}
+.hs{transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .8s}.phero.ad .hs{opacity:0}.had{position:absolute;inset:0;z-index:2;pointer-events:none}.had a{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;align-items:center;gap:14px;padding:0 20px 8px;color:#fff;text-decoration:none;background:linear-gradient(90deg,rgba(20,60,58,.55),rgba(20,60,58,.25))}.had a.on{opacity:1;pointer-events:auto}.had img{width:82px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:8px;box-shadow:0 6px 16px rgba(10,40,38,.45);flex:none;border:2px solid rgba(255,255,255,.85)}.had span{display:flex;flex-direction:column;min-width:0;text-shadow:0 1px 8px rgba(10,40,38,.5)}.had small{font-size:11px;letter-spacing:.14em;opacity:.92}.had b{font-family:'Noto Serif TC',serif;font-weight:400;font-size:18px;letter-spacing:.04em;line-height:1.35;margin:2px 0}.had em{font-style:normal;font-size:13px;opacity:.95}.hdots{position:absolute;left:0;right:0;bottom:7px;z-index:3;display:flex;gap:5px;justify-content:center}.hdots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45)}.hdots i.on{background:#fff}
 @media(min-width:760px){.phero{height:220px}.phero .brand{font-size:32px}.hs-t b{font-size:40px}}
 .nav{position:sticky;top:0;z-index:19;background:rgba(238,247,245,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .in{max-width:980px;margin:0 auto;display:flex !important;justify-content:center;gap:8px;padding:8px 10px;overflow:visible}
@@ -273,7 +274,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 </style>
 </head>
 <body>
-<header class="phero"><div class="hs" id="hs"><a href="#/" class="hs-i brand">PAUSE SPACE</a><div class="hs-i hs-t" id="hsT"></div></div><small id="topSub" hidden></small></header>
+<header class="phero"><div class="hs" id="hs"><a href="#/" class="hs-i brand">PAUSE SPACE</a><div class="hs-i hs-t" id="hsT"></div></div><div class="had" id="had"></div><small id="topSub" hidden></small></header>
 <nav class="nav"><div class="in" id="nav"></div></nav>
 <main id="app"><div class="loading">上島中…</div></main>
 <footer class="foot">
@@ -286,7 +287,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 var EXEC = 'https://script.google.com/macros/s/AKfycbyvrueVSHIvLrRh_g-guanQgFqs_i6ih_El0nZsVu4iSXyQfT628P3nWqzcI18Vv0MZ/exec';
 var LINE_ID = '@010ievox';
 var GRACE_URL = 'https://lin.ee/OWfpkuz';
-var KV_V = '?v=1223b';
+var KV_V = '?v=1226';
 var IMG = {
   beauty: 'L:kv/beauty.jpg', reset: 'L:kv/reset.jpg', soul: 'L:kv/soul.jpg', metime: 'L:kv/metime.jpg', pick: 'L:kv/pick.jpg', tools: 'L:kv/tools.jpg',
   mens: 'L:kv/mens.jpg', perk: 'L:kv/perk.jpg', oil: 'L:kv/oil.jpg', indiba: 'L:kv/indiba.jpg', sumei: 'L:kv/sumei.jpg',
@@ -377,9 +378,29 @@ function renderNav(active) {
 })();
 // 島主 12/25：頂圖先出品牌，3 秒後滑到這一頁的標題，就停在標題；頁面裡不再重複大標
 var HS_T = {services: ['預約療癒', 'RESET SPA'], festivals: ['嶼祭慶典', 'FESTIVALS'], academy: ['島日選課', 'ACADEMY'], creations: ['項嶼製物', 'CREATIONS'], space: ['空間租借', 'SPACE'], gifts: ['島民福利', 'BENEFITS']}, HS = {k: null, tm: 0};
+// 島主 12/26：首頁頂圖輪播島上最近的活動（品牌 → 活動一 → 活動二…），點一下直接到報名頁
+var HA = {t: 0};
+function heroAds(on) {
+  var box = $('had'); if (!box) return; clearInterval(HA.t); box.innerHTML = ''; box.parentNode.classList.remove('ad');
+  if (!on) return;
+  var today = new Date().toISOString().slice(0, 10);
+  var ads = EVENTS.filter(function (x) { return !x.off && x.poster && (x.kind === '嶼祭' || x.kind === '課程') && (x.dates || []).some(function (d) { return d >= today; }); })
+    .sort(function (a, b) { var f = function (x) { return x.dates.filter(function (d) { return d >= today; }).sort()[0]; }; return f(a) < f(b) ? -1 : 1; }).slice(0, 4);
+  if (!ads.length) return;
+  box.innerHTML = ads.map(function (x) { return '<a href="' + evHref(x) + '"><img src="' + x.poster + KV_V + '" alt=""><span><small>' + (x.kind === '課程' ? '島日選課' : '嶼祭慶典') + '</small><b>' + esc(x.title) + '</b><em>' + esc(String(x.when || '').split(/[｜・]/)[0].slice(0, 18)) + '　看看 →</em></span></a>'; }).join('') +
+    '<div class="hdots"><i class="on"></i>' + ads.map(function () { return '<i></i>'; }).join('') + '</div>';
+  var i = 0, A = box.querySelectorAll('a'), D = box.querySelectorAll('.hdots i');
+  HA.t = setInterval(function () {
+    i = (i + 1) % (ads.length + 1);
+    [].forEach.call(A, function (a, k) { a.classList.toggle('on', k === i - 1); });
+    box.parentNode.classList.toggle('ad', i > 0);
+    [].forEach.call(D, function (d, k) { d.classList.toggle('on', k === i); });
+  }, 4000);
+}
 function heroTitle(active) {
   var k = active === 'events' ? (EV.f === '課程' ? 'academy' : 'festivals') : (NAV_AS[active] || active), t = HS_T[k], box = $('hs'); if (!box) return;
   if (k === HS.k) return; HS.k = k; clearTimeout(HS.tm); box.classList.remove('to-t', 'now');
+  heroAds(!t);
   if (!t) return;
   $('hsT').innerHTML = '<small>' + t[1] + '</small><b>' + t[0] + '</b>';
   HS.tm = setTimeout(function () { box.classList.add('to-t'); }, 3000);
