@@ -248,7 +248,7 @@ body.mbmode{background:#ece3d6;background-image:radial-gradient(rgba(120,90,60,.
 .hs-i{flex:0 0 50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#fff;text-shadow:0 1px 14px rgba(20,60,58,.45)}
 .phero .brand{font-size:24px;color:#fff}
 .hs-t small{font-family:var(--latin);letter-spacing:.32em;font-size:12px;opacity:.9}.hs-t b{font-family:'Noto Serif TC',serif;font-weight:300;font-size:30px;letter-spacing:.2em;margin-top:4px;padding-left:.2em}
-.hs{transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .8s}.phero.ad .hs{opacity:0}.had{position:absolute;inset:0;z-index:2;pointer-events:none}.had a{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;align-items:center;gap:14px;padding:0 20px 8px;color:#fff;text-decoration:none;background:linear-gradient(90deg,rgba(20,60,58,.55),rgba(20,60,58,.25))}.had a.on{opacity:1;pointer-events:auto}.had img{width:82px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:8px;box-shadow:0 6px 16px rgba(10,40,38,.45);flex:none;border:2px solid rgba(255,255,255,.85)}.had span{display:flex;flex-direction:column;min-width:0;text-shadow:0 1px 8px rgba(10,40,38,.5)}.had small{font-size:11px;letter-spacing:.14em;opacity:.92}.had b{font-family:'Noto Serif TC',serif;font-weight:400;font-size:18px;letter-spacing:.04em;line-height:1.35;margin:2px 0}.had em{font-style:normal;font-size:13px;opacity:.95}.hdots{position:absolute;left:0;right:0;bottom:7px;z-index:3;display:flex;gap:5px;justify-content:center}.hdots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45)}.hdots i.on{background:#fff}
+.hs{transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .8s}.phero.ad .hs{opacity:0}.costu{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 12px;margin:8px 0;color:#fff;font:inherit}.costu b{font-size:17px}.costu span{font-size:13px;color:#cfe6e2}.costu small{font-size:12px;opacity:.7}.had{position:absolute;inset:0;z-index:2;pointer-events:none}.had a{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;align-items:center;gap:14px;padding:0 20px 8px;color:#fff;text-decoration:none;background:linear-gradient(90deg,rgba(20,60,58,.55),rgba(20,60,58,.25))}.had a.on{opacity:1;pointer-events:auto}.had img{width:82px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:8px;box-shadow:0 6px 16px rgba(10,40,38,.45);flex:none;border:2px solid rgba(255,255,255,.85)}.had span{display:flex;flex-direction:column;min-width:0;text-shadow:0 1px 8px rgba(10,40,38,.5)}.had small{font-size:11px;letter-spacing:.14em;opacity:.92}.had b{font-family:'Noto Serif TC',serif;font-weight:400;font-size:18px;letter-spacing:.04em;line-height:1.35;margin:2px 0}.had em{font-style:normal;font-size:13px;opacity:.95}.hdots{position:absolute;left:0;right:0;bottom:7px;z-index:3;display:flex;gap:5px;justify-content:center}.hdots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45)}.hdots i.on{background:#fff}
 @media(min-width:760px){.phero{height:220px}.phero .brand{font-size:32px}.hs-t b{font-size:40px}}
 .nav{position:sticky;top:0;z-index:19;background:rgba(238,247,245,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .in{max-width:980px;margin:0 auto;display:flex !important;justify-content:center;gap:8px;padding:8px 10px;overflow:visible}
@@ -997,15 +997,31 @@ var CP = {}, WD = '日一二三四五六', CO_TAG = {oilc1: '植物', oilc2: '�
 // 🎓 學員專區（島主 12/25）：學員編號＝手機；報名過哪幾門專業班，就出現哪幾門的欄位：上課時間｜回家作業｜旁聽月曆｜講義
 function coLoad() {
   var ph = $('coPh').value.trim().replace(/\D/g, ''), err = $('coErr'), L = $('coL'); CO.phone = ph; err.hidden = true; L.innerHTML = '<p class="note">查詢中…</p>';
-  api('courseMine', [ph]).then(function (r) {
+  var bk = ''; try { bk = localStorage.getItem('bk') || ''; } catch (e) {}
+  api('courseMine', [ph, bk]).then(function (r) {
     if (!r.ok) { L.innerHTML = ''; err.hidden = false; err.textContent = r.error; return; }
     try { localStorage.setItem('ps_co_phone', ph); } catch (e) {}
+    if (r.owner) { CO.owner = r; coOwner(); return; }
     CO.me = r; CO.ci = Math.min(CO.ci || 0, r.courses.length - 1); coRender();
   }).catch(function () { L.innerHTML = ''; err.hidden = false; err.textContent = '連線失敗，請再試一次。'; });
 }
+// 島主 12/26：島主輸入自己的手機 → 看到全部學員，點誰就進誰的學員專區
+function coOwner() {
+  var r = CO.owner, L = $('coL'); CO.me = null;
+  L.innerHTML = '<h3>島主，全部學員都在這裡</h3><p class="note" style="color:#cfe6e2">點一位學員，就看到他的排課、作業、講義。</p>' +
+    (r.students.length ? r.students.map(function (x) { return '<button type="button" class="costu" data-costu="' + esc(x.phone) + '"><b>' + esc(x.name) + '</b><span>' + esc(x.courses.join('、')) + '・已排 ' + x.done + '/' + x.total + ' 堂</span><small>' + esc(x.phone) + '</small></button>'; }).join('') : '<p class="note">還沒有學員。</p>');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-costu]'); if (b) {
+    var ph = b.getAttribute('data-costu'), L = $('coL'); L.innerHTML = '<p class="note">讀取中…</p>';
+    api('courseMine', [ph]).then(function (r) { if (!r.ok) { L.innerHTML = '<p class="err">' + esc(r.error) + '</p>'; return; } CO.phone = ph; CO.me = r; CO.ci = 0; coRender(); }).catch(function () { L.innerHTML = '<p class="err">連線失敗，請再試一次。</p>'; });
+    return;
+  }
+  if (e.target.closest && e.target.closest('[data-coback]')) { CO.phone = (localStorage.getItem('ps_co_phone') || ''); coOwner(); }
+});
 function coRender() {
   var r = CO.me, ci = CO.ci, c = r.courses[ci], L = $('coL'), lt = 'color:#cfe6e2';
-  var h = '<h3>' + esc(r.name) + '，歡迎回來</h3><p class="note" style="' + lt + '">學員編號：' + esc(CO.phone) + '</p>';
+  var h = (CO.owner ? '<button type="button" data-coback="1" class="cbtn" style="margin-bottom:8px">← 全部學員</button>' : '') + '<h3>' + esc(r.name) + '，歡迎回來</h3><p class="note" style="' + lt + '">學員編號：' + esc(CO.phone) + '</p>';
   if (r.courses.length > 1) h += '<div class="cfact" style="margin:8px 0">' + r.courses.map(function (x, k) { return '<button type="button" data-coci="' + k + '" class="cbtn' + (k === ci ? ' on' : '') + '">' + esc(x.name) + '</button>'; }).join('') + '</div>';
   h += '<h2 style="margin:14px 0 2px">' + esc(c.name) + '</h2><div class="cjump"><a href="javascript:void 0" data-jump="cC">🗓 排課月曆</a><a href="javascript:void 0" data-jump="cS">📅 我的三堂</a><a href="javascript:void 0" data-jump="cH">📝 回家作業</a><a href="javascript:void 0" data-jump="cF">📄 講義</a></div>';
   // ① 排課月曆（島主 12/25）：一進來就看到；每天標上第幾堂。報名過的人可以旁聽；還沒上過那一堂的人，可以直接加入同一堂一起上；100 人精油抓周也歡迎跟課
