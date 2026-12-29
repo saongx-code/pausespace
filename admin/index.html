@@ -151,17 +151,19 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       hero.style.cssText = 'padding:calc(10px + env(safe-area-inset-top)) 12px 6px;font:15px/1.6 -apple-system,\'PingFang TC\',sans-serif;color:#2b2a26';
       hero.insertAdjacentHTML('afterbegin', '<style>@keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spHop{0%{transform:scale(.94) translateY(8px);opacity:.4}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}@keyframes spBlink{50%{opacity:0}}#spImg{width:100%;height:100%;object-fit:contain;object-position:bottom;animation:spFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(80,50,40,.18))}#spImg.hop{animation:spHop .35s ease-out,spFloat 3.2s ease-in-out .35s infinite}</style>');
       var stage = document.createElement('div');
-      stage.style.cssText = 'position:relative;height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 75% 35%,#fbefe6 0,#f3e2d3 55%,#ead3c0 100%)';
+      // 12/30 島主：對話框不要跳頁；報告、口播稿就在框裡一段一段看，要確認的事留按鍵
+      stage.style.cssText = 'position:relative;padding:178px 10px 10px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 75% 35%,#fbefe6 0,#f3e2d3 55%,#ead3c0 100%)';
       t.innerHTML = '<img id="spImg" src="sp-bow.webp" alt="島精靈">';
       t.style.cssText = 'position:absolute;right:-6px;top:4px;width:240px;height:240px;border:0;padding:0;background:none';
       t.appendChild(dot);
       t.insertAdjacentHTML('beforeend', '<span style="position:absolute;left:18px;top:96px;background:#c86b4a;color:#fff;border:2px solid #fff;border-radius:999px;padding:3px 10px;font:700 13px -apple-system,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.2);animation:spFloat 2.4s ease-in-out infinite">🎤 點我說話</span>');
       stage.appendChild(t);
-      stage.insertAdjacentHTML('beforeend', '<div id="spBox" style="position:absolute;left:10px;right:10px;bottom:10px;min-height:88px;background:rgba(43,42,38,.9);color:#fff;border:2px solid #e8c9a0;border-radius:14px;padding:16px 14px 10px;box-shadow:0 4px 14px rgba(0,0,0,.18)">' +
+      stage.insertAdjacentHTML('beforeend', '<div id="spBox" style="position:relative;z-index:2;background:rgba(43,42,38,.94);color:#fff;border:2px solid #e8c9a0;border-radius:14px;padding:18px 14px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18)">' +
         '<span style="position:absolute;top:-13px;left:12px;background:#c86b4a;color:#fff;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700;border:2px solid #e8c9a0">島精靈</span>' +
-        '<div id="spSay" style="font-size:16px;line-height:1.55;min-height:50px"></div>' +
-        '<button type="button" id="spAct" style="display:none;margin-top:6px;border:0;border-radius:999px;padding:6px 14px;background:#e8c9a0;color:#2b2a26;font:700 14px -apple-system,sans-serif"></button>' +
-        '<div style="display:flex;justify-content:space-between;font-size:12px;color:#cfc6b6;margin-top:2px"><span id="spN"></span><span id="spNext" style="animation:spBlink 1s steps(1) infinite">▼</span></div></div>');
+        '<div id="spHead" style="display:none;font-size:13px;color:#e8c9a0;font-weight:700;margin-bottom:6px;white-space:pre-wrap"></div>' +
+        '<div id="spSay" style="font-size:16px;line-height:1.7;min-height:28px;max-height:44vh;overflow:auto;-webkit-overflow-scrolling:touch"></div>' +
+        '<div id="spBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>' +
+        '<div id="spNav" style="display:none;gap:8px;margin-top:10px"></div></div>');
       hero.appendChild(stage);
       // 12/19 島主：快捷鍵只要圖示、不寫字
       hero.insertAdjacentHTML('beforeend', '<div style="display:flex;gap:18px;justify-content:center;margin-top:12px">' +
@@ -169,24 +171,67 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           return '<button type="button" data-chip="' + c[1] + '" aria-label="' + c[2] + '" style="width:58px;height:58px;border-radius:50%;border:1px solid #e3dccd;background:#fffdf8;font-size:26px;box-shadow:0 2px 6px rgba(0,0,0,.06)">' + c[0] + '</button>'; }).join('') + '</div>');
       document.body.insertBefore(hero, document.body.firstChild);
       ['hi', 'write', 'time', 'warn', 'ok'].forEach(function (k) { new Image().src = 'sp-' + k + '.webp'; });
-      // 對話：一句一個姿勢，打字機效果；打字中點一下＝直接顯示整句，打完點一下＝下一句
-      var sp = {lines: [], i: 0, timer: null, full: ''};
-      var spShow = function (k) {
-        var ln = sp.lines[k]; if (!ln) return; sp.i = k;
-        var img = hero.querySelector('#spImg'), want = 'sp-' + ln.p + '.webp';
-        if (img.getAttribute('src') !== want) { img.setAttribute('src', want); img.classList.remove('hop'); void img.offsetWidth; img.classList.add('hop'); }
-        var el = hero.querySelector('#spSay'), n = 0; sp.full = ln.t; clearInterval(sp.timer); el.textContent = '';
-        var act = hero.querySelector('#spAct'); act.style.display = ln.a ? 'inline-block' : 'none'; act.textContent = ln.a === 'tasks' ? '👉 打開看看' : '👇 帶我去看';
-        hero.querySelector('#spN').textContent = sp.lines.length > 1 ? (k + 1) + '／' + sp.lines.length : '';
-        hero.querySelector('#spNext').style.visibility = 'hidden';
-        sp.timer = setInterval(function () { n++; el.textContent = ln.t.slice(0, n); if (n >= ln.t.length) { clearInterval(sp.timer); sp.timer = null; hero.querySelector('#spNext').style.visibility = sp.lines.length > 1 ? 'visible' : 'hidden'; } }, 45);
+      var SPB = 'border:0;border-radius:12px;padding:10px 14px;background:#e8c9a0;color:#2b2a26;font:700 15px -apple-system,\'PingFang TC\',sans-serif';
+      var SPB2 = 'border:1px solid #e8c9a0;border-radius:12px;padding:10px 14px;background:transparent;color:#f4efe6;font:600 15px -apple-system,\'PingFang TC\',sans-serif';
+      var sp = {timer: null, full: '', menu: [], greet: '', pose: 'bow', sec: null, pg: 0, S: {}};
+      var $sp = function (i) { return hero.querySelector('#' + i); };
+      var spPose = function (p) { var img = $sp('spImg'), want = 'sp-' + p + '.webp'; if (img.getAttribute('src') !== want) { img.setAttribute('src', want); img.classList.remove('hop'); void img.offsetWidth; img.classList.add('hop'); } };
+      var spType = function (text) { var el = $sp('spSay'), n = 0; sp.full = text; clearInterval(sp.timer); el.textContent = ''; el.style.whiteSpace = 'pre-wrap';
+        sp.timer = setInterval(function () { n++; el.textContent = text.slice(0, n); if (n >= text.length) { clearInterval(sp.timer); sp.timer = null; } }, 40); };
+      // 報告裡的 Markdown 變成好讀的一段一段（標題、點點、表格一行一行）
+      var mdl = function (t) {
+        return String(t || '').split('\n').map(function (l) {
+          var x = E(l.trim()); if (!x) return '<div style="height:8px"></div>';
+          x = x.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s)）<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#e8c9a0">🔗看來源</a>');
+          var h = x.match(/^#{1,5}\s*(.+)/); if (h) return '<div style="font-weight:700;color:#e8c9a0;font-size:17px;margin:8px 0 2px">' + h[1] + '</div>';
+          if (/^-{3,}$|^—{2,}$/.test(x)) return '<div style="border-top:1px solid rgba(232,201,160,.35);margin:8px 0"></div>';
+          if (/^\|.*\|$/.test(x)) { if (/^\|[\s:|-]+\|$/.test(x)) return ''; return '<div style="padding:4px 0;border-bottom:1px solid rgba(232,201,160,.2)">' + x.replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); }).filter(String).join('｜') + '</div>'; }
+          var b = x.match(/^(?:[-*•]|\d+[.、)）])\s*(.+)/); if (b) return '<div style="padding-left:1.1em;text-indent:-1.1em;margin:2px 0">• ' + b[1] + '</div>';
+          return '<div>' + x + '</div>'; }).join('');
       };
-      window.spTalk = function (lines) { sp.lines = lines; spShow(0); };
-      hero.querySelector('#spAct').addEventListener('click', function (e) { e.stopPropagation(); var ln = sp.lines[sp.i] || {};
-        if (ln.a === 'tasks') openPanel('', true); else if (ln.a === 'down') { var nx = hero.nextElementSibling; if (nx) nx.scrollIntoView({behavior: 'smooth', block: 'start'}); } });
-      hero.querySelector('#spBox').addEventListener('click', function () {
-        if (sp.timer) { clearInterval(sp.timer); sp.timer = null; hero.querySelector('#spSay').textContent = sp.full; hero.querySelector('#spNext').style.visibility = 'visible'; return; }
-        if (sp.lines.length > 1) spShow((sp.i + 1) % sp.lines.length);
+      var plain = function (t) { return String(t || '').replace(/https?:\/\/\S+/g, '').replace(/[#*|>`]/g, ' ').replace(/^\s*[-•]\s*/gm, ''); };
+      // 一份報告切成一頁一頁（照標題切；太短的併到下一頁）
+      var pagesOf = function (text) {
+        var P = [], cur = null;
+        String(text || '').split('\n').forEach(function (l) { var h = l.match(/^#{1,3}\s+(.+)/);
+          if (h) { var tt = h[1].replace(/[*#]/g, '').trim(); if (cur && !cur.body.trim()) cur.h = tt; else { cur = {h: tt, body: ''}; P.push(cur); } return; }
+          if (!cur) { cur = {h: '', body: ''}; P.push(cur); } cur.body += l + '\n'; });
+        var out = []; P.filter(function (x) { return x.body.trim(); }).forEach(function (x) { var last = out[out.length - 1]; if (last && last.body.length < 160) last.body += (x.h ? '### ' + x.h + '\n' : '') + x.body; else out.push(x); });
+        return out;
+      };
+      var spMenu = function (greet, pose) {
+        if (greet) sp.greet = greet; if (pose) sp.pose = pose; sp.sec = null; try { voiceStop(); } catch (e) {}
+        spPose(sp.pose); $sp('spHead').style.display = 'none'; $sp('spNav').style.display = 'none'; $sp('spSay').style.maxHeight = '44vh';
+        spType(sp.greet);
+        $sp('spBtns').innerHTML = sp.menu.map(function (m, i) { return '<button type="button" data-spm="' + i + '" style="' + (m.done ? SPB2 : SPB) + ';width:100%;text-align:left">' + E(m.t) + (m.done ? '　✓ 看過' : '') + '</button>'; }).join('') +
+          (sp.menu.length ? '' : '<span style="color:#cfc6b6;font-size:13px">我翻一下今天的本子…</span>');
+      };
+      var spOpen = function (k, pg) {
+        var S = sp.S[k]; if (!S || !S.pages.length) return; sp.sec = k; sp.pg = pg = Math.max(0, Math.min(pg, S.pages.length - 1)); var P = S.pages[pg];
+        voiceStop(); clearInterval(sp.timer); sp.timer = null; spPose(S.pose || 'write');
+        $sp('spHead').style.display = 'block'; $sp('spHead').textContent = S.icon + ' ' + S.title + '　' + (pg + 1) + '／' + S.pages.length + (P.h ? '\n' + P.h : '');
+        var el = $sp('spSay'); el.style.whiteSpace = 'normal'; el.innerHTML = P.html; el.scrollTop = 0;
+        $sp('spBtns').innerHTML = '<button type="button" data-spv="1" style="' + SPB2 + '">🔊 念給我聽</button>' + (P.btns || []).map(function (b, i) { return '<button type="button" data-spb="' + i + '" style="' + (b.done ? SPB2 : SPB) + '"' + (b.done ? ' disabled' : '') + '>' + E(b.done || b.t) + '</button>'; }).join('');
+        var last = pg === S.pages.length - 1, nv = $sp('spNav'); nv.style.display = 'flex';
+        nv.innerHTML = '<button type="button" data-spn="-1" style="' + SPB2 + ';flex:1"' + (pg ? '' : ' disabled') + '>◀ 上一段</button><button type="button" data-spn="0" style="' + SPB2 + '">🏠</button>' +
+          '<button type="button" data-spn="1" style="' + SPB + ';flex:1.4">' + (last ? '✓ 看完了' : '下一段 ▶') + '</button>';
+        try { hero.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
+      };
+      window.spTalk = function (lines) { spMenu(lines.map(function (x) { return x.t; }).join('\n'), (lines[0] || {}).p); };
+      window.spSections = function (list) { sp.S = {}; sp.menu = list.map(function (m) { if (m.pages) sp.S[m.k] = m; return m; }); if (sp.sec == null) spMenu(); };
+      $sp('spBox').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) { if (sp.timer) { clearInterval(sp.timer); sp.timer = null; $sp('spSay').textContent = sp.full; } return; }
+        e.stopPropagation(); unlockVoice();
+        var m = b.getAttribute('data-spm'), n = b.getAttribute('data-spn'), k = b.getAttribute('data-spb');
+        if (m != null) { var it = sp.menu[+m]; if (it.go === 'down') { var nx = hero.nextElementSibling; if (nx) nx.scrollIntoView({behavior: 'smooth', block: 'start'}); } else if (it.go === 'chat') openPanel(''); else spOpen(it.k, 0); return; }
+        if (n != null) { var S = sp.S[sp.sec]; if (+n === 0) { spMenu(); return; }
+          if (+n === 1 && sp.pg === S.pages.length - 1) { if (S.finish) try { S.finish(); } catch (er) {} S.done = true; spMenu(); return; }
+          spOpen(sp.sec, sp.pg + (+n)); return; }
+        if (b.getAttribute('data-spv')) { if (b.getAttribute('data-on')) { voiceStop(); b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; return; }
+          var P = sp.S[sp.sec].pages[sp.pg]; b.setAttribute('data-on', '1'); b.textContent = '⏹ 停止'; say1(P.say || plain(P.h + '\n' + (P.raw || '')), function () { b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; }, true); return; }
+        if (k != null) { var P2 = sp.S[sp.sec].pages[sp.pg], bt = P2.btns[+k]; b.disabled = true; b.textContent = '處理中…';
+          Promise.resolve(bt.fn()).then(function (lab) { bt.done = lab || '✓ 好了'; spOpen(sp.sec, sp.pg); }).catch(function (er) { b.disabled = false; b.textContent = '沒成功，再按一次'; }); }
       });
       var hr = new Date().getHours();
       spTalk([{p: 'bow', t: (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主。我翻一下今天的本子…'}]);
@@ -221,13 +266,35 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         var ev = (sm.events || []).filter(function (e) { return e.date === sm.today && !e.allDay; });
         var guests = ev.filter(function (e) { return e.src === 'spa'; }), next = ev.filter(function (e) { return e.start >= hm; }).sort(function (x, y) { return x.start < y.start ? -1 : 1; })[0];
         var hr = new Date().getHours(), hi = (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主！';
-        if (next) L.push({p: 'time', t: hi + '下一個是 ' + next.start + ' ' + String(next.title).replace(/^【PAUSE】[^｜]*｜/, '') + '，時間我幫你盯著。'});
-        else if (guests.length) L.push({p: 'bow', t: hi + '今天 ' + guests.length + ' 位客人都結束了，辛苦了 🌿'});
+        if (next) L.push(hi + '下一個是 ' + next.start + ' ' + String(next.title).replace(/^【PAUSE】[^｜]*｜/, '') + '，時間我幫你盯著。');
+        else if (guests.length) L.push(hi + '今天 ' + guests.length + ' 位客人都結束了，辛苦了 🌿');
+        else L.push(hi);
+        L.push('想先看哪一個？點下面就好，不會跳走。');
         var todo = (sm.pending || 0) + (sm.pkg || 0) + ((b.unpaidSpa || {}).items || []).length + ((b.guestMsgList || {}).items || []).length + ((b.bar1fPending || {}).n || 0);
-        if (todo) L.push({p: 'warn', a: 'down', t: (L.length ? '' : hi) + '下面有 ' + todo + ' 件要你動手，我排好了。'});
-        var dn = (r[1] || []).filter(function (x) { return x.done && !x.seen; }).length;
-        if (dn) L.push({p: 'ok', a: 'tasks', t: (L.length ? '' : hi) + '你交代的 ' + dn + ' 件事我做好了。'});
-        spTalk(L.length ? L : [{p: 'bow', t: hi + '今天很順，沒有要你操心的事。有事點我說 🌿'}]);
+        var dn = (r[1] || []).filter(function (x) { return x.done && !x.seen; });
+        var M = [];
+        if (dn.length) M.push({k: 'task', t: '✅ 你交代的事，我做好了 ' + dn.length + ' 件', icon: '✅', title: '你交代的事', pose: 'ok', pages: dn.map(function (x) {
+          var pg = {h: '你說：「' + String(x.text).slice(0, 60) + '」', raw: x.result, say: plain(x.result), html: mdl(x.result) + (x.links || []).map(function (u) { return '<a href="' + E(u.url || u) + '" target="_blank" rel="noopener" style="display:block;margin-top:6px;color:#e8c9a0">🔗 ' + E(u.name || '打開') + '</a>'; }).join(''), btns: []};
+          pg.btns.push({t: '✓ 看過了', fn: function () { return run('taskSeen', x.id).then(function () { return '✓ 已看過'; }); }});
+          pg.btns.push({t: '💬 回覆這件', fn: function () { openPanel('關於「' + String(x.text).slice(0, 20) + '」：', true); return '💬 已打開對話'; }});
+          return pg; })});
+        if (todo) M.push({go: 'down', t: '👇 要你動手的 ' + todo + ' 件（就在下面）'});
+        M.push({go: 'chat', t: '🎤 跟我說話／交代事情'});
+        spSections(M); spTalk([{p: dn.length ? 'ok' : todo ? 'warn' : 'bow', t: L.join('\n')}]);
+        // 晚上會議、資訊部、本週口播（讀雲端檔，晚一點到）
+        run('spriteBrief').then(function (B) {
+          B = B || {}; var add = [];
+          var rep = function (k, f, icon, title, pose) { if (!f) return; var pages = pagesOf(f.text).map(function (x) { return {h: x.h, raw: x.body, say: plain((x.h ? x.h + '。\n' : '') + x.body), html: mdl(x.body), btns: []}; });
+            if (pages.length) add.push({k: k, t: icon + ' ' + title + '（' + String(f.date).slice(5).replace('-', '/') + '，' + pages.length + ' 段）', icon: icon, title: title, pose: pose, pages: pages, done: f.seen, finish: function () { run('briefSeen', f.id); }}); };
+          rep('night', B.night, '🏢', '昨晚部門會議', 'write');
+          rep('info', B.info, '📡', '資訊部今日情報', 'hi');
+          var sc = B.scripts || [];
+          if (sc.length) add.push({k: 'script', icon: '🎙', title: '本週口播逐字稿', pose: 'write', t: '🎙 本週口播逐字稿 ' + sc.length + ' 篇' + (sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length ? '（拍好 ' + sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length + ' 篇）' : ''),
+            pages: sc.map(function (x, i) { var pg = {h: (x.kind || '口播') + '｜' + String(x.date).slice(5), raw: x.text, say: x.text, html: mdl(x.text), btns: []};
+              pg.btns.push(/已拍|已發/.test(x.st) ? {t: '', done: '✓ 已拍好'} : {t: '🎬 這篇拍好了', fn: function () { return run('scriptMark', x.id, '已拍').then(function () { x.st = '已拍'; return '✓ 已記下拍好了'; }); }});
+              return pg; })});
+          M = add.concat(M); spSections(M);
+        }).catch(function () {});
       });
       // 🏢 部門狀況：用已經讀到的資料，一個部門一行（不花 AI）
       var dept = function () {
@@ -328,17 +395,30 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     // 島精靈對答：最近 12 句留在這次打開的控台（關掉就清掉）
     var CHAT = []; try { CHAT = JSON.parse(sessionStorage.getItem('spChat') || '[]'); } catch (e) {}
     var muted = function () { return localStorage.getItem('spMute') === '1'; };
-    var unlockVoice = function () { try { if (!muted() && window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) {} };
-    var say1 = function (t) {
-      if (muted() || !window.speechSynthesis) return;
-      try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(String(t).replace(/[「」『』～~]/g, ' ')); u.lang = 'zh-TW'; u.rate = 1.05;
-        var vs = speechSynthesis.getVoices().filter(function (x) { return /zh[-_]TW/i.test(x.lang); }); if (vs.length) u.voice = vs[0]; speechSynthesis.speak(u); } catch (e) {}
+    // 🔊 12/30 島主：要男生的聲音 → 用 Google AI 的男聲（後端 spriteVoice）一小段一小段念；連不上才用手機內建的聲音（盡量挑男聲、聲音壓低）
+    var AC = null, vGen = 0, vSrc = null;
+    var unlockVoice = function () { try { if (!AC) { var A = window.AudioContext || window.webkitAudioContext; if (A) AC = new A(); } if (AC && AC.state === 'suspended') AC.resume(); } catch (e) {}
+      try { if (!muted() && window.speechSynthesis && !unlockVoice.ok) { speechSynthesis.speak(new SpeechSynthesisUtterance('')); unlockVoice.ok = 1; } } catch (e) {} };
+    var voiceStop = function () { vGen++; var s0 = vSrc; vSrc = null; try { s0 && s0.stop(); } catch (e) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
+    var vChunks = function (t) { var out = [], cur = ''; String(t || '').replace(/https?:\/\/\S+/g, '').replace(/[「」『』～~#*|>`]/g, ' ').replace(/([。！？!?\n；;])/g, '$1\u0001').split('\u0001').forEach(function (x) { x = x.trim(); if (!x) return; if ((cur + x).length > 140 && cur) { out.push(cur); cur = ''; } cur += x; }); if (cur) out.push(cur); return out; };
+    var fallbackSay = function (t, done) { if (!window.speechSynthesis) { if (done) done(); return; } try { var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-TW'; u.rate = 1; u.pitch = 0.75;
+      var zh = speechSynthesis.getVoices().filter(function (x) { return /^zh/i.test(x.lang); }), m = zh.filter(function (x) { return /li-?mu|yu-?shu|han|kang|yun(xi|yang|jian|ze)|zhiwei|male|男/i.test(x.name); });
+      u.voice = m[0] || zh.filter(function (x) { return /TW/i.test(x.lang); })[0] || zh[0] || null; if (m[0]) u.pitch = 1; u.onend = function () { if (done) done(); }; speechSynthesis.speak(u); } catch (e) {} };
+    var say1 = function (t, onEnd, force) {
+      if (muted() && !force) return; voiceStop(); var my = vGen, P = vChunks(t); if (!P.length) { if (onEnd) onEnd(); return; }
+      var get = function (i) { return run('spriteVoice', P[i]).catch(function () { return null; }); };
+      var step = function (i, pr) { if (my !== vGen) return; if (i >= P.length) { if (onEnd) onEnd(); return; } var nx = i + 1 < P.length ? get(i + 1) : null;
+        pr.then(function (r) { if (my !== vGen) return; if (!r || !r.b64 || !AC) { fallbackSay(P.slice(i).join(''), onEnd); return; }
+          var bin = atob(r.b64), n = bin.length >> 1, buf = AC.createBuffer(1, n, r.rate || 24000), ch = buf.getChannelData(0);
+          for (var k = 0; k < n; k++) { var v = bin.charCodeAt(2 * k) | (bin.charCodeAt(2 * k + 1) << 8); ch[k] = (v > 32767 ? v - 65536 : v) / 32768; }
+          var s1 = AC.createBufferSource(); s1.buffer = buf; s1.connect(AC.destination); vSrc = s1; s1.onended = function () { if (vSrc === s1) step(i + 1, nx); }; s1.start(); }); };
+      step(0, get(0));
     };
     var chatEl = null;
     var bubble = function (role, text) {
       var b = document.createElement('div');
       b.style.cssText = role === 'user' ? 'align-self:flex-end;max-width:80%;background:#c86b4a;color:#fff;border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:15px'
-        : 'align-self:flex-start;max-width:85%;background:#f3e6d8;color:#2b2a26;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:15px';
+        : 'align-self:flex-start;max-width:85%;background:#f3e6d8;color:#2b2a26;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:15px;line-height:1.65;white-space:pre-wrap';
       b.textContent = (role === 'user' ? '' : '🐰 ') + text; if (chatEl) { chatEl.appendChild(b); b.scrollIntoView({block: 'nearest'}); } return b;
     };
     var chatPush = function (role, text) { CHAT.push({role: role, text: text}); CHAT = CHAT.slice(-12); try { sessionStorage.setItem('spChat', JSON.stringify(CHAT.filter(function (x) { return x.text !== '想一下…'; }))); } catch (e) {} return bubble(role, text); };
@@ -377,6 +457,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       list(document.getElementById('tList'));
       w.addEventListener('click', function (ev) {
         if (ev.target === w || ev.target.closest('[data-tclose]')) { w.remove(); return; }
+        var tch = ev.target.closest('[data-tch]'); if (tch) { ta.value = tch.getAttribute('data-tch'); tch.parentNode.remove(); var sb = w.querySelector('[data-tsend]'); if (sb) sb.click(); return; }
         if (ev.target.closest('[data-trec]')) { var sv = ta.value.trim() || '現場錄音'; w.remove(); rec(sv); return; }
         var s = ev.target.closest('[data-tsend]');
         if (s) { var v = ta.value.trim(); if (!v) return;
@@ -387,6 +468,9 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
             s.disabled = false; CHAT.pop(); think.remove();
             if (!r || r.handoff) { if (r && r.reply) { chatPush('model', r.reply); say1(r.reply); } return run('taskAdd', v).then(function () { list(document.getElementById('tList')); }); }
             chatPush('model', r.reply); say1(r.reply);
+            if (r.choices && r.choices.length && chatEl) { var cw = document.createElement('div'); cw.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start';
+              cw.innerHTML = r.choices.map(function (c) { return '<button type="button" data-tch="' + E(c) + '" style="border:1px solid #c86b4a;color:#c86b4a;background:#fff;border-radius:999px;padding:8px 14px;font:600 15px inherit">' + E(c) + '</button>'; }).join('');
+              chatEl.appendChild(cw); cw.scrollIntoView({block: 'nearest'}); }
             if (window.spTalk) spTalk([{p: r.action ? 'ok' : (r.did && r.did.length ? 'ok' : 'hi'), t: r.reply}]);
             if (r.did && r.did.indexOf('hand_off') >= 0) list(document.getElementById('tList'));
             if (r.action && r.action.go) setTimeout(function () { go(r.action.go); }, 1500);
