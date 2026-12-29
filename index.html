@@ -489,6 +489,7 @@ function vServices(k0) {
   });
   page('services', 'ISLAND SERVICE',
     '<div class="eyebrow">Reset / Pause Space</div><h1>預約療癒</h1>' +
+    '<a href="#/online" style="display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#eef2f1;color:inherit;text-decoration:none"><span style="font-size:22px">🔮</span><span style="flex:1"><b>不用出門也能占卜｜線上占卜 NT$600</b><br><small style="color:#6b7a78">留下想問的事，島主抽牌錄語音給你，附一張占卜卡</small></span><span>→</span></a>' +
     // 島主 12/25：開頭先一段對話字幕介紹 RESET，跑完出現兩格：「我不確定我卡在哪裡」「我知道我要預約什麼」
     '<div class="pick2" id="pick2"' + (k0 ? '' : ' hidden') + '><button type="button" data-pk2="q"><i>?</i><b>我不確定<br>我卡在哪裡</b><small>回答 5 個小問題，幫你找到適合的療程</small></button><button type="button" data-pk2="l"><i>✓</i><b>我知道<br>我要預約什麼</b><small>直接看全部療程</small></button></div>' +
     '<div class="qz" id="qz" hidden></div>' +
@@ -1454,6 +1455,7 @@ function route() {
   if (r === 'bar1f') return a === 'c' ? vB1Card(h[2]) : vSpace(); // 已經訂位的客人，確認卡仍可打開
   if (r === 'card') return vCard(a);
   if (r === 'join') return vJoin(a);
+  if (r === 'pkg' && a === 'online') return vOnline();  // 島主 12/29：線上占卜原本沒有入口
   if (r === 'pkg') return vPkg(a);
   if (r === 'start') return vStart();
   if (r === 'space' || r === 'rent' || r === 'bar') return vSpace(); // 舊的沐吧、租借連結都帶到共享空間
@@ -1464,6 +1466,7 @@ function route() {
   if (r === 'events') { if (!a && EV.f === '全部') EV.f = '嶼祭'; return a ? vEvent(a) : vEvents(); }
   if (!h[0]) return vHome();
   if (!B) { needBoot(); return; }
+  if (r === 'online') return vOnline();
   if (r === 'services') return a ? vCategory(a) : vServices();
   if (r === 'book') { var q = String(a || '').split('?'); a = q[0]; ST.preCode = (q[1] || '').replace(/^c=/, ''); return vBook(a); }
   if (r === 'time') return vTime();
