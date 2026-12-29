@@ -290,7 +290,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           rep('info', B.info, '📡', '資訊部今日情報', 'hi');
           var sc = B.scripts || [];
           if (sc.length) add.push({k: 'script', icon: '🎙', title: '本週口播逐字稿', pose: 'write', t: '🎙 本週口播逐字稿 ' + sc.length + ' 篇' + (sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length ? '（拍好 ' + sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length + ' 篇）' : ''),
-            pages: sc.map(function (x, i) { var pg = {h: (x.kind || '口播') + '｜' + String(x.date).slice(5), raw: x.text, say: x.text, html: mdl(x.text), btns: []};
+            pages: sc.map(function (x, i) { var pg = {h: (x.kind || '口播') + (/已拍|已發/.test(x.st) ? '　✓ 已拍' : ''), raw: x.text, say: x.text, html: mdl(x.text), btns: []};
               pg.btns.push(/已拍|已發/.test(x.st) ? {t: '', done: '✓ 已拍好'} : {t: '🎬 這篇拍好了', fn: function () { return run('scriptMark', x.id, '已拍').then(function () { x.st = '已拍'; return '✓ 已記下拍好了'; }); }});
               return pg; })});
           M = add.concat(M); spSections(M);
