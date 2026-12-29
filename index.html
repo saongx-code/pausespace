@@ -971,7 +971,7 @@ function fxLoad(then) {
     (r || []).forEach(function (f) {
       if (EVENTS.some(function (x) { return x.id === f.id; })) return;
       EVENTS.push({id: f.id, dates: [f.date], img: 'moon', kind: '嶼祭', tag: '報名中', title: f.title, sub: f.body ? f.body.slice(0, 60) : '島上的慶典，一起來過節。', when: f.when, price: f.price || '請洽島主', place: f.place,
-        body: '<p>' + esc(f.body || '詳細內容島主正在準備中，想先保留位子，按下面報名就好。').replace(/\n/g, '<br>') + '</p>', cta: ['報名「' + f.title + '」', ''], href: lineMsg('我要報名「' + f.title + '」' + f.when)});
+        body: '<p>' + esc(f.body || '詳細內容島主正在準備中，想先保留位子，按下面報名就好。').replace(/\n/g, '<br>') + '</p>', cta: ['報名「' + f.title + '」', ''], href: '#/join/' + f.id});
       FX.push(f.id);
     });
     if (FX.length && then) then();
