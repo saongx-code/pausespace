@@ -218,6 +218,17 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           '<button type="button" data-spn="1" style="' + SPB + ';flex:1.4">' + (last ? '✓ 看完了' : '下一段 ▶') + '</button>';
         try { hero.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
       };
+      // ⚙️ 12/30 島主：iPhone 的聲音也可以 → 列出這台手機有的中文聲音＋Google 男聲，點一下試聽並選用（記在這台手機）
+      var spVoicePage = function () {
+        sp.sec = 'voice'; voiceStop(); spPose('hi');
+        var vs = window.speechSynthesis ? speechSynthesis.getVoices().filter(function (x) { return /^zh|^cmn|^yue/i.test(x.lang); }) : [], cur = localStorage.getItem('spVoice') || 'google';
+        var L = [['google', 'Google 男聲（溫暖男管家，偶爾要等幾秒）']].concat(vs.map(function (v) { return [v.name, v.name + '（' + ({'zh-TW': '台灣', 'zh-CN': '中國', 'zh-HK': '香港'}[v.lang] || v.lang) + (v.localService ? '' : '，要網路') + '）']; }));
+        $sp('spHead').style.display = 'block'; $sp('spHead').textContent = '⚙️ 管家的聲音';
+        var el = $sp('spSay'); el.style.whiteSpace = 'normal'; el.innerHTML = '<div>點一個試聽，喜歡就用它（只記在這台手機）。</div><div style="color:#cfc6b6;font-size:13px;margin-top:4px">iPhone 的聲音免費、不用等、不限量。想要更多聲音：iPhone「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文」可以下載，下載完回來這裡就會出現。</div>' + (vs.length ? '' : '<div style="margin-top:6px">（這台手機還沒抓到中文聲音，等兩秒再點一次「換管家的聲音」）</div>');
+        $sp('spBtns').innerHTML = L.map(function (v) { return '<button type="button" data-vpick="' + E(v[0]) + '" style="' + (v[0] === cur ? SPB : SPB2) + ';width:100%;text-align:left">' + (v[0] === cur ? '✓ ' : '▶ ') + E(v[1]) + '</button>'; }).join('');
+        var nv = $sp('spNav'); nv.style.display = 'flex'; nv.innerHTML = '<button type="button" data-spn="0" style="' + SPB2 + ';flex:1">🏠 回目錄</button>';
+      };
+      try { if (window.speechSynthesis) speechSynthesis.onvoiceschanged = function () { if (sp.sec === 'voice') spVoicePage(); }; } catch (e) {}
       window.spTalk = function (lines) { spMenu(lines.map(function (x) { return x.t; }).join('\n'), (lines[0] || {}).p); };
       window.spSections = function (list) { sp.S = {}; sp.menu = list.map(function (m) { if (m.pages) sp.S[m.k] = m; return m; }); if (sp.sec == null) spMenu(); };
       $sp('spBox').addEventListener('click', function (e) {
@@ -225,7 +236,8 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         if (!b) { if (sp.timer) { clearInterval(sp.timer); sp.timer = null; $sp('spSay').textContent = sp.full; } return; }
         e.stopPropagation(); unlockVoice();
         var m = b.getAttribute('data-spm'), n = b.getAttribute('data-spn'), k = b.getAttribute('data-spb');
-        if (m != null) { var it = sp.menu[+m]; if (it.go === 'down') { var nx = hero.nextElementSibling; if (nx) nx.scrollIntoView({behavior: 'smooth', block: 'start'}); } else if (it.go === 'chat') openPanel(''); else spOpen(it.k, 0); return; }
+        if (m != null) { var it = sp.menu[+m]; if (it.go === 'down') { var nx = hero.nextElementSibling; if (nx) nx.scrollIntoView({behavior: 'smooth', block: 'start'}); } else if (it.go === 'chat') openPanel(''); else if (it.go === 'voice') spVoicePage(); else spOpen(it.k, 0); return; }
+        var vp = b.getAttribute('data-vpick'); if (vp != null) { localStorage.setItem('spVoice', vp); spVoicePage(); say1('島主你好，我是你的管家，以後用這個聲音念給你聽。', null, true); return; }
         if (n != null) { var S = sp.S[sp.sec]; if (+n === 0) { spMenu(); return; }
           if (+n === 1 && sp.pg === S.pages.length - 1) { if (S.finish) try { S.finish(); } catch (er) {} S.done = true; spMenu(); return; }
           spOpen(sp.sec, sp.pg + (+n)); return; }
@@ -281,6 +293,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           return pg; })});
         if (todo) M.push({go: 'down', t: '👇 要你動手的 ' + todo + ' 件（就在下面）'});
         M.push({go: 'chat', t: '🎤 跟我說話／交代事情'});
+        M.push({go: 'voice', t: '⚙️ 換管家的聲音'});
         spSections(M); spTalk([{p: dn.length ? 'ok' : todo ? 'warn' : 'bow', t: L.join('\n')}]);
         // 晚上會議、資訊部、本週口播（讀雲端檔，晚一點到）
         run('spriteBrief').then(function (B) {
@@ -422,9 +435,10 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     var vChunks = function (t) { var out = [], cur = ''; String(t || '').replace(/https?:\/\/\S+/g, '').replace(/[「」『』～~#*|>`]/g, ' ').replace(/([。！？!?\n；;，,])/g, '$1\u0001').split('\u0001').forEach(function (x) { x = x.trim(); if (!x) return; var lim = out.length ? 160 : 45; if ((cur + x).length > lim && cur) { out.push(cur); cur = ''; } cur += x; }); if (cur) out.push(cur); return out; };
     var fallbackSay = function (t, done, onStart) { if (!window.speechSynthesis) { if (done) done(); return; } try { var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-TW'; u.rate = 1; u.pitch = 0.75;
       var zh = speechSynthesis.getVoices().filter(function (x) { return /^zh/i.test(x.lang); }), m = zh.filter(function (x) { return /li-?mu|yu-?shu|han|kang|yun(xi|yang|jian|ze)|zhiwei|male|男/i.test(x.name); });
-      u.voice = m[0] || zh.filter(function (x) { return /TW/i.test(x.lang); })[0] || zh[0] || null; if (m[0]) u.pitch = 1; u.onstart = function () { if (onStart) onStart(); }; u.onend = function () { if (done) done(); }; speechSynthesis.speak(u); } catch (e) { if (done) done(); } };
+      var pick = localStorage.getItem('spVoice'), pv = speechSynthesis.getVoices().filter(function (x) { return x.name === pick; })[0]; u.voice = pv || m[0] || zh.filter(function (x) { return /TW/i.test(x.lang); })[0] || zh[0] || null; if (m[0] || pv) u.pitch = 1; u.onstart = function () { if (onStart) onStart(); }; u.onend = function () { if (done) done(); }; speechSynthesis.speak(u); } catch (e) { if (done) done(); } };
     var say1 = function (t, onEnd, force, onStart) {
       if (muted() && !force) return; voiceStop(); var my = vGen, P = vChunks(t), started = false; if (!P.length) { if (onEnd) onEnd(); return; }
+      if ((localStorage.getItem('spVoice') || 'google') !== 'google') { fallbackSay(P.join(''), onEnd, onStart); return; }
       var get = function (i) { return run('spriteVoice', P[i]).catch(function () { return null; }); };
       var step = function (i, pr) { if (my !== vGen) return; if (i >= P.length) { if (onEnd) onEnd(); return; } var nx = i + 1 < P.length ? get(i + 1) : null;
         pr.then(function (r) { if (my !== vGen) return;
