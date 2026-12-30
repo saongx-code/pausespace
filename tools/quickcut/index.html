@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
+<title>活動快剪｜島主控台</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;900&display=swap">
+<style>
+:root{--bg:#f4efe6;--card:#fffdf8;--ink:#2b2a26;--muted:#7a7468;--line:#e3dccd;--acc:#c86b4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:680px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+a.back{color:var(--muted);text-decoration:none;font-size:14px}h1{font-size:22px;margin:6px 0 2px}.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}.box h2{font-size:17px;margin:0 0 8px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+textarea,input[type=text],select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}textarea{min-height:110px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-size:15px;background:var(--ink);color:#fff}.btn.acc{background:var(--acc)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5}
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tp{border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:left;font:inherit;font-size:14px;color:var(--ink)}.tp.on{border-color:var(--acc);background:#fbf3ec}.tp b{display:block;font-size:15px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.thumbs>div{position:relative}.thumbs img,.thumbs video{width:62px;height:62px;object-fit:cover;border-radius:8px;display:block}.thumbs span{position:absolute;left:3px;top:2px;font-size:11px;color:#fff;text-shadow:0 0 3px #000}
+.stage{display:flex;justify-content:center}canvas{width:min(100%,300px);aspect-ratio:9/16;border-radius:14px;background:#111;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.note{font-size:13px;color:var(--muted)}.msg{font-size:14px;color:#3f6b4b;min-height:1em}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../../admin/?p=media">← 回自媒體</a>
+<h1>🎬 活動快剪</h1>
+<p class="sub">丟現場照片、影片 → 寫標題和幾句話 → 選模板 → 存進相簿（9:16 限時動態直式）。全部在手機上完成，不用上傳。</p>
+
+<div class="box"><h2>① 素材（照片、影片都可以，照順序播放）</h2>
+<input type="file" id="files" accept="image/*,video/*" multiple>
+<div class="thumbs" id="thumbs"></div>
+<div class="row"><button class="btn ghost" id="clr">清除素材</button><span class="note">影片每段取前幾秒；建議 5～12 個素材</span></div>
+</div>
+
+<div class="box"><h2>② 標題和文案</h2>
+<label>標題（開場大字）</label><input type="text" id="title" placeholder="例：冬季戀歌｜一個人也可以好好過冬">
+<label>副標（日期、地點，可不填）</label><input type="text" id="subt" placeholder="例：2027.01.09　PAUSE SPACE 空白空拍">
+<label>字幕（一行一句，會依序出現在每個畫面）</label>
+<textarea id="lines" placeholder="今天的島上很安靜&#10;大家都帶著一個願望來&#10;把 2026 留在這裡&#10;下個滿月見"></textarea>
+<label>結尾一句（可不填）</label><input type="text" id="end" placeholder="例：下一場 1/24 滿月儀式，主頁報名">
+</div>
+
+<div class="box"><h2>③ 模板</h2>
+<div class="tpl" id="tpl"></div>
+<label>每個畫面幾秒</label>
+<select id="dur"><option value="0">跟著模板</option><option value="1">1 秒（快）</option><option value="1.8">1.8 秒</option><option value="2.5">2.5 秒</option><option value="3.5">3.5 秒（慢）</option></select>
+<label>配樂（可不選；從手機的音樂檔挑，會淡入淡出）</label>
+<input type="file" id="music" accept="audio/*">
+</div>
+
+<div class="box"><h2>④ 預覽、存進相簿</h2>
+<div class="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
+<div class="row" style="justify-content:center"><button class="btn ghost" id="play">▶ 預覽</button><button class="btn acc" id="rec">📥 出片並存進相簿</button></div>
+<p class="msg" id="msg" style="text-align:center"></p>
+</div>
+</main>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var W = 1080, H = 1920, cv = $('cv'), ctx = cv.getContext('2d');
+var M = [];   // 素材 {kind:'img'|'vid', el}
+var TPL = {
+  night: {name: '🌙 週末夜', desc: '暖色慢推鏡、淡入淡出，適合派對、聚會', d: 2.5},
+  beat: {name: '⚡ 快節奏', desc: '白閃卡點、大字，適合熱鬧活動', d: 1},
+  zine: {name: '📰 三格拼貼', desc: '三格切畫面、雜誌感，適合講座、課程', d: 2.5},
+  mini: {name: '🤍 極簡白框', desc: '白底相框、字幕在下，適合儀式、療癒', d: 3}
+};
+var cur = localStorage.getItem('qc_tpl') || 'night';
+function drawTpl() { $('tpl').innerHTML = Object.keys(TPL).map(function (k) { return '<button type="button" class="tp' + (k === cur ? ' on' : '') + '" data-t="' + k + '"><b>' + TPL[k].name + '</b>' + TPL[k].desc + '</button>'; }).join(''); }
+drawTpl();
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; cur = b.dataset.t; localStorage.setItem('qc_tpl', cur); drawTpl(); still(); });
+['title', 'subt', 'lines', 'end'].forEach(function (k) { var v = localStorage.getItem('qc_' + k); if (v) $(k).value = v; $(k).oninput = function () { localStorage.setItem('qc_' + k, this.value); still(); }; });
+
+$('files').onchange = function () {
+  [].slice.call(this.files || []).forEach(function (f) {
+    var u = URL.createObjectURL(f);
+    if (/^video/.test(f.type)) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = u; v.load(); M.push({kind: 'vid', el: v, u: u}); }
+    else { var im = new Image(); im.onload = still; im.src = u; M.push({kind: 'img', el: im, u: u}); }
+  });
+  this.value = ''; thumbs(); setTimeout(still, 400);
+};
+$('clr').onclick = function () { M = []; thumbs(); still(); };
+function thumbs() { $('thumbs').innerHTML = M.map(function (m, i) { return '<div>' + (m.kind === 'vid' ? '<video src="' + m.u + '" muted playsinline></video>' : '<img src="' + m.u + '">') + '<span>' + (i + 1) + (m.kind === 'vid' ? ' 🎞' : '') + '</span></div>'; }).join(''); }
+
+// ---------- 時間軸 ----------
+function plan() {
+  var d = +$('dur').value || TPL[cur].d, intro = 1.6, outro = 2.2;
+  var lines = $('lines').value.split('\n').map(function (s) { return s.trim(); }).filter(String);
+  return {d: d, intro: intro, outro: outro, lines: lines, total: intro + Math.max(1, M.length) * d + outro};
+}
+function ready(m) { return m && (m.kind === 'img' ? m.el.complete && m.el.naturalWidth : m.el.readyState >= 2); }
+function sz(m) { return m.kind === 'img' ? [m.el.naturalWidth, m.el.naturalHeight] : [m.el.videoWidth, m.el.videoHeight]; }
+function cover(m, x, y, w, h, zoom, px, py) {
+  if (!ready(m)) { ctx.fillStyle = '#222'; ctx.fillRect(x, y, w, h); return; }
+  var s = sz(m), r = Math.max(w / s[0], h / s[1]) * (zoom || 1), dw = s[0] * r, dh = s[1] * r;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.drawImage(m.el, x + (w - dw) / 2 + (px || 0) * (dw - w) / 2, y + (h - dh) / 2 + (py || 0) * (dh - h) / 2, dw, dh); ctx.restore();
+}
+function wrap(t, maxW) { var out = []; String(t).replace(/｜/g, '\n').split('\n').forEach(function (para) { var line = ''; Array.from(para.trim()).forEach(function (c) { if (ctx.measureText(line + c).width > maxW && line) { out.push(line); line = c; } else line += c; }); if (line) out.push(line); }); return out; }
+function text(t, x, y, o) {
+  o = o || {}; ctx.save(); ctx.font = (o.w || 900) + ' ' + (o.s || 64) + 'px ' + (o.f || '"Noto Sans TC"'); ctx.textAlign = o.a || 'center'; ctx.textBaseline = 'middle';
+  var L = wrap(t, o.mw || W - 160), lh = (o.s || 64) * (o.lh || 1.35), y0 = y - (L.length - 1) * lh / 2;
+  if (o.band) { ctx.fillStyle = o.band; var bw = Math.min(W - 80, Math.max.apply(null, L.map(function (l) { return ctx.measureText(l).width; })) + 70); ctx.fillRect(x - bw / 2, y0 - lh / 2 - 14, bw, L.length * lh + 28); }
+  L.forEach(function (l, i) { if (o.sh) { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; } if (o.stroke) { ctx.lineWidth = o.stroke; ctx.strokeStyle = o.sc || '#000'; ctx.strokeText(l, x, y0 + i * lh); } ctx.fillStyle = o.c || '#fff'; ctx.fillText(l, x, y0 + i * lh); });
+  ctx.restore();
+}
+function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+function lineFor(P, i) { if (!P.lines.length) return ''; if (P.lines.length <= M.length) return P.lines[i] || ''; return P.lines[Math.floor(i * P.lines.length / Math.max(1, M.length))]; }
+
+// ---------- 畫一格 ----------
+function frame(t) {
+  var P = plan(), title = $('title').value.trim() || '空白空拍', subt = $('subt').value.trim(), end = $('end').value.trim();
+  var n = Math.max(1, M.length), body = t - P.intro, i = Math.min(n - 1, Math.max(0, Math.floor(body / P.d))), lt = (body - i * P.d) / P.d;
+  var m = M[i], inBody = body >= 0 && body < n * P.d, outT = t - P.intro - n * P.d;
+  // 影片素材：輪到它就播
+  M.forEach(function (x, k) { if (x.kind !== 'vid') return; if (k === i && inBody) { if (x.el.paused) { try { x.el.currentTime = 0; } catch (e) {} x.el.play().catch(function () {}); } } else if (!x.el.paused) x.el.pause(); });
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (cur === 'night') {
+    ctx.fillStyle = '#0d0b0a'; ctx.fillRect(0, 0, W, H);
+    if (t < P.intro) { cover(M[0], 0, 0, W, H, 1.18 - .04 * t, 0, 0); ctx.fillStyle = 'rgba(10,8,6,' + (.62 - .1 * t) + ')'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = ease(t / .6); text(title, W / 2, H / 2 - 40, {f: '"Noto Serif TC"', s: 92, sh: 1}); if (subt) text(subt, W / 2, H / 2 + 120, {s: 40, w: 400, c: '#f1dcc0'}); ctx.globalAlpha = 1; }
+    else if (inBody) {
+      cover(m, 0, 0, W, H, 1.02 + .1 * lt, (i % 2 ? -.3 : .3) * lt, 0);
+      if (lt < .14 && i > 0) { ctx.globalAlpha = 1 - lt / .14; cover(M[i - 1], 0, 0, W, H, 1.12, 0, 0); ctx.globalAlpha = 1; }
+      ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,170,90,.38)'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+      var g = ctx.createLinearGradient(0, H * .62, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(0, H * .62, W, H * .38);
+      var L = lineFor(P, i); if (L) { ctx.globalAlpha = ease(lt / .18); text(L, W / 2, H - 330, {s: 58, w: 500, sh: 1}); ctx.globalAlpha = 1; }
+    }
+  } else if (cur === 'beat') {
+    if (t < P.intro) { ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H); var k = Math.min(1, t / .35); text(title, W / 2, H / 2, {s: 100 + 40 * (1 - k), c: '#ffd24a', stroke: 10, sc: '#111'}); if (subt) text(subt, W / 2, H / 2 + 170, {s: 42, w: 400}); }
+    else if (inBody) {
+      cover(m, 0, 0, W, H, 1.16 - .14 * ease(lt / .3), 0, 0);
+      ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(0, 0, W, H);
+      var L2 = lineFor(P, i); if (L2) text(L2, W / 2, H / 2 + 420, {s: 78, c: '#ffd24a', stroke: 9, sc: '#111', mw: W - 120});
+      if (lt < .12) { ctx.fillStyle = 'rgba(255,255,255,' + (1 - lt / .12) + ')'; ctx.fillRect(0, 0, W, H); }
+    }
+  } else if (cur === 'zine') {
+    ctx.fillStyle = '#fbfaf7'; ctx.fillRect(0, 0, W, H);
+    var blue = '#4a8fe0', ph = 420, gap = 30, y0 = 340;
+    text(title, W / 2, 180, {s: 70, c: blue, mw: W - 140, lh: 1.2});
+    if (t < P.intro) { ctx.globalAlpha = ease(t / .8); for (var a = 0; a < 3; a++) cover(M[a % n], 100, y0 + a * (ph + gap), W - 200, ph, 1.05, 0, 0); ctx.globalAlpha = 1; }
+    else if (inBody) {
+      for (var b = 0; b < 3; b++) { var k2 = (i + b) % n, sl = b === 0 ? ease(lt / .25) : 1; ctx.globalAlpha = sl; cover(M[k2], 100 + (1 - sl) * 60, y0 + b * (ph + gap), W - 200, ph, 1.04 + .05 * lt, b % 2 ? -.4 * lt : .4 * lt, 0); }
+      ctx.globalAlpha = 1;
+      var L3 = lineFor(P, i); if (L3) text(L3, W / 2, y0 + 3 * (ph + gap) + 30, {s: 46, w: 500, c: '#2b2a26', mw: W - 200});
+    }
+    ctx.save(); ctx.translate(W - 60, 560); ctx.rotate(Math.PI / 2); text('PAUSE SPACE —', 0, 0, {s: 30, w: 400, c: blue}); ctx.restore();
+    if (subt) { text(subt, W / 2, H - 70, {s: 34, w: 500, c: blue}); }
+    ctx.fillStyle = blue; ctx.fillRect(100, H - 120, W - 200, 4);
+  } else {
+    ctx.fillStyle = '#f7f4ee'; ctx.fillRect(0, 0, W, H);
+    text(title, W / 2, 230, {f: '"Noto Serif TC"', s: 62, c: '#2b2a26', mw: W - 180});
+    if (subt) text(subt, W / 2, 330, {s: 32, w: 400, c: '#8a8274'});
+    var fx = 110, fy = 430, fw = W - 220, fh = 1060;
+    ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.12)'; ctx.shadowBlur = 30; ctx.fillRect(fx - 24, fy - 24, fw + 48, fh + 48); ctx.shadowBlur = 0;
+    if (t < P.intro) { ctx.globalAlpha = ease(t / 1); cover(M[0], fx, fy, fw, fh, 1.05, 0, 0); ctx.globalAlpha = 1; }
+    else if (inBody) { ctx.globalAlpha = ease(lt / .2); cover(m, fx, fy, fw, fh, 1 + .06 * lt, 0, 0); ctx.globalAlpha = 1; var L4 = lineFor(P, i); if (L4) { ctx.globalAlpha = ease((lt - .1) / .2); text(L4, W / 2, fy + fh + 150, {f: '"Noto Serif TC"', w: 500, s: 50, c: '#3a3630', mw: W - 200}); ctx.globalAlpha = 1; } }
+  }
+  if (outT >= 0) { // 結尾：每個模板共用
+    var a2 = ease(outT / .5); ctx.globalAlpha = a2; ctx.fillStyle = cur === 'zine' || cur === 'mini' ? '#fbfaf7' : '#0d0b0a'; ctx.fillRect(0, 0, W, H);
+    var dark = !(cur === 'zine' || cur === 'mini'), c = dark ? '#f4ead8' : '#2b2a26';
+    if (end) text(end, W / 2, H / 2 - 120, {s: 54, w: 500, c: c, mw: W - 180});
+    text('PAUSE SPACE', W / 2, H / 2 + 60, {f: '"Noto Serif TC"', s: 76, c: c});
+    text('空白空拍', W / 2, H / 2 + 160, {s: 40, w: 400, c: dark ? '#d9b98c' : '#8a8274'});
+    ctx.globalAlpha = 1;
+  }
+}
+function still() { if (!playing) frame(M.length ? plan().intro + .3 * plan().d : .9); }
+
+// ---------- 播放與出片 ----------
+var playing = false, raf = 0;
+function run(onDone) {
+  var P = plan(), t0 = performance.now(); playing = true;
+  (function loop() { var t = (performance.now() - t0) / 1000; if (t >= P.total) { frame(P.total - .01); playing = false; M.forEach(function (x) { if (x.kind === 'vid') x.el.pause(); }); if (onDone) onDone(); return; } frame(t); raf = requestAnimationFrame(loop); })();
+}
+$('play').onclick = function () { if (playing) return; if (!M.length) { $('msg').textContent = '請先選素材'; return; } $('msg').textContent = '預覽中…（約 ' + Math.round(plan().total) + ' 秒）'; run(function () { $('msg').textContent = '預覽完了，滿意就按「出片」'; }); };
+
+var MUSIC = null;
+$('music').onchange = function () { var f = this.files && this.files[0]; MUSIC = f || null; $('msg').textContent = f ? '✓ 配樂：' + f.name : ''; };
+
+$('rec').onclick = function () {
+  if (playing) return; if (!M.length) { $('msg').textContent = '請先選素材'; return; }
+  if (!cv.captureStream || !window.MediaRecorder) { $('msg').textContent = '這台手機的瀏覽器不支援出片，請更新 iOS 後再試'; return; }
+  var btn = this, P = plan(); btn.disabled = true;
+  var stream = cv.captureStream(30), ac = null, src = null;
+  var go = function () {
+    var types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'], mt = types.filter(function (x) { return MediaRecorder.isTypeSupported(x); })[0] || '';
+    var rec = new MediaRecorder(stream, mt ? {mimeType: mt, videoBitsPerSecond: 8e6} : {}), chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function () {
+      btn.disabled = false; if (src) try { src.stop(); } catch (e) {} if (ac) ac.close();
+      var type = (rec.mimeType || mt || 'video/mp4').split(';')[0], ext = /mp4/.test(type) ? 'mp4' : 'webm';
+      var file = new File([new Blob(chunks, {type: type})], '活動快剪_' + new Date().toISOString().slice(5, 10).replace('-', '') + '.' + ext, {type: type});
+      if (navigator.canShare && navigator.canShare({files: [file]})) {
+        $('msg').innerHTML = '✓ 出片完成！<br><button class="btn acc" id="shr" style="margin-top:8px">📲 存進相簿／分享</button>';
+        $('shr').onclick = function () { navigator.share({files: [file]}).then(function () { $('msg').textContent = '✓ 在分享選單選「儲存影片」就進相簿了'; }).catch(function () {}); };
+      } else { var a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); $('msg').textContent = '✓ 已下載 ' + file.name; }
+    };
+    rec.start(500); $('msg').textContent = '出片中…請停在這頁（約 ' + Math.round(P.total) + ' 秒）';
+    if (src) src.start();
+    run(function () { setTimeout(function () { rec.stop(); }, 200); });
+  };
+  if (!MUSIC) { go(); return; }
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  MUSIC.arrayBuffer().then(function (buf) { return ac.decodeAudioData(buf); }).then(function (ab) {
+    var dest = ac.createMediaStreamDestination(), gn = ac.createGain(); src = ac.createBufferSource(); src.buffer = ab; src.loop = true;
+    var now = ac.currentTime; gn.gain.setValueAtTime(0, now); gn.gain.linearRampToValueAtTime(.9, now + 1); gn.gain.setValueAtTime(.9, now + P.total - 1.5); gn.gain.linearRampToValueAtTime(0, now + P.total);
+    src.connect(gn); gn.connect(dest); dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); }); go();
+  }).catch(function () { $('msg').textContent = '配樂讀不到，先不配樂出片'; go(); });
+};
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(still);
+</script>
+</body>
+</html>
