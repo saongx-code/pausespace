@@ -231,7 +231,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         if (b.getAttribute('data-spv')) { if (b.getAttribute('data-on')) { voiceStop(); b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; return; }
           var P = sp.S[sp.sec].pages[sp.pg]; b.setAttribute('data-on', '1'); b.textContent = '⏹ 停止'; say1(P.say || plain(P.h + '\n' + (P.raw || '')), function () { b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; }, true); return; }
         if (k != null) { var P2 = sp.S[sp.sec].pages[sp.pg], bt = P2.btns[+k]; b.disabled = true; b.textContent = '處理中…';
-          Promise.resolve(bt.fn()).then(function (lab) { bt.done = lab || '✓ 好了'; spOpen(sp.sec, sp.pg); }).catch(function (er) { b.disabled = false; b.textContent = '沒成功，再按一次'; }); }
+          Promise.resolve(bt.fn()).then(function (lab) { bt.done = lab || '✓ 好了'; spOpen(sp.sec, sp.pg); }).catch(function (er) { b.disabled = false; b.textContent = er === 'skip' ? bt.t : '沒成功，再按一次'; }); }
       });
       var hr = new Date().getHours();
       spTalk([{p: 'bow', t: (hr < 11 ? '早安' : hr < 18 ? '午安' : '晚安') + '，島主。我翻一下今天的本子…'}]);
@@ -292,6 +292,9 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           if (sc.length) add.push({k: 'script', icon: '🎙', title: '本週口播逐字稿', pose: 'write', t: '🎙 本週口播逐字稿 ' + sc.length + ' 篇' + (sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length ? '（拍好 ' + sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length + ' 篇）' : ''),
             pages: sc.map(function (x, i) { var pg = {h: (x.kind || '口播') + (/已拍|已發/.test(x.st) ? '　✓ 已拍' : ''), raw: x.text, say: x.text, html: mdl(x.text), btns: []};
               pg.btns.push(/已拍|已發/.test(x.st) ? {t: '', done: '✓ 已拍好'} : {t: '🎬 這篇拍好了', fn: function () { return run('scriptMark', x.id, '已拍').then(function () { x.st = '已拍'; return '✓ 已記下拍好了'; }); }});
+              if (x.redo) pg.btns.push({t: '', done: '✏️ 重寫中（' + String(x.redo).split('｜')[0] + '）'});
+              else pg.btns.push({t: '✏️ 不滿意，請重寫', fn: function () { var nv = window.prompt('哪裡不滿意？（例：太制式、沒新概念、要更像我；也可以貼對標網址）', ''); if (!nv || !nv.trim()) return Promise.reject('skip');
+                return run('scriptRedo', x.id, nv.trim()).then(function (r) { if (!r || !r.ok) throw 0; x.redo = r.at; return '✏️ 已請 AI 重寫，整點改好'; }); }});
               return pg; })});
           M = add.concat(M); spSections(M);
         }).catch(function () {});
