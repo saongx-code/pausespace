@@ -182,7 +182,8 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       var mdl = function (t) {
         return String(t || '').split('\n').map(function (l) {
           var x = E(l.trim()); if (!x) return '<div style="height:8px"></div>';
-          x = x.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s)）<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#e8c9a0">🔗看來源</a>');
+          x = x.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s)）<]+)/g, function (u) { var h = (u.match(/^https?:\/\/(?:www\.)?([^\/]+)/) || [0, '網頁'])[1], N = {'news.tvbs.com.tw': 'TVBS 新聞', 'supertaste.tvbs.com.tw': '食尚玩家', 'cna.com.tw': '中央社', 'storm.mg': '風傳媒', 'today.line.me': 'LINE TODAY', 'vocus.cc': '方格子', 'fda.gov.tw': '食藥署', 'mohw.gov.tw': '衛福部', 'managertoday.com.tw': '經理人', 'nownews.com': 'NOWnews', 'setn.com': '三立新聞', 'ltn.com.tw': '自由時報', 'businessweekly.com.tw': '商業周刊', 'smart.businessweekly.com.tw': '商業周刊', 'udn.com': '聯合新聞網', 'threads.com': 'Threads', 'threads.net': 'Threads'};
+            return '<a href="' + u + '" target="_blank" rel="noopener" style="display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border:1px solid #e8c9a0;border-radius:999px;color:#e8c9a0;text-decoration:none;font-size:14px">🔗 ' + (N[h] || h) + ' ↗</a>'; });
           var h = x.match(/^#{1,5}\s*(.+)/); if (h) return '<div style="font-weight:700;color:#e8c9a0;font-size:17px;margin:8px 0 2px">' + h[1] + '</div>';
           if (/^-{3,}$|^—{2,}$/.test(x)) return '<div style="border-top:1px solid rgba(232,201,160,.35);margin:8px 0"></div>';
           if (/^\|.*\|$/.test(x)) { if (/^\|[\s:|-]+\|$/.test(x)) return ''; return '<div style="padding:4px 0;border-bottom:1px solid rgba(232,201,160,.2)">' + x.replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); }).filter(String).join('｜') + '</div>'; }
@@ -229,7 +230,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           if (+n === 1 && sp.pg === S.pages.length - 1) { if (S.finish) try { S.finish(); } catch (er) {} S.done = true; spMenu(); return; }
           spOpen(sp.sec, sp.pg + (+n)); return; }
         if (b.getAttribute('data-spv')) { if (b.getAttribute('data-on')) { voiceStop(); b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; return; }
-          var P = sp.S[sp.sec].pages[sp.pg]; b.setAttribute('data-on', '1'); b.textContent = '⏳ 準備聲音中…（約 5 秒）'; say1(P.say || plain(P.h + '\n' + (P.raw || '')), function () { b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; }, true, function () { b.textContent = '⏹ 停止'; }); return; }
+          var P = sp.S[sp.sec].pages[sp.pg]; b.setAttribute('data-on', '1'); b.textContent = '⏳ 準備聲音中…（約 5 秒）'; say1(P.say || plain(P.h + '\n' + (P.raw || '')), function (msg) { b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; if (msg) { var ms = document.createElement('div'); ms.style.cssText = 'width:100%;font-size:13px;color:#e8c9a0'; ms.textContent = '⚠️ ' + msg; b.parentNode.appendChild(ms); setTimeout(function () { ms.remove(); }, 8000); } }, true, function () { b.textContent = '⏹ 停止'; }); return; }
         if (k != null) { var P2 = sp.S[sp.sec].pages[sp.pg], bt = P2.btns[+k]; b.disabled = true; b.textContent = '處理中…';
           Promise.resolve(bt.fn()).then(function (lab) { bt.done = lab || '✓ 好了'; spOpen(sp.sec, sp.pg); }).catch(function (er) { b.disabled = false; b.textContent = er === 'skip' ? bt.t : '沒成功，再按一次'; }); }
       });
@@ -284,10 +285,20 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
         // 晚上會議、資訊部、本週口播（讀雲端檔，晚一點到）
         run('spriteBrief').then(function (B) {
           B = B || {}; var add = [];
-          var rep = function (k, f, icon, title, pose) { if (!f) return; var pages = pagesOf(f.text).map(function (x) { return {h: x.h, raw: x.body, say: plain((x.h ? x.h + '。\n' : '') + x.body), html: mdl(x.body), btns: []}; });
-            if (pages.length) add.push({k: k, t: icon + ' ' + title + '（' + String(f.date).slice(5).replace('-', '/') + '，' + pages.length + ' 段）', icon: icon, title: title, pose: pose, pages: pages, done: f.seen, finish: function () { run('briefSeen', f.id); }}); };
+          var rep = function (k, f, icon, title, pose) { if (!f) return; var pages = pagesOf(f.text).map(function (x) {
+              var pg = {h: x.h, raw: x.body, say: plain((x.h ? x.h + '。\n' : '') + x.body), html: mdl(x.body), btns: []};
+              // 「🙋 要島主決定」後面那一行的 A／B／C 直接變成按鍵
+              var qm = String(x.body).match(/🙋[^\n]*?決定[：:]\s*([^\n]*)\n+\s*([^\n]+)/);
+              if (qm) { pg.q = qm[1]; qm[2].split(/[\u3000\s]+(?=[A-D][.．、])/).forEach(function (o) { o = o.trim(); if (!/^[A-D][.．、]/.test(o)) return;
+                pg.btns.push({t: '👉 ' + o.replace(/（我的建議[^）]*）/, ' ⭐建議'), fn: function () { return run('reportReply', k, f.name, x.h, '「' + qm[1] + '」我選 ' + o).then(function () { return '✓ 選了 ' + o.slice(0, 1) + '，已告訴' + (k === 'mkt' ? '行銷部' : '部門'); }); }}); }); }
+              else if (k === 'mkt') pg.btns.push({t: '✓ 這段照這樣做', fn: function () { return run('reportReply', k, f.name, x.h, '這段照這樣做').then(function () { return '✓ 已告訴行銷部照做'; }); }});
+              pg.btns.push({t: '💬 我有意見', fn: function () { var nv = window.prompt('想跟' + ({night: '各部門', info: '資訊部', mkt: '行銷部'})[k] + '說什麼？（關於「' + String(x.h || title).slice(0, 20) + '」）', ''); if (!nv || !nv.trim()) return Promise.reject('skip');
+                return run('reportReply', k, f.name, x.h, nv.trim()).then(function (r) { if (!r || !r.ok) throw 0; return '✓ 已轉達，今晚會議回報'; }); }});
+              return pg; });
+            if (pages.length) add.push({k: k, t: icon + ' ' + title + '（' + (f.date ? String(f.date).slice(5).replace('-', '/') : (+((f.name.match(/-(\d{2})$/) || [0, 0])[1]) + ' 月')) + '，' + pages.length + ' 段）', icon: icon, title: title, pose: pose, pages: pages, done: f.seen, finish: function () { run('briefSeen', f.id); }}); };
           rep('night', B.night, '🏢', '昨晚部門會議', 'write');
           rep('info', B.info, '📡', '資訊部今日情報', 'hi');
+          rep('mkt', B.mkt, '🎴', '行銷部計畫・等你討論', 'warn');
           var sc = B.scripts || [];
           if (sc.length) add.push({k: 'script', icon: '🎙', title: '本週口播逐字稿', pose: 'write', t: '🎙 本週口播逐字稿 ' + sc.length + ' 篇' + (sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length ? '（拍好 ' + sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length + ' 篇）' : ''),
             pages: sc.map(function (x, i) { var pg = {h: (x.kind || '口播') + (/已拍|已發/.test(x.st) ? '　✓ 已拍' : ''), raw: x.text, say: x.text, html: mdl(x.text), btns: []};
@@ -416,10 +427,12 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
       if (muted() && !force) return; voiceStop(); var my = vGen, P = vChunks(t), started = false; if (!P.length) { if (onEnd) onEnd(); return; }
       var get = function (i) { return run('spriteVoice', P[i]).catch(function () { return null; }); };
       var step = function (i, pr) { if (my !== vGen) return; if (i >= P.length) { if (onEnd) onEnd(); return; } var nx = i + 1 < P.length ? get(i + 1) : null;
-        pr.then(function (r) { if (my !== vGen) return; if (!r || !r.b64 || !AU) { fallbackSay(P.slice(i).join(''), onEnd, onStart); return; }
+        pr.then(function (r) { if (my !== vGen) return;
+          if ((!r || !r.b64) && !pr.retried) { var again = get(i); again.retried = true; setTimeout(function () { step(i, again); }, 1500); return; }
+          if (!r || !r.b64 || !AU) { if (onEnd) onEnd(r && r.err === 'quota' ? '男生聲音這分鐘的額度用完了，等一分鐘再按一次' : '聲音暫時連不上，等一下再試'); return; }
           var u = wavUrl(r.b64, r.rate || 24000); AU.onended = function () { try { URL.revokeObjectURL(u); } catch (e) {} if (my === vGen) step(i + 1, nx); }; AU.src = u;
           var pp = AU.play(); if (!started) { started = true; if (onStart) onStart(); }
-          if (pp && pp.catch) pp.catch(function () { if (my === vGen) fallbackSay(P.slice(i).join(''), onEnd); }); }); };
+          if (pp && pp.catch) pp.catch(function () { if (my === vGen && onEnd) onEnd('手機擋住了播放，請再按一次'); }); }); };
       step(0, get(0));
     };
     var chatEl = null;
