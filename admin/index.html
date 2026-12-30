@@ -229,7 +229,7 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           if (+n === 1 && sp.pg === S.pages.length - 1) { if (S.finish) try { S.finish(); } catch (er) {} S.done = true; spMenu(); return; }
           spOpen(sp.sec, sp.pg + (+n)); return; }
         if (b.getAttribute('data-spv')) { if (b.getAttribute('data-on')) { voiceStop(); b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; return; }
-          var P = sp.S[sp.sec].pages[sp.pg]; b.setAttribute('data-on', '1'); b.textContent = '⏹ 停止'; say1(P.say || plain(P.h + '\n' + (P.raw || '')), function () { b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; }, true); return; }
+          var P = sp.S[sp.sec].pages[sp.pg]; b.setAttribute('data-on', '1'); b.textContent = '⏳ 準備聲音中…（約 5 秒）'; say1(P.say || plain(P.h + '\n' + (P.raw || '')), function () { b.removeAttribute('data-on'); b.textContent = '🔊 念給我聽'; }, true, function () { b.textContent = '⏹ 停止'; }); return; }
         if (k != null) { var P2 = sp.S[sp.sec].pages[sp.pg], bt = P2.btns[+k]; b.disabled = true; b.textContent = '處理中…';
           Promise.resolve(bt.fn()).then(function (lab) { bt.done = lab || '✓ 好了'; spOpen(sp.sec, sp.pg); }).catch(function (er) { b.disabled = false; b.textContent = er === 'skip' ? bt.t : '沒成功，再按一次'; }); }
       });
@@ -399,22 +399,27 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
     var CHAT = []; try { CHAT = JSON.parse(sessionStorage.getItem('spChat') || '[]'); } catch (e) {}
     var muted = function () { return localStorage.getItem('spMute') === '1'; };
     // 🔊 12/30 島主：要男生的聲音 → 用 Google AI 的男聲（後端 spriteVoice）一小段一小段念；連不上才用手機內建的聲音（盡量挑男聲、聲音壓低）
-    var AC = null, vGen = 0, vSrc = null;
-    var unlockVoice = function () { try { if (!AC) { var A = window.AudioContext || window.webkitAudioContext; if (A) AC = new A(); } if (AC && AC.state === 'suspended') AC.resume(); } catch (e) {}
+    // 12/30 修：iPhone 靜音模式下網頁音效會被消音 → 改用「播放器」播（像放音樂，靜音模式也聽得到）；等聲音時按鍵顯示「準備聲音中」
+    var AU = null, vGen = 0;
+    var wavUrl = function (b64, rate) { var bin = atob(b64), n = bin.length, buf = new ArrayBuffer(44 + n), v = new DataView(buf), w = function (o, x) { for (var i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n, true);
+      var u8 = new Uint8Array(buf, 44); for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([buf], {type: 'audio/wav'})); };
+    var unlockVoice = function () {
+      try { if (!AU) { AU = new Audio(); AU.setAttribute('playsinline', ''); AU.preload = 'auto'; } if (!unlockVoice.au) { AU.src = wavUrl(btoa(new Array(801).join('\u0000')), 24000); var pp = AU.play(); if (pp && pp.catch) pp.catch(function () {}); unlockVoice.au = 1; } } catch (e) {}
       try { if (!muted() && window.speechSynthesis && !unlockVoice.ok) { speechSynthesis.speak(new SpeechSynthesisUtterance('')); unlockVoice.ok = 1; } } catch (e) {} };
-    var voiceStop = function () { vGen++; var s0 = vSrc; vSrc = null; try { s0 && s0.stop(); } catch (e) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
-    var vChunks = function (t) { var out = [], cur = ''; String(t || '').replace(/https?:\/\/\S+/g, '').replace(/[「」『』～~#*|>`]/g, ' ').replace(/([。！？!?\n；;])/g, '$1\u0001').split('\u0001').forEach(function (x) { x = x.trim(); if (!x) return; if ((cur + x).length > 140 && cur) { out.push(cur); cur = ''; } cur += x; }); if (cur) out.push(cur); return out; };
-    var fallbackSay = function (t, done) { if (!window.speechSynthesis) { if (done) done(); return; } try { var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-TW'; u.rate = 1; u.pitch = 0.75;
+    var voiceStop = function () { vGen++; try { if (AU) { AU.onended = null; AU.pause(); } } catch (e) {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
+    var vChunks = function (t) { var out = [], cur = ''; String(t || '').replace(/https?:\/\/\S+/g, '').replace(/[「」『』～~#*|>`]/g, ' ').replace(/([。！？!?\n；;，,])/g, '$1\u0001').split('\u0001').forEach(function (x) { x = x.trim(); if (!x) return; var lim = out.length ? 160 : 45; if ((cur + x).length > lim && cur) { out.push(cur); cur = ''; } cur += x; }); if (cur) out.push(cur); return out; };
+    var fallbackSay = function (t, done, onStart) { if (!window.speechSynthesis) { if (done) done(); return; } try { var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-TW'; u.rate = 1; u.pitch = 0.75;
       var zh = speechSynthesis.getVoices().filter(function (x) { return /^zh/i.test(x.lang); }), m = zh.filter(function (x) { return /li-?mu|yu-?shu|han|kang|yun(xi|yang|jian|ze)|zhiwei|male|男/i.test(x.name); });
-      u.voice = m[0] || zh.filter(function (x) { return /TW/i.test(x.lang); })[0] || zh[0] || null; if (m[0]) u.pitch = 1; u.onend = function () { if (done) done(); }; speechSynthesis.speak(u); } catch (e) {} };
-    var say1 = function (t, onEnd, force) {
-      if (muted() && !force) return; voiceStop(); var my = vGen, P = vChunks(t); if (!P.length) { if (onEnd) onEnd(); return; }
+      u.voice = m[0] || zh.filter(function (x) { return /TW/i.test(x.lang); })[0] || zh[0] || null; if (m[0]) u.pitch = 1; u.onstart = function () { if (onStart) onStart(); }; u.onend = function () { if (done) done(); }; speechSynthesis.speak(u); } catch (e) { if (done) done(); } };
+    var say1 = function (t, onEnd, force, onStart) {
+      if (muted() && !force) return; voiceStop(); var my = vGen, P = vChunks(t), started = false; if (!P.length) { if (onEnd) onEnd(); return; }
       var get = function (i) { return run('spriteVoice', P[i]).catch(function () { return null; }); };
       var step = function (i, pr) { if (my !== vGen) return; if (i >= P.length) { if (onEnd) onEnd(); return; } var nx = i + 1 < P.length ? get(i + 1) : null;
-        pr.then(function (r) { if (my !== vGen) return; if (!r || !r.b64 || !AC) { fallbackSay(P.slice(i).join(''), onEnd); return; }
-          var bin = atob(r.b64), n = bin.length >> 1, buf = AC.createBuffer(1, n, r.rate || 24000), ch = buf.getChannelData(0);
-          for (var k = 0; k < n; k++) { var v = bin.charCodeAt(2 * k) | (bin.charCodeAt(2 * k + 1) << 8); ch[k] = (v > 32767 ? v - 65536 : v) / 32768; }
-          var s1 = AC.createBufferSource(); s1.buffer = buf; s1.connect(AC.destination); vSrc = s1; s1.onended = function () { if (vSrc === s1) step(i + 1, nx); }; s1.start(); }); };
+        pr.then(function (r) { if (my !== vGen) return; if (!r || !r.b64 || !AU) { fallbackSay(P.slice(i).join(''), onEnd, onStart); return; }
+          var u = wavUrl(r.b64, r.rate || 24000); AU.onended = function () { try { URL.revokeObjectURL(u); } catch (e) {} if (my === vGen) step(i + 1, nx); }; AU.src = u;
+          var pp = AU.play(); if (!started) { started = true; if (onStart) onStart(); }
+          if (pp && pp.catch) pp.catch(function () { if (my === vGen) fallbackSay(P.slice(i).join(''), onEnd); }); }); };
       step(0, get(0));
     };
     var chatEl = null;
