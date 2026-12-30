@@ -46,7 +46,13 @@ input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-rad
 
 <div class="box">
 <h2>① 文案</h2>
-<label>從內容庫挑一則（可不挑）</label>
+<div style="background:#fbf3ec;border:1px solid #e8cdb5;border-radius:12px;padding:10px;margin-bottom:6px">
+<b>✨ 看到喜歡的內容？貼進來，AI 改寫成 6 頁</b>
+<textarea id="ref" style="min-height:90px;margin-top:6px" placeholder="貼網址，或把那篇輪播／影片的文字貼進來（Instagram 網址常讀不到，貼文字最穩）"></textarea>
+<input type="text" id="refNote" placeholder="想怎麼改（可不填）例：改成直男也看得懂、導到精油抓周" style="margin-top:6px">
+<div class="row"><button class="btn acc" id="refGo">✨ AI 改寫成 6 頁</button><span class="note" id="refMsg"></span></div>
+</div>
+<label>或從內容庫挑一則（可不挑）</label>
 <select id="lib"><option value="">讀取中…</option></select>
 <label>或直接貼上文案（空一行＝換一頁；每頁第一行是標題；想變色的字用【】框起來）</label>
 <textarea id="src" placeholder="運氣好的人都有【宇宙偏愛症】&#10;可以後天練習 👉 滑動看怎麼做&#10;&#10;第一步｜先看見好事&#10;每天睡前寫下一件小幸運"></textarea>
@@ -54,7 +60,9 @@ input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-rad
 </div>
 
 <div class="box">
-<h2>② 照片（可以多張，會依序放到每一頁）</h2>
+<h2>② 照片（首頁、最後一頁一定是您的照片）</h2>
+<p class="note">第 1 張放封面、最後 1 張放最後一頁，中間依序放。</p>
+<div class="row" style="margin-bottom:8px"><button class="btn acc" id="aiPick">📷 AI 從照片庫幫我挑</button><span class="note" id="pickMsg"></span></div>
 <input type="file" id="ph" accept="image/*" multiple>
 <div class="thumbs" id="phs"></div>
 <div class="row"><button class="btn ghost" id="phClear">清除照片</button></div>
@@ -144,6 +152,24 @@ $('ph').onchange = function () {
   Promise.all(fs.map(function (f) { return new Promise(function (ok) { var u = URL.createObjectURL(f), im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = u; }); }))
     .then(function (l) { PH = PH.concat(l.filter(Boolean)); drawThumbs(); render(); });
 };
+$('refGo').onclick = function () {
+  var t = $('ref').value.trim(), b = this; if (!t) { $('refMsg').textContent = '請先貼內容'; return; }
+  if (!KEY) { $('refMsg').textContent = '請從控台打開這頁'; return; }
+  b.disabled = true; $('refMsg').textContent = 'AI 改寫中…（約 1 分鐘）';
+  api('carouselDraft', [t, $('refNote').value.trim()]).then(function (r) { b.disabled = false; if (!r || !r.ok) { $('refMsg').textContent = (r && r.error) || '沒有成功'; return; }
+    $('src').value = r.text; S.src = r.text; save(); $('split').click(); $('refMsg').textContent = '✓ 寫好了，下面可以改字'; })
+    .catch(function (e) { b.disabled = false; $('refMsg').textContent = '沒有成功：' + (e.message || e); });
+};
+$('aiPick').onclick = function () {
+  var b = this; if (!KEY) { $('pickMsg').textContent = '請從控台打開這頁'; return; }
+  var n = Math.max(2, S.pages.length || 6); b.disabled = true; $('pickMsg').textContent = 'AI 挑照片中…';
+  api('carouselPick', [S.pages.join('\n\n') || S.src, n]).then(function (r) {
+    if (!r || !r.ok) throw new Error((r && r.error) || '沒有成功');
+    var got = 0; $('pickMsg').textContent = '下載照片 0／' + r.ids.length;
+    return Promise.all(r.ids.map(function (id) { return api('photoB64', [id]).then(function (x) { return new Promise(function (ok) { var im = new Image(); im.onload = function () { got++; $('pickMsg').textContent = '下載照片 ' + got + '／' + r.ids.length; ok(im); }; im.onerror = function () { ok(null); }; im.src = 'data:' + x.mime + ';base64,' + x.b64; }); }).catch(function () { return null; }); }));
+  }).then(function (l) { b.disabled = false; PH = l.filter(Boolean); drawThumbs(); render(); $('pickMsg').textContent = '✓ 挑好 ' + PH.length + ' 張，不喜歡可以再按一次'; })
+    .catch(function (e) { b.disabled = false; $('pickMsg').textContent = e.message || String(e); });
+};
 $('phClear').onclick = function () { PH = []; drawThumbs(); render(); };
 function drawThumbs() { $('phs').innerHTML = PH.map(function (im) { return '<img src="' + im.src + '">'; }).join(''); }
 
@@ -216,7 +242,7 @@ function cover(ctx, im, x, y, w, h, bw) {
 }
 function paint(c, pg, i, n, styleKey, W, H) {
   var sty = STYLES[styleKey || S.style], F = FONTS[S.font], ctx = c.getContext('2d'), k = W / 1080, acc = (styleKey ? sty.accent : (S.accent || sty.accent));
-  var im = PH.length ? PH[i % PH.length] : null, pad = 90 * k;
+  var im = PH.length ? (i === 0 ? PH[0] : i === n - 1 ? PH[PH.length - 1] : PH[i % PH.length]) : null, pad = 90 * k;
   ctx.clearRect(0, 0, W, H); ctx.textBaseline = 'top';
   if (sty.bg === 'paper') {
     ctx.fillStyle = sty.paper; ctx.fillRect(0, 0, W, H);
