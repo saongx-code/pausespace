@@ -312,6 +312,12 @@ var SHIM = '(' + function (EXEC, KEY, HERE, PAGE, ALL, FROM_CACHE) {
           rep('night', B.night, '🏢', '昨晚部門會議', 'write');
           rep('info', B.info, '📡', '資訊部今日情報', 'hi');
           rep('mkt', B.mkt, '🎴', '行銷部計畫・等你討論', 'warn');
+          // 📍 島主 1/1：每個預約都要有地點，1F／2F／3F 會自動同步到沐渼行事曆
+          var pl = B.place || [];
+          if (pl.length) add.unshift({k: 'place', icon: '📍', title: '還沒填地點的預約', pose: 'warn', t: '📍 ' + pl.length + ' 筆預約還沒填地點（沐渼要用）',
+            pages: pl.map(function (x) { var pg = {h: x.when, raw: x.title, say: x.when + '，' + x.title + '，這筆在哪裡做？', html: '<b>' + E(x.title) + '</b><br>' + E(x.when) + '<br><br>這筆在哪裡做？選了以後，在店裡的會自動放上沐渼行事曆。', btns: []};
+              ['1F 交誼廳', '2F 單人房', '2F 雙人房', '3F 微風花園', '不在店裡'].forEach(function (r) { pg.btns.push({t: (r === '不在店裡' ? '🏠 ' : '📍 ') + r, fn: function () { return run('placeSet', x.id, r).then(function (o) { if (!o || !o.ok) throw 0; return '✓ ' + r + (r === '不在店裡' ? '，不放沐渼' : '，已放上沐渼'); }); }}); });
+              return pg; })});
           var sc = B.scripts || [];
           if (sc.length) add.push({k: 'script', icon: '🎙', title: '本週口播逐字稿', pose: 'write', t: '🎙 本週口播逐字稿 ' + sc.length + ' 篇' + (sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length ? '（拍好 ' + sc.filter(function (x) { return /已拍|已發/.test(x.st); }).length + ' 篇）' : ''),
             pages: sc.map(function (x, i) { var pg = {h: (x.kind || '口播') + (/已拍|已發/.test(x.st) ? '　✓ 已拍' : ''), raw: x.text, say: x.text, html: mdl(x.text), btns: []};
